@@ -101,12 +101,6 @@ class LoginController extends Controller {
         return $this->success($userData, 'User authenticated successfully', 200);
     }
 
-    /**
-     * Verify Email to send otp
-     *
-     * @param  \Illuminate\Http\Request  $request .
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
-     */
 
     public function emailVerify(Request $request) {
 
