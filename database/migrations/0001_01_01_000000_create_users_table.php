@@ -23,6 +23,9 @@ return new class extends Migration
             $table->string('password');
             $table->enum('role', ['admin','ugc', 'company']);
             $table->string('avatar')->nullable();
+            $table->boolean('agree_to_terms')->default(false);
+            $table->string('verification_token')->nullable();
+            $table->timestamp('token_expires_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

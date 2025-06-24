@@ -72,11 +72,11 @@
                             <div class="row">
                                 <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
-                                        <label for="system_name">System Name:</label>
-                                        <input type="text" placeholder="System Name" id="system_name"
-                                            class="form-control @error('system_name') is-invalid @enderror" name="system_name"
-                                            value="{{ $setting->system_name ?? '' }}" />
-                                        @error('system_name')
+                                        <label for="office_time">Office Time:</label>
+                                        <input type="text" placeholder="Opening Hour" id="office_time"
+                                            class="form-control @error('office_time') is-invalid @enderror" name="office_time"
+                                            value="{{ $setting->office_time ?? '' }}" />
+                                        @error('office_time')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
@@ -132,12 +132,12 @@
                             <div class="row">
                                 <div class="col-12 mt-4">
                                     <div class="input-style-1">
-                                        <label for="description">About System:</label>
-                                        <textarea placeholder="Type here..." id="description" name="description"
-                                            class="form-control @error('description') is-invalid @enderror">
-                                            {{ $setting->description ?? '' }}
+                                        <label for="address">Address:</label>
+                                        <textarea placeholder="Type here..." id="address" name="address"
+                                            class="form-control @error('address') is-invalid @enderror" rows="6">
+                                            {{ $setting->address ?? '' }}
                                         </textarea>
-                                        @error('description')
+                                        @error('address')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>

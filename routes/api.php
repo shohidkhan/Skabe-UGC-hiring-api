@@ -27,6 +27,7 @@ Route::controller(RegisterController::class)->prefix('users/register')->group(fu
     // User Register
     Route::post('/', 'userRegister');
 });
+Route::get('/verify-email/{token}', [RegisterController::class, 'verifyEmail']);
 
 //Login API
 Route::controller(LoginController::class)->prefix('users/login')->group(function () {

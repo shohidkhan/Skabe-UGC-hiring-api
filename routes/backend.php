@@ -1,6 +1,54 @@
 <?php
 
+use App\Http\Controllers\Web\Backend\CMS\HomeBannerController;
+use App\Http\Controllers\Web\Backend\CMS\HomeSkabeWorksController;
+use App\Http\Controllers\Web\Backend\CMS\HomeUGCAdvantageController;
+use App\Http\Controllers\Web\Backend\CMS\HomeUGCController;
 use App\Http\Controllers\Web\Backend\DashboardController;
+use App\Http\Controllers\Web\Backend\FaqController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+//FAQ Routes
+Route::controller(FaqController::class)->group(function () {
+    Route::get('/faqs', 'index')->name('admin.faqs.index');
+    Route::get('/faqs/create', 'create')->name('admin.faqs.create');
+    Route::post('/faqs/store', 'store')->name('admin.faqs.store');
+    Route::get('/faqs/edit/{id}', 'edit')->name('admin.faqs.edit');
+    Route::post('/faqs/update/{id}', 'update')->name('admin.faqs.update');
+    Route::post('/faqs/status/{id}', 'status')->name('admin.faqs.status');
+    Route::post('/faqs/destroy/{id}', 'destroy')->name('admin.faqs.destroy');
+});
+
+
+Route::prefix('/admin')->name('admin.cms.')->group(function(){
+    Route::controller(HomeBannerController::class)->prefix('/home/banner/')->group(function(){
+        Route::get('/', 'index')->name('home.banner.index');
+        Route::post('/store', 'store')->name('home.banner.store');
+    });
+
+    Route::controller(HomeUGCController::class)->prefix('/home/ugc/')->group(function(){
+        Route::get('/', 'index')->name('home.ugc.index');
+        Route::post('/store', 'store')->name('home.ugc.store');
+    });
+
+    Route::controller(HomeUGCAdvantageController::class)->prefix('/home/advantage/')->group(function(){
+        Route::get('/', 'index')->name('home.advantage.index');
+        Route::get('/create', 'create')->name('home.advantage.create');
+        Route::post('/store', 'store')->name('home.advantage.store');
+        Route::get('/edit/{id}', 'edit')->name('home.advantage.edit');
+        Route::post('/update/{id}', 'update')->name('home.advantage.update');
+        Route::post('/delete/{id}', 'destroy')->name('home.advantage.destroy');
+        Route::post('/change_status/{id}', 'change_status')->name('home.advantage.change_status');
+    });
+
+     Route::controller(HomeSkabeWorksController::class)->prefix('/home/skabe/')->group(function(){
+        Route::get('/', 'index')->name('home.skabe.index');
+        Route::get('/create', 'create')->name('home.skabe.create');
+        Route::post('/store', 'store')->name('home.skabe.store');
+        Route::get('/edit/{id}', 'edit')->name('home.skabe.edit');
+        Route::post('/update/{id}', 'update')->name('home.skabe.update');
+        Route::post('/delete/{id}', 'destroy')->name('home.skabe.destroy');
+        Route::post('/change_status/{id}', 'change_status')->name('home.skabe.change_status');
+    });
+});

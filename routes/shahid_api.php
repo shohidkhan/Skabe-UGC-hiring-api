@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\Contact\ContactController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/hi',function(){
-    return 'hi';
-});
+Route::post('/contact',[ContactController::class,'store']);
+

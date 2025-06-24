@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Http\Controllers\Controller;
 use App\Mail\ForgotPasswordOtp;
 use App\Mail\RegistationOtp;
+use App\Mail\VerifyEmail;
 use App\Models\EmailOtp;
 use App\Models\User;
 use App\Traits\ApiResponse;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use Tymon\JWTAuth\Facades\JWTAuth;
+use Illuminate\Support\Str;
 
 class LoginController extends Controller {
 
@@ -88,6 +90,15 @@ class LoginController extends Controller {
         if ($userData && Hash::check($request->password, $userData->password)) {
                 if (!$token = JWTAuth::attempt($credentials)) {
                     return $this->error([], 'Invalid credentials', 401);
+                }
+
+                if($userData->email_verified_at === null) {
+                    $userData->verification_token = Str::random(64);
+                    $userData->token_expires_at = Carbon::now()->addMinutes(1);
+                    $userData->save();
+                    $verificationUrl = url('/verify-email/' . $userData->verification_token);
+                    Mail::to($userData->email)->send(new VerifyEmail($verificationUrl,$userData));
+                    return $this->success($userData, 'We have sent you an email to verify your email.', 201);
                 }
 
                 $userData = auth()->user();

@@ -193,7 +193,10 @@
                 });
             }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 1ae19f2b08b413525e8e7977daeadbf6f72e427f
             // Delete Button
             function deleteItem(id) {
                 let url = '{{ route('admin.cms.home.advantage.destroy', ':id') }}';

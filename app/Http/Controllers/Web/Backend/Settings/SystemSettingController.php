@@ -33,11 +33,11 @@ class SystemSettingController extends Controller {
         $validator = Validator::make($request->all(), [
             'title'          => 'nullable|string',
             'email'          => 'required|email',
-            'system_name'    => 'nullable|string',
+            'office_time'    => 'nullable|string',
             'copyright_text' => 'nullable|string',
             'logo'           => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
             'favicon'        => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
-            'description'    => 'nullable|string',
+            'address'    => 'nullable|string',
         ]);
 
         if ($validator->fails()) {
@@ -48,11 +48,11 @@ class SystemSettingController extends Controller {
             $setting                 = SystemSetting::firstOrNew();
             $setting->title          = $request->title;
             $setting->email          = $request->email;
-            $setting->system_name    = $request->system_name;
+            $setting->office_time    = $request->office_time;
             $setting->copyright_text = $request->copyright_text;
             $setting->logo           = $request->logo;
             $setting->favicon        = $request->favicon;
-            $setting->description    = $request->description;
+            $setting->address    = $request->address;
 
             if ($request->hasFile('logo')) {
                 $setting->logo = uploadImage($request->file('logo'), 'logos');
