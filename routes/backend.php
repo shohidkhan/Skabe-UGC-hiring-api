@@ -1,11 +1,15 @@
 <?php
 
+use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\HomeBannerController;
 use App\Http\Controllers\Web\Backend\CMS\HomeSkabeWorksController;
 use App\Http\Controllers\Web\Backend\CMS\HomeUGCAdvantageController;
 use App\Http\Controllers\Web\Backend\CMS\HomeUGCController;
+use App\Http\Controllers\Web\Backend\Currency\CurrencyController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
+use App\Http\Controllers\Web\Backend\Interest\InterestController;
+use App\Http\Controllers\Web\Backend\ProductType\ProductTypeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -52,3 +56,19 @@ Route::prefix('/admin')->name('admin.cms.')->group(function(){
         Route::post('/change_status/{id}', 'change_status')->name('home.skabe.change_status');
     });
 });
+
+Route::resource('categories', CategoryController::class)->names('admin.categories');
+Route::post('/category/status/{id}', [CategoryController::class, 'status'])->name('admin.categories.status');
+
+//Currency routes
+Route::resource('currencies', CurrencyController::class)->names('admin.currencies');
+Route::post('/currency/status/{id}', [CurrencyController::class, 'status'])->name('admin.currencies.status');
+
+//Interest routes
+Route::resource('interests', InterestController::class)->names('admin.interests');
+Route::post('/interest/status/{id}', [InterestController::class, 'status'])->name('admin.interests.status');
+
+
+// Product Type routes
+Route::resource('product-types',ProductTypeController::class)->names('admin.product-types');
+Route::post('/product-types/status/{id}', [ProductTypeController::class, 'status'])->name('admin.product-types.status');

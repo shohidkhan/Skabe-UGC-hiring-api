@@ -22,6 +22,12 @@ class DatabaseSeeder extends Seeder
         $this->call(HomeUgcSeeder::class);
         $this->call(CountrySeeder::class);
         $this->call(StateSeeder::class);
+        $this->call(LanguageSeeder::class);
+        $this->call(CurrencySeeder::class);
+        $this->call(PetSeeder::class);
+        $this->call(InterestSeeder::class);
+        $this->call(DietSeeder::class);
+        $this->call(CategorySeeder::class);
         // $this->call(HomeSkabeWorksSeeder::class);
         // $this->call(HomeUGCAdvantageSeeder::class);
     }

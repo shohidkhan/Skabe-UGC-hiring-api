@@ -86,6 +86,42 @@
                 </div>
 
                 <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}"
+                        href="{{ route('admin.categories.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-list" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Categories</span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.product-types.*') ? 'active' : '' }}"
+                        href="{{ route('admin.product-types.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-font-awesome" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Product Types</span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.interests.*') ? 'active' : '' }}"
+                        href="{{ route('admin.interests.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-magnet" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Interests</span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.currencies.*') ? 'active' : '' }}"
+                        href="{{ route('admin.currencies.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-shekel-sign" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Currency</span>
+                    </a>
+                </div>
+                <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}"
                         href="{{ route('admin.faqs.index') }}">
                         <span class="menu-icon">
