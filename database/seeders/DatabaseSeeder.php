@@ -19,5 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call(DynamicPageSeeder::class);
         $this->call(FaqSeeder::class);
         $this->call(HomeBannerSeeder::class);
+        // $this->call(HomeSkabeWorksSeeder::class);
+        // $this->call(HomeUGCAdvantageSeeder::class);
     }
 }

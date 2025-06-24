@@ -13,11 +13,11 @@ return new class extends Migration {
             $table->id();
             $table->string('title')->nullable();
             $table->string('email')->nullable();
-            $table->string('system_name')->nullable();
+            $table->string('office_time')->nullable();
             $table->string('copyright_text')->nullable();
             $table->string('logo')->nullable();
             $table->string('favicon')->nullable();
-            $table->longText('description')->nullable();
+            $table->string('address')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Web\Backend\CMS\HomeBannerController;
+use App\Http\Controllers\Web\Backend\CMS\HomeSkabeWorksController;
 use App\Http\Controllers\Web\Backend\CMS\HomeUGCAdvantageController;
 use App\Http\Controllers\Web\Backend\CMS\HomeUGCController;
 use App\Http\Controllers\Web\Backend\DashboardController;
@@ -39,5 +40,15 @@ Route::prefix('/admin')->name('admin.cms.')->group(function(){
         Route::post('/update/{id}', 'update')->name('home.advantage.update');
         Route::post('/delete/{id}', 'destroy')->name('home.advantage.destroy');
         Route::post('/change_status/{id}', 'change_status')->name('home.advantage.change_status');
+    });
+
+     Route::controller(HomeSkabeWorksController::class)->prefix('/home/skabe/')->group(function(){
+        Route::get('/', 'index')->name('home.skabe.index');
+        Route::get('/create', 'create')->name('home.skabe.create');
+        Route::post('/store', 'store')->name('home.skabe.store');
+        Route::get('/edit/{id}', 'edit')->name('home.skabe.edit');
+        Route::post('/update/{id}', 'update')->name('home.skabe.update');
+        Route::post('/delete/{id}', 'destroy')->name('home.skabe.destroy');
+        Route::post('/change_status/{id}', 'change_status')->name('home.skabe.change_status');
     });
 });

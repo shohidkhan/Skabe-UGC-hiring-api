@@ -61,15 +61,7 @@
                         <span class="menu-title">FAQ</span>
                     </a>
                 </div> --}}
-                 <div class="menu-item">
-                    <a class="menu-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}"
-                        href="{{ route('admin.faqs.index') }}">
-                        <span class="menu-icon">
-                            <i class="fa-solid fa-person-circle-question" style="font-size: 20px"></i>
-                        </span>
-                        <span class="menu-title">FAQ</span>
-                    </a>
-                 </div>
+
 
                 <div data-kt-menu-trigger="click"
                     class="menu-item {{ request()->routeIs(['dynamic_page.*']) ? 'active show' : '' }} menu-accordion">
@@ -93,11 +85,21 @@
                     </div>
                 </div>
 
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}"
+                        href="{{ route('admin.faqs.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-person-circle-question" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">FAQ</span>
+                    </a>
+                </div>
+
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.cms.home.banner.*','admin.cms.home.ugc.*','admin.cms.home.advantage.*']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['admin.cms.home.banner.*','admin.cms.home.ugc.*','admin.cms.home.advantage.*','admin.cms.home.skabe.*']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
-                            <i class="fa-regular fa-file fs-2"></i>
+                            <i class="fa-brands fa-readme" style="font-size: 20px;"></i>
                         </span>
                         <span class="menu-title">CMS</span>
                         <span class="menu-arrow"></span>
@@ -132,6 +134,17 @@
                                     <span class="bullet bullet-dot"></span>
                                 </span>
                                 <span class="menu-title">Home UGC Advantages</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('admin.cms.home.skabe.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.cms.home.skabe.index']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">How Works Skabe</span>
                             </a>
                         </div>
                     </div>

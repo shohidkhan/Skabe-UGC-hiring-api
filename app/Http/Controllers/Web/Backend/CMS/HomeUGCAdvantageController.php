@@ -16,8 +16,8 @@ class HomeUGCAdvantageController extends Controller
         $data = CMS::where('page_name', PageEnum::HOME)
             ->where('section_name', SectionEnum::HOME_ADVANTAGE)
             ->get();
-        if ($request->ajax()) {
 
+        if ($request->ajax()) {
             $data = CMS::where('page_name', PageEnum::HOME)
                 ->where('section_name', SectionEnum::HOME_ADVANTAGE)
                 ->get();
@@ -52,6 +52,8 @@ class HomeUGCAdvantageController extends Controller
                 ->rawColumns(['description', 'action', 'status'])
                 ->make(true);
         }
+
+
         return view('backend.layouts.cms.home.advantage.index', compact('data'));
     }
 
@@ -109,7 +111,7 @@ class HomeUGCAdvantageController extends Controller
         }
     }
 
-     public function change_status(int $id) {
+    public function change_status(int $id) {
         $data = CMS::findOrFail($id);
         if ($data->status == 'inactive') {
 
