@@ -13,26 +13,30 @@ class HomeUGCAdvantageSeeder extends Seeder
      */
     public function run(): void
     {
-        CMS::create([
+        CMS::insert([
             [
                 'page_name' => 'home',
                 'section_name' => 'home_advantage',
                 'description' => 'Authenticity & Trust- UGC feels real and credible - building trust with potential customers.',
+                'created_at' => now(),
             ],
             [
                 'page_name' => 'home',
                 'section_name' => 'home_advantage',
-                'description' => 'Diversity & Reach - Since UGC comes from people with different backgrounds and interests, it creates a diverse mix of content that appeals to various target audiences.'
+                'description' => 'Diversity & Reach - Since UGC comes from people with different backgrounds and interests, it creates a diverse mix of content that appeals to various target audiences.',
+                'created_at' => now(),
             ],
             [
                 'page_name' => 'home',
                 'section_name' => 'home_advantage',
-                'description' => 'Cost-Effective Content - UGC is a budget-friendly way to generate high- quality content.'
+                'description' => 'Cost-Effective Content - UGC is a budget-friendly way to generate high- quality content.',
+                'created_at' => now(),
             ],
             [
                 'page_name' => 'home',
                 'section_name' => 'home_advantage',
-                'description' => 'Higher Click-Through Rates & Lower Costs- Since UGC comes from people with different backgrounds and interests, it creates a diverse mix of content that appeals to various target audiences.'
+                'description' => 'Higher Click-Through Rates & Lower Costs- Since UGC comes from people with different backgrounds and interests, it creates a diverse mix of content that appeals to various target audiences.',
+                'created_at' => now(),
             ],
         ]);
     }

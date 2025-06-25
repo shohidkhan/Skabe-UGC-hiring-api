@@ -28,7 +28,10 @@ class DatabaseSeeder extends Seeder
         $this->call(InterestSeeder::class);
         $this->call(DietSeeder::class);
         $this->call(CategorySeeder::class);
-        // $this->call(HomeSkabeWorksSeeder::class);
-        // $this->call(HomeUGCAdvantageSeeder::class);
+        $this->call(ProductTypeSeeder::class);
+        $this->call(VideoLengthSeeder::class);
+        $this->call(HomeSkabeWorksSeeder::class);
+        $this->call(HomeUGCAdvantageSeeder::class);
+        $this->call(VideoFileSeeder::class);
     }
 }

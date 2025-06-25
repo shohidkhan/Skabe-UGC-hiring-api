@@ -10,6 +10,8 @@ use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\Interest\InterestController;
 use App\Http\Controllers\Web\Backend\ProductType\ProductTypeController;
+use App\Http\Controllers\Web\Backend\VideoFile\VideoFileController;
+use App\Http\Controllers\Web\Backend\VideoLength\VideoLengthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -72,3 +74,13 @@ Route::post('/interest/status/{id}', [InterestController::class, 'status'])->nam
 // Product Type routes
 Route::resource('product-types',ProductTypeController::class)->names('admin.product-types');
 Route::post('/product-types/status/{id}', [ProductTypeController::class, 'status'])->name('admin.product-types.status');
+
+
+//video length routes
+Route::resource('video-lengths', VideoLengthController::class)->names('admin.video-lengths');
+Route::post('/video-lengths/status/{id}', [VideoLengthController::class, 'status'])->name('admin.video-lengths.status');
+
+
+// video files routes
+Route::resource('video-files', VideoFileController::class)->names('admin.video-files');
+Route::post('/video-files/status/{id}', [VideoFileController::class, 'status'])->name('admin.video-files.status');

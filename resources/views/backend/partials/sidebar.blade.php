@@ -104,6 +104,24 @@
                     </a>
                 </div>
                 <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.video-files.*') ? 'active' : '' }}"
+                        href="{{ route('admin.video-files.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-file-video" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Video File</span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.video-lengths.*') ? 'active' : '' }}"
+                        href="{{ route('admin.video-lengths.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-video" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Video Length</span>
+                    </a>
+                </div>
+                <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.interests.*') ? 'active' : '' }}"
                         href="{{ route('admin.interests.index') }}">
                         <span class="menu-icon">
