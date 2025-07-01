@@ -96,7 +96,7 @@ class LoginController extends Controller {
                     $userData->verification_token = Str::random(64);
                     $userData->token_expires_at = Carbon::now()->addMinutes(1);
                     $userData->save();
-                    $verificationUrl = url('/verify-email/' . $userData->verification_token);
+                    $verificationUrl = url('/api/verify-email/' . $userData->verification_token);
                     Mail::to($userData->email)->send(new VerifyEmail($verificationUrl,$userData));
                     return $this->success($userData, 'We have sent you an email to verify your email.', 201);
                 }

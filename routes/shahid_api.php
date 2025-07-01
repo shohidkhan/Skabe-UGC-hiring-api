@@ -1,8 +1,36 @@
 <?php
 
+use App\Http\Controllers\Api\Category\CategoryController;
+use App\Http\Controllers\Api\Company\CompanyProfileController;
 use App\Http\Controllers\Api\Contact\ContactController;
+use App\Http\Controllers\Api\Country\CountryController;
+use App\Http\Controllers\Api\Currency\CurrencyController;
+use App\Http\Controllers\Api\Interest\InterestController;
+use App\Http\Controllers\Api\Language\LanguageController;
+use App\Http\Controllers\Api\ProductType\ProductTypeController;
+use App\Http\Controllers\Api\State\StateController;
+use App\Http\Controllers\Api\VideoFile\VideoFileController;
+use App\Http\Controllers\Api\VideoLength\VideoLengthController;
 use Illuminate\Support\Facades\Route;
 
 
 Route::post('/contact',[ContactController::class,'store']);
 
+
+Route::middleware('jwt.verify')->group(function(){
+    Route::middleware('company')->prefix('/company')->group(function(){
+        Route::get("/details",[CompanyProfileController::class,'index']);
+    });
+});
+
+//Categories api
+
+Route::get('/categories',[CategoryController::class,'index']);
+Route::get('/product-types',[ProductTypeController::class,'index']);
+Route::get('/video-files',[VideoFileController::class,'index']);
+Route::get('/video-lengths',[VideoLengthController::class,'index']);
+Route::get('/interests',[InterestController::class,'index']);
+Route::get('/currencies',[CurrencyController::class,'index']);
+Route::get('/languages',[LanguageController::class,'index']);
+Route::get('/countries',[CountryController::class,'index']);
+Route::get('/states',[StateController::class,'index']);

@@ -65,13 +65,12 @@ class ProductTypeController extends Controller
      */
     public function store(Request $request)
     {
-        $validator=Validator::make($request->all(), [
+
+         $request->validate( [
             'name' => 'required|string|max:255',
-            'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+             'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-        if ($validator->fails()) {
-            return redirect()->back()->withErrors($validator)->withInput();
-        }
+
 
         $iconName = null;
         if ($request->hasFile('icon')) {
@@ -111,15 +110,10 @@ class ProductTypeController extends Controller
     {
 
         // dd($request->icon);
-        $validator=Validator::make($request->all(), [
+        $request->validate( [
             'name' => 'required|string|max:255',
-            // 'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+             'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-        if ($validator->fails()) {
-            return redirect()->back()->with('t-error',$validator->errors());
-        }
-
-        // dd($request->hasFile('icon'));
 
         $product_type = ProductType::findOrFail($id);
 

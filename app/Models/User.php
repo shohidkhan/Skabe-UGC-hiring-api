@@ -45,11 +45,6 @@ class User extends Authenticatable implements JWTSubject
      */
     protected $hidden = [
         'password',
-        'remember_token',
-        'email_verified_at',
-        'role',
-        'provider',
-        'provider_id',
         'created_at',
         'updated_at',
         'deleted_at',
@@ -68,6 +63,16 @@ class User extends Authenticatable implements JWTSubject
             'is_premium' => 'boolean',
             'id' => 'integer',
         ];
+    }
+
+    public function userDetails(){
+        return $this->hasOne(UserDetails::class,'user_id');
+    }
+    public function ugcProfile(){
+        return $this->hasOne(UGCProfile::class,'user_id');
+    }
+    public function companyProfile(){
+        return $this->hasOne(CompanyProfile::class,'user_id');
     }
 
 }

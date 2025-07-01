@@ -57,14 +57,14 @@ class RegisterController extends Controller {
             $user->role = $request->input('role');
             $user->phone = $request->input('phone');
             $user->agree_to_terms = $request->input('agree_to_terms');
-            $user->verification_token = Str::random(64);
+            $user->verification_token = Str::random(10);
             $user->token_expires_at = Carbon::now()->addMinutes(1);
             $user->save();
 
             // $token = JWTAuth::fromUser($user);
             // $user->setAttribute('token', $token);
 
-            $verificationUrl = url('/verify-email/' . $user->verification_token);
+            $verificationUrl = url('/api/verify-email/' . $user->verification_token);
 
             Mail::to($user->email)->send(new VerifyEmail($verificationUrl,$user));
 
@@ -93,14 +93,13 @@ class RegisterController extends Controller {
             }
 
             $user->email_verified_at = Carbon::now();
-            $user->verification_token = null;
             $user->token_expires_at = null;
             $user->save();
 
             $token = JWTAuth::fromUser($user);
             $user->setAttribute('token', $token);
 
-            return $this->success($user, 'Email verified successfully.', 200);
+            return redirect()->away('https://yourfrontend.com/email-verified-successfully');
 
         }catch (\Exception $e) {
             return $this->error([], $e->getMessage(), 500);
