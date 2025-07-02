@@ -21,14 +21,9 @@ class RegisterController extends Controller {
 
     use ApiResponse;
 
-
-
-
     public function userRegister(Request $request) {
 
-        $validator = Validator::make($request->all(), [
-            'first_name'           => 'required|string|max:255',
-            'last_name'           => 'required|string|max:255',
+        $rules = [
             'email'          => 'required|email|unique:users,email',
             'phone'=>'required|numeric',
             'password'       => [
@@ -37,13 +32,22 @@ class RegisterController extends Controller {
                 'min:8',
                 Password::min(8)->mixedCase(),
             ],
-            'role'=>'required|string',
-            'company_name'=>'nullable|string',
             'agree_to_terms'=> 'required|boolean',
-        ]);
+        ];
+
+        if($request->role == 'company'){
+            $rules['company_name'] = 'required|string';
+        }
+
+        if($request->role == 'ugc'){
+            $rules['first_name'] = 'required|string|max:255';
+            $rules['last_name'] = 'required|string|max:255';
+        }
+
+        $validator=Validator::make($request->all(),$rules);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), $validator->errors()->first(), 422);
         }
 
         try {

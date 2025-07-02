@@ -18,7 +18,6 @@ return new class extends Migration
                     ->cascadeOnUpdate()
                     ->restrictOnDelete();
             $table->json('pets')->nullable();
-            $table->string('designation')->nullable();
             $table->string('gender')->nullable();
             $table->string('age')->nullable();
             $table->string('diet')->nullable();

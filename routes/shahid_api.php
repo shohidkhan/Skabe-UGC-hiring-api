@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Interest\InterestController;
 use App\Http\Controllers\Api\Language\LanguageController;
 use App\Http\Controllers\Api\ProductType\ProductTypeController;
 use App\Http\Controllers\Api\State\StateController;
+use App\Http\Controllers\Api\UGCCreator\UGCProfileController;
 use App\Http\Controllers\Api\VideoFile\VideoFileController;
 use App\Http\Controllers\Api\VideoLength\VideoLengthController;
 use Illuminate\Support\Facades\Route;
@@ -20,7 +21,13 @@ Route::post('/contact',[ContactController::class,'store']);
 Route::middleware('jwt.verify')->group(function(){
     Route::middleware('company')->prefix('/company')->group(function(){
         Route::get("/details",[CompanyProfileController::class,'index']);
+        Route::post("/update/details",[CompanyProfileController::class,'update']);
     });
+    Route::middleware('ugc')->prefix('/ugc')->group(function(){
+        Route::get("/details",[UGCProfileController::class,'index']);
+        Route::post("/update/details",[UGCProfileController::class,'update']);
+    });
+
 });
 
 //Categories api
