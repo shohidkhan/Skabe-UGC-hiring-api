@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Interest\InterestController;
 use App\Http\Controllers\Api\Language\LanguageController;
 use App\Http\Controllers\Api\ProductType\ProductTypeController;
 use App\Http\Controllers\Api\State\StateController;
+use App\Http\Controllers\Api\UGCCreator\PortfolioController;
 use App\Http\Controllers\Api\UGCCreator\UGCProfileController;
 use App\Http\Controllers\Api\VideoFile\VideoFileController;
 use App\Http\Controllers\Api\VideoLength\VideoLengthController;
@@ -26,6 +27,16 @@ Route::middleware('jwt.verify')->group(function(){
     Route::middleware('ugc')->prefix('/ugc')->group(function(){
         Route::get("/details",[UGCProfileController::class,'index']);
         Route::post("/update/details",[UGCProfileController::class,'update']);
+
+        //UGC Creator portfolio routes
+        Route::controller(PortfolioController::class)->group(function(){
+            Route::get('/portfolios','index');
+            Route::post('/create/portfolio','store');
+            Route::get('/get/portfolio/{id}','show');
+            Route::get('/download/portfolio/{id}','download');
+            Route::post('/update/portfolio/{id}','update');
+            Route::delete('/delete/portfolio/{id}','destroy');
+        });
     });
 
 });
