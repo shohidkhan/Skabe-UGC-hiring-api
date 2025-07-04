@@ -10,16 +10,18 @@ use Illuminate\Http\Request;
 
 class HomeBannerController extends Controller
 {
-
-    public function index() {
+    public function index()
+    {
         $data = CMS::where('page_name', PageEnum::HOME)
             ->where('section_name', SectionEnum::HOME_BANNER)
             ->first();
 
         return view('backend.layouts.cms.home.banner.index', compact('data'));
     }
-    public function store(Request $request){
-        $data=CMS::where('page_name',PageEnum::HOME)->where('section_name',SectionEnum::HOME_BANNER)->first();
+
+    public function store(Request $request)
+    {
+        $data = CMS::where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_BANNER)->first();
 
         CMS::updateOrCreate(
             ['page_name' => PageEnum::HOME, 'section_name' => SectionEnum::HOME_BANNER],

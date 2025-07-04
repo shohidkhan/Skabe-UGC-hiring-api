@@ -15,13 +15,14 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')
-                    ->cascadeOnUpdate()
-                    ->restrictOnDelete();
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->json('pets')->nullable();
             $table->string('gender')->nullable();
             $table->string('age')->nullable();
             $table->string('diet')->nullable();
             $table->string('stripe_account_id')->nullable();
+            $table->enum('stripe_account_status', ['Enabled', 'Rejected', 'pending'])->default('pending');
             $table->timestamps();
         });
     }

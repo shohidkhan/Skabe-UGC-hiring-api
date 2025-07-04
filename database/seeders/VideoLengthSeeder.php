@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\VideoLength;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class VideoLengthSeeder extends Seeder
@@ -15,23 +14,23 @@ class VideoLengthSeeder extends Seeder
     {
         VideoLength::insert([
             [
-                'length'=>15,
-                'icon'=>'/backend/images/15.png',
+                'length' => 15,
+                'icon' => '/backend/images/15.png',
                 'created_at' => now(),
             ],
             [
-                'length'=>30,
-                'icon'=>'/backend/images/30.png',
+                'length' => 30,
+                'icon' => '/backend/images/30.png',
                 'created_at' => now(),
             ],
             [
-                'length'=>60,
-                'icon'=>'/backend/images/60s.png',
+                'length' => 60,
+                'icon' => '/backend/images/60s.png',
                 'created_at' => now(),
             ],
             [
-                'length'=>90,
-                'icon'=>'/backend/images/90.png',
+                'length' => 90,
+                'icon' => '/backend/images/90.png',
                 'created_at' => now(),
             ],
         ]);

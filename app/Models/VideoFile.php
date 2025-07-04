@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class VideoFile extends Model
 {
-    protected $guarded=[];
+    protected $guarded = [];
 }

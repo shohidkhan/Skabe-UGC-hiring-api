@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('ugc_profile_id');
             $table->foreign('ugc_profile_id')->references('id')->on('u_g_c_profiles')
-                    ->cascadeOnUpdate()
-                    ->restrictOnDelete();
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->unsignedBigInteger('interest_id');
             $table->foreign('interest_id')->references('id')->on('interests')
-                    ->cascadeOnUpdate()
-                    ->restrictOnDelete();
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->timestamps();
         });
     }

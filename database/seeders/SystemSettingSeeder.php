@@ -15,15 +15,15 @@ class SystemSettingSeeder extends Seeder
     {
         SystemSetting::insert([
             [
-                'id'             => 1,
-                'title'          => 'The Title',
-                'email'          => 'support@gmail.com',
-                'office_time'    => '8:00 a.m.–6:00 p.m.',
+                'id' => 1,
+                'title' => 'The Title',
+                'email' => 'support@gmail.com',
+                'office_time' => '8:00 a.m.–6:00 p.m.',
                 'copyright_text' => 'Copyright © 2025-2026 | SKABE  - All rights reserved',
-                'logo'           => null,
-                'favicon'        => null,
-                'address'    => ' SKABE GBR Josef-Ries- Straße 11, 99086 Erfurt',
-                'created_at'     => Carbon::now(),
+                'logo' => null,
+                'favicon' => null,
+                'address' => ' SKABE GBR Josef-Ries- Straße 11, 99086 Erfurt',
+                'created_at' => Carbon::now(),
             ],
         ]);
     }

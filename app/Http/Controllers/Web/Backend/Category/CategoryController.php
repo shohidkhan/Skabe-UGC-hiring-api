@@ -13,7 +13,8 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         if ($request->ajax()) {
 
             $data = Category::latest();
@@ -23,20 +24,20 @@ class CategoryController extends Controller
 
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
-                    $status .= ' <input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" getAreaid="' . $data->id . '" name="status"';
-                    if ($data->status == "active") {
-                        $status .= "checked";
+                    $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
+                    if ($data->status == 'active') {
+                        $status .= 'checked';
                     }
-                    $status .= '><label for="customSwitch' . $data->id . '" class="form-check-label" for="customSwitch"></label></div>';
+                    $status .= '><label for="customSwitch'.$data->id.'" class="form-check-label" for="customSwitch"></label></div>';
 
                     return $status;
                 })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="' . route('admin.categories.edit', ['category' => $data->id]) . '" class="text-white btn btn-primary" title="Edit">
+                              <a href="'.route('admin.categories.edit', ['category' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
-                              <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                              <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                               <i class="bi bi-trash"></i>
                             </a>
                             </div></div>';
@@ -44,6 +45,7 @@ class CategoryController extends Controller
                 ->rawColumns(['question', 'answer', 'action', 'status'])
                 ->make(true);
         }
+
         return view('backend.layouts.category.index');
     }
 
@@ -60,14 +62,14 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        $validator=Validator::make($request->all(), [
+        $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
         ]);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $category=Category::create([
+        $category = Category::create([
             'name' => $request->name,
         ]);
 
@@ -88,6 +90,7 @@ class CategoryController extends Controller
     public function edit(string $id)
     {
         $data = Category::findOrFail($id);
+
         return view('backend.layouts.category.edit', compact('data'));
     }
 
@@ -100,7 +103,7 @@ class CategoryController extends Controller
             'name' => 'required|string|max:255',
         ]);
         if ($validator->fails()) {
-            return redirect()->back()->with('t-error',$validator->errors());
+            return redirect()->back()->with('t-error', $validator->errors());
         }
 
         $category = Category::findOrFail($id);
@@ -116,17 +119,19 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        $category= Category::findOrFail($id);
+        $category = Category::findOrFail($id);
         $category->delete();
+
         return response()->json([
             'success' => true,
             'message' => 'Category deleted successfully.',
         ]);
     }
 
-    public function  status($id){
+    public function status($id)
+    {
         $data = Category::findOrFail($id);
-         if ($data->status == 'inactive') {
+        if ($data->status == 'inactive') {
 
             // return $data;
             $data->status = 'active';
@@ -135,7 +140,7 @@ class CategoryController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Published Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         } else {
             $data->status = 'inactive';
@@ -144,7 +149,7 @@ class CategoryController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unpublished Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         }
     }

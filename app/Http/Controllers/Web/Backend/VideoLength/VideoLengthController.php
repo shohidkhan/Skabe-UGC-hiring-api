@@ -10,7 +10,8 @@ use Yajra\DataTables\Facades\DataTables;
 
 class VideoLengthController extends Controller
 {
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         if ($request->ajax()) {
 
             $data = VideoLength::latest();
@@ -23,7 +24,8 @@ class VideoLengthController extends Controller
                 ->addColumn('icon', function ($data) {
                     if ($data->icon) {
                         $url = asset($data->icon);
-                        return '<img src="' . $url . '" alt="image" width="50px" height="50px" style="margin-left:20px;">';
+
+                        return '<img src="'.$url.'" alt="image" width="50px" height="50px" style="margin-left:20px;">';
                     } else {
                         return '<span>No Image Available</span>';
                     }
@@ -31,27 +33,28 @@ class VideoLengthController extends Controller
 
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
-                    $status .= ' <input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" getAreaid="' . $data->id . '" name="status"';
-                    if ($data->status == "active") {
-                        $status .= "checked";
+                    $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
+                    if ($data->status == 'active') {
+                        $status .= 'checked';
                     }
-                    $status .= '><label for="customSwitch' . $data->id . '" class="form-check-label" for="customSwitch"></label></div>';
+                    $status .= '><label for="customSwitch'.$data->id.'" class="form-check-label" for="customSwitch"></label></div>';
 
                     return $status;
                 })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="' . route('admin.video-lengths.edit', ['video_length' => $data->id]) . '" class="text-white btn btn-primary" title="Edit">
+                              <a href="'.route('admin.video-lengths.edit', ['video_length' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
-                              <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                              <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                               <i class="bi bi-trash"></i>
                             </a>
                             </div></div>';
                 })
-                ->rawColumns(['icon', 'length','action', 'status'])
+                ->rawColumns(['icon', 'length', 'action', 'status'])
                 ->make(true);
         }
+
         return view('backend.layouts.video_length.index');
     }
 
@@ -68,7 +71,7 @@ class VideoLengthController extends Controller
      */
     public function store(Request $request)
     {
-        $validator=Validator::make($request->all(), [
+        $validator = Validator::make($request->all(), [
             'length' => 'required|numeric|max:255',
             'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
@@ -78,11 +81,11 @@ class VideoLengthController extends Controller
 
         $iconName = null;
         if ($request->hasFile('icon')) {
-                $icon                        = $request->file('icon');
-                $iconName                    = uploadImage($icon, 'video_length');
+            $icon = $request->file('icon');
+            $iconName = uploadImage($icon, 'video_length');
         }
 
-        $video_length=VideoLength::create([
+        $video_length = VideoLength::create([
             'length' => $request->length,
             'icon' => $iconName,
         ]);
@@ -104,6 +107,7 @@ class VideoLengthController extends Controller
     public function edit(string $id)
     {
         $data = VideoLength::findOrFail($id);
+
         return view('backend.layouts.video_length.edit', compact('data'));
     }
 
@@ -114,7 +118,7 @@ class VideoLengthController extends Controller
     {
 
         // dd($request->icon);
-        $request->validate( [
+        $request->validate([
             'length' => 'required|numeric|max:255',
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
@@ -125,7 +129,6 @@ class VideoLengthController extends Controller
         // dd($request->hasFile('icon'));
 
         $video_length = VideoLength::findOrFail($id);
-
 
         if ($request->hasFile('icon')) {
             // Delete old icon if it exists
@@ -157,7 +160,7 @@ class VideoLengthController extends Controller
      */
     public function destroy(string $id)
     {
-        $video_length= VideoLength::findOrFail($id);
+        $video_length = VideoLength::findOrFail($id);
         if ($video_length->icon) {
             $previousImagePath = public_path($video_length->icon);
             if (file_exists($previousImagePath)) {
@@ -165,15 +168,17 @@ class VideoLengthController extends Controller
             }
         }
         $video_length->delete();
+
         return response()->json([
             'success' => true,
             'message' => 'product type deleted successfully.',
         ]);
     }
 
-    public function  status($id){
+    public function status($id)
+    {
         $data = VideoLength::findOrFail($id);
-         if ($data->status == 'inactive') {
+        if ($data->status == 'inactive') {
 
             // return $data;
             $data->status = 'active';
@@ -182,7 +187,7 @@ class VideoLengthController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Published Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         } else {
             $data->status = 'inactive';
@@ -191,7 +196,7 @@ class VideoLengthController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unpublished Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         }
     }

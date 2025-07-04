@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('phone');
             $table->string('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('role', ['admin','ugc', 'company']);
+            $table->enum('role', ['admin', 'ugc', 'company']);
             $table->string('avatar')->nullable();
             $table->boolean('agree_to_terms')->default(false);
             $table->string('verification_token')->nullable();

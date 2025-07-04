@@ -11,15 +11,18 @@ use Illuminate\Support\Facades\Validator;
 
 class HomeUGCController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         $data = CMS::where('page_name', PageEnum::HOME)
             ->where('section_name', SectionEnum::HOME_UGC)
             ->first();
 
         return view('backend.layouts.cms.home.ugc.index', compact('data'));
     }
-    public function store(Request $request){
-        $validator =Validator::make($request->all(),[
+
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
             'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'creators' => 'nullable|string',
@@ -28,23 +31,21 @@ class HomeUGCController extends Controller
             'projects' => 'nullable|string',
         ]);
 
-
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-
-        $data=CMS::where('page_name',PageEnum::HOME)->where('section_name',SectionEnum::HOME_UGC)->first();
+        $data = CMS::where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_UGC)->first();
 
         CMS::updateOrCreate(
             ['page_name' => PageEnum::HOME, 'section_name' => SectionEnum::HOME_UGC],
             [
                 'title' => $request->title,
                 'description' => $request->description,
-                'creators'=> $request->creators,
-                'brands'=> $request->brands,
-                'satisfaction'=> $request->satisfaction,
-                'projects'=> $request->projects,
+                'creators' => $request->creators,
+                'brands' => $request->brands,
+                'satisfaction' => $request->satisfaction,
+                'projects' => $request->projects,
             ]
         );
 

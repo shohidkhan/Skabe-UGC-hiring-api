@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Currency;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class CurrencySeeder extends Seeder
@@ -13,7 +12,7 @@ class CurrencySeeder extends Seeder
      */
     public function run(): void
     {
-          $currencies = [
+        $currencies = [
             ['id' => 1, 'name' => 'US Dollar', 'code' => 'USD', 'symbol' => '$'],
             ['id' => 2, 'name' => 'Euro', 'code' => 'EUR', 'symbol' => '€'],
             ['id' => 3, 'name' => 'British Pound', 'code' => 'GBP', 'symbol' => '£'],

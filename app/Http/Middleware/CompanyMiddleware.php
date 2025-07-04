@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 class CompanyMiddleware
 {
     use ApiResponse;
+
     /**
      * Handle an incoming request.
      *
@@ -17,10 +18,10 @@ class CompanyMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $user=auth()->user();
+        $user = auth()->user();
         // return response()->json($user);
-        if($user->role !== 'company'){
-            return $this->error([],'You do not have right access for this route.',422);
+        if ($user->role !== 'company') {
+            return $this->error([], 'You do not have right access for this route.', 422);
         }
 
         return $next($request);

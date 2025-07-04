@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\CMS;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class HomeSkabeWorksSeeder extends Seeder
@@ -13,7 +12,7 @@ class HomeSkabeWorksSeeder extends Seeder
      */
     public function run(): void
     {
-         CMS::insert([
+        CMS::insert([
             [
                 'page_name' => 'home',
                 'section_name' => 'home_skabe',
@@ -49,7 +48,6 @@ class HomeSkabeWorksSeeder extends Seeder
                 'type' => 'company',
                 'created_at' => now(),
             ],
-
 
             [
                 'page_name' => 'home',

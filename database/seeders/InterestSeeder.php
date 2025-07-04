@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -13,7 +12,7 @@ class InterestSeeder extends Seeder
      */
     public function run(): void
     {
-         $diets = [
+        $diets = [
             ['name' => 'Vegetarian'],
             ['name' => 'Vegan'],
             ['name' => 'Pescatarian'],

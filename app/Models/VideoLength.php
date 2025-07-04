@@ -8,8 +8,8 @@ class VideoLength extends Model
 {
     protected $guarded = [];
 
-    public function products(){
-        return $this->hasMany(Product::class,"video_length_id");
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'video_length_id');
     }
-
 }

@@ -8,14 +8,18 @@ class Order extends Model
 {
     protected $guarded = [];
 
-    public function ugcCreator(){
-        return $this->belongsTo(UGCProfile::class,'ugc_creator_id');
+    public function ugcCreator()
+    {
+        return $this->belongsTo(UGCProfile::class, 'ugc_creator_id');
     }
 
-    public function company(){
-        return $this->belongsTo(CompanyProfile::class,'company_id');
+    public function company()
+    {
+        return $this->belongsTo(CompanyProfile::class, 'company_id');
     }
-    public function product(){
-        return $this->belongsTo(Product::class,'product_id');
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class, 'product_id');
     }
 }

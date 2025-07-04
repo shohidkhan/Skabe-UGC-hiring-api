@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Interest\InterestController;
 use App\Http\Controllers\Api\Language\LanguageController;
 use App\Http\Controllers\Api\ProductType\ProductTypeController;
 use App\Http\Controllers\Api\State\StateController;
+use App\Http\Controllers\Api\StripeConnectController;
 use App\Http\Controllers\Api\UGCCreator\PortfolioController;
 use App\Http\Controllers\Api\UGCCreator\ProductController;
 use App\Http\Controllers\Api\UGCCreator\UGCProfileController;
@@ -17,51 +18,55 @@ use App\Http\Controllers\Api\VideoFile\VideoFileController;
 use App\Http\Controllers\Api\VideoLength\VideoLengthController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/contact', [ContactController::class, 'store']);
 
-Route::post('/contact',[ContactController::class,'store']);
-
-
-Route::middleware('jwt.verify')->group(function(){
-    Route::middleware('company')->prefix('/company')->group(function(){
-        Route::get("/details",[CompanyProfileController::class,'index']);
-        Route::post("/update/details",[CompanyProfileController::class,'update']);
+Route::middleware('jwt.verify')->group(function () {
+    Route::middleware('company')->prefix('/company')->group(function () {
+        Route::get('/details', [CompanyProfileController::class, 'index']);
+        Route::post('/update/details', [CompanyProfileController::class, 'update']);
     });
-    Route::middleware('ugc')->prefix('/ugc')->group(function(){
-        Route::get("/details",[UGCProfileController::class,'index']);
-        Route::post("/update/details",[UGCProfileController::class,'update']);
+    Route::middleware('ugc')->prefix('/ugc')->group(function () {
+        Route::get('/details', [UGCProfileController::class, 'index']);
+        Route::post('/update/details', [UGCProfileController::class, 'update']);
 
-        //UGC Creator portfolio routes
-        Route::controller(PortfolioController::class)->group(function(){
-            Route::get('/portfolios','index');
-            Route::post('/create/portfolio','store');
-            Route::get('/get/portfolio/{id}','show');
-            Route::get('/download/portfolio/{id}','download');
-            Route::post('/update/portfolio/{id}','update');
-            Route::delete('/delete/portfolio/{id}','destroy');
+        // UGC Creator portfolio routes
+        Route::controller(PortfolioController::class)->group(function () {
+            Route::get('/portfolios', 'index');
+            Route::post('/create/portfolio', 'store');
+            Route::get('/get/portfolio/{id}', 'show');
+            Route::get('/download/portfolio/{id}', 'download');
+            Route::post('/update/portfolio/{id}', 'update');
+            Route::delete('/delete/portfolio/{id}', 'destroy');
         });
 
-
-        Route::controller(ProductController::class)->group(function(){
-            Route::post("/create/product","store");
-            Route::get('/product/lists','index');
-            Route::get('/single/product/{id}','show');
-            Route::post('/update/product/{id}','update');
+        Route::controller(ProductController::class)->group(function () {
+            Route::post('/create/product', 'store');
+            Route::get('/product/lists', 'index');
+            Route::get('/single/product/{id}', 'show');
+            Route::post('/update/product/{id}', 'update');
         });
+
+        Route::post('/stripe/connect', [StripeConnectController::class, 'connect']);
+
     });
 });
 
-//Categories api
+// Categories api
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/product-types', [ProductTypeController::class, 'index']);
+Route::get('/video-files', [VideoFileController::class, 'index']);
+Route::get('/video-lengths', [VideoLengthController::class, 'index']);
+Route::get('/interests', [InterestController::class, 'index']);
+Route::get('/currencies', [CurrencyController::class, 'index']);
+Route::get('/languages', [LanguageController::class, 'index']);
+Route::get('/countries', [CountryController::class, 'index']);
+Route::get('/states', [StateController::class, 'index']);
 
-Route::get('/categories',[CategoryController::class,'index']);
-Route::get('/product-types',[ProductTypeController::class,'index']);
-Route::get('/video-files',[VideoFileController::class,'index']);
-Route::get('/video-lengths',[VideoLengthController::class,'index']);
-Route::get('/interests',[InterestController::class,'index']);
-Route::get('/currencies',[CurrencyController::class,'index']);
-Route::get('/languages',[LanguageController::class,'index']);
-Route::get('/countries',[CountryController::class,'index']);
-Route::get('/states',[StateController::class,'index']);
+// UGC Creator public route
 
-//UGC Creator public route
+Route::get('/ugc/creators', [UGCCreatorController::class, 'index']);
 
-Route::get('/ugc/creators',[UGCCreatorController::class,'index']);
+Route::controller(StripeConnectController::class)->group(function () {
+    Route::get('/connect/success', 'success')->name('connect.success');
+    Route::get('/connect/cancel', 'cancel')->name('connect.cancel');
+});

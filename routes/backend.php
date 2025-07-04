@@ -15,7 +15,7 @@ use App\Http\Controllers\Web\Backend\VideoLength\VideoLengthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
-//FAQ Routes
+// FAQ Routes
 Route::controller(FaqController::class)->group(function () {
     Route::get('/faqs', 'index')->name('admin.faqs.index');
     Route::get('/faqs/create', 'create')->name('admin.faqs.create');
@@ -26,19 +26,18 @@ Route::controller(FaqController::class)->group(function () {
     Route::post('/faqs/destroy/{id}', 'destroy')->name('admin.faqs.destroy');
 });
 
-
-Route::prefix('/admin')->name('admin.cms.')->group(function(){
-    Route::controller(HomeBannerController::class)->prefix('/home/banner/')->group(function(){
+Route::prefix('/admin')->name('admin.cms.')->group(function () {
+    Route::controller(HomeBannerController::class)->prefix('/home/banner/')->group(function () {
         Route::get('/', 'index')->name('home.banner.index');
         Route::post('/store', 'store')->name('home.banner.store');
     });
 
-    Route::controller(HomeUGCController::class)->prefix('/home/ugc/')->group(function(){
+    Route::controller(HomeUGCController::class)->prefix('/home/ugc/')->group(function () {
         Route::get('/', 'index')->name('home.ugc.index');
         Route::post('/store', 'store')->name('home.ugc.store');
     });
 
-    Route::controller(HomeUGCAdvantageController::class)->prefix('/home/advantage/')->group(function(){
+    Route::controller(HomeUGCAdvantageController::class)->prefix('/home/advantage/')->group(function () {
         Route::get('/', 'index')->name('home.advantage.index');
         Route::get('/create', 'create')->name('home.advantage.create');
         Route::post('/store', 'store')->name('home.advantage.store');
@@ -48,7 +47,7 @@ Route::prefix('/admin')->name('admin.cms.')->group(function(){
         Route::post('/change_status/{id}', 'change_status')->name('home.advantage.change_status');
     });
 
-     Route::controller(HomeSkabeWorksController::class)->prefix('/home/skabe/')->group(function(){
+    Route::controller(HomeSkabeWorksController::class)->prefix('/home/skabe/')->group(function () {
         Route::get('/', 'index')->name('home.skabe.index');
         Route::get('/create', 'create')->name('home.skabe.create');
         Route::post('/store', 'store')->name('home.skabe.store');
@@ -62,24 +61,21 @@ Route::prefix('/admin')->name('admin.cms.')->group(function(){
 Route::resource('categories', CategoryController::class)->names('admin.categories');
 Route::post('/category/status/{id}', [CategoryController::class, 'status'])->name('admin.categories.status');
 
-//Currency routes
+// Currency routes
 Route::resource('currencies', CurrencyController::class)->names('admin.currencies');
 Route::post('/currency/status/{id}', [CurrencyController::class, 'status'])->name('admin.currencies.status');
 
-//Interest routes
+// Interest routes
 Route::resource('interests', InterestController::class)->names('admin.interests');
 Route::post('/interest/status/{id}', [InterestController::class, 'status'])->name('admin.interests.status');
 
-
 // Product Type routes
-Route::resource('product-types',ProductTypeController::class)->names('admin.product-types');
+Route::resource('product-types', ProductTypeController::class)->names('admin.product-types');
 Route::post('/product-types/status/{id}', [ProductTypeController::class, 'status'])->name('admin.product-types.status');
 
-
-//video length routes
+// video length routes
 Route::resource('video-lengths', VideoLengthController::class)->names('admin.video-lengths');
 Route::post('/video-lengths/status/{id}', [VideoLengthController::class, 'status'])->name('admin.video-lengths.status');
-
 
 // video files routes
 Route::resource('video-files', VideoFileController::class)->names('admin.video-files');

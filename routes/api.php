@@ -1,11 +1,10 @@
 <?php
 
 use App\Http\Controllers\Api\Auth\LoginController;
-use App\Http\Controllers\Api\CategoryController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\UserController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,18 +17,17 @@ use App\Http\Controllers\Api\UserController;
 |
 */
 
-
-//Social Login
+// Social Login
 Route::post('/social-login', [SocialAuthController::class, 'socialLogin']);
 
-//Register API
+// Register API
 Route::controller(RegisterController::class)->prefix('users/register')->group(function () {
     // User Register
     Route::post('/', 'userRegister');
 });
 Route::get('/verify-email/{token}', [RegisterController::class, 'verifyEmail']);
 
-//Login API
+// Login API
 Route::controller(LoginController::class)->prefix('users/login')->group(function () {
 
     // User Login
@@ -44,11 +42,11 @@ Route::controller(LoginController::class)->prefix('users/login')->group(function
     // Verify OTP
     Route::post('/otp-verify', 'otpVerify');
 
-    //Reset Password
+    // Reset Password
     Route::post('/reset-password', 'resetPassword');
 });
 
-Route::group(['middleware' => ['jwt.verify']], function() {
+Route::group(['middleware' => ['jwt.verify']], function () {
 
     Route::controller(UserController::class)->prefix('users')->group(function () {
         Route::get('/data', 'userData');

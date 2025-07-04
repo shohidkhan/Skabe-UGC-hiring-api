@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 class UGCMiddleware
 {
     use ApiResponse;
+
     /**
      * Handle an incoming request.
      *
@@ -17,10 +18,11 @@ class UGCMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $user=auth()->user();
-        if($user->role !== 'ugc'){
-            return $this->error([],'You do not have right access for this route.',422);
+        $user = auth()->user();
+        if ($user->role !== 'ugc') {
+            return $this->error([], 'You do not have right access for this route.', 422);
         }
+
         return $next($request);
     }
 }

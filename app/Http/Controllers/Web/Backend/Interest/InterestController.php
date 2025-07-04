@@ -10,7 +10,8 @@ use Yajra\DataTables\DataTables;
 
 class InterestController extends Controller
 {
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         if ($request->ajax()) {
 
             $data = Interest::latest();
@@ -20,20 +21,20 @@ class InterestController extends Controller
 
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
-                    $status .= ' <input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" getAreaid="' . $data->id . '" name="status"';
-                    if ($data->status == "active") {
-                        $status .= "checked";
+                    $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
+                    if ($data->status == 'active') {
+                        $status .= 'checked';
                     }
-                    $status .= '><label for="customSwitch' . $data->id . '" class="form-check-label" for="customSwitch"></label></div>';
+                    $status .= '><label for="customSwitch'.$data->id.'" class="form-check-label" for="customSwitch"></label></div>';
 
                     return $status;
                 })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="' . route('admin.interests.edit', ['interest' => $data->id]) . '" class="text-white btn btn-primary" title="Edit">
+                              <a href="'.route('admin.interests.edit', ['interest' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
-                              <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                              <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                               <i class="bi bi-trash"></i>
                             </a>
                             </div></div>';
@@ -41,6 +42,7 @@ class InterestController extends Controller
                 ->rawColumns(['question', 'answer', 'action', 'status'])
                 ->make(true);
         }
+
         return view('backend.layouts.interest.index');
     }
 
@@ -57,14 +59,14 @@ class InterestController extends Controller
      */
     public function store(Request $request)
     {
-        $validator=Validator::make($request->all(), [
+        $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
         ]);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $interest=Interest::create([
+        $interest = Interest::create([
             'name' => $request->name,
         ]);
 
@@ -85,6 +87,7 @@ class InterestController extends Controller
     public function edit(string $id)
     {
         $data = Interest::findOrFail($id);
+
         return view('backend.layouts.interest.edit', compact('data'));
     }
 
@@ -97,7 +100,7 @@ class InterestController extends Controller
             'name' => 'required|string|max:255',
         ]);
         if ($validator->fails()) {
-            return redirect()->back()->with('t-error',$validator->errors());
+            return redirect()->back()->with('t-error', $validator->errors());
         }
 
         $interest = Interest::findOrFail($id);
@@ -113,17 +116,19 @@ class InterestController extends Controller
      */
     public function destroy(string $id)
     {
-        $interest= Interest::findOrFail($id);
+        $interest = Interest::findOrFail($id);
         $interest->delete();
+
         return response()->json([
             'success' => true,
             'message' => 'interest deleted successfully.',
         ]);
     }
 
-    public function  status($id){
+    public function status($id)
+    {
         $data = Interest::findOrFail($id);
-         if ($data->status == 'inactive') {
+        if ($data->status == 'inactive') {
 
             // return $data;
             $data->status = 'active';
@@ -132,7 +137,7 @@ class InterestController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Published Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         } else {
             $data->status = 'inactive';
@@ -141,7 +146,7 @@ class InterestController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unpublished Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         }
     }

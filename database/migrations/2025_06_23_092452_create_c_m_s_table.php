@@ -30,7 +30,7 @@ return new class extends Migration
             $table->string('type')->nullable();
             $table->string('projects')->nullable();
             $table->string('other')->nullable();
-            $table->enum('status', ['active','inactive'])->default('active');
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
     }

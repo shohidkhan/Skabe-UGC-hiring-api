@@ -3,20 +3,16 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Tymon\JWTAuth\Contracts\JWTSubject;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Notifications\Notifiable;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class User extends Authenticatable implements JWTSubject
 {
     use HasFactory, Notifiable;
 
-      /**
+    /**
      * Get the identifier that will be stored in the JWT subject claim.
      *
      * @return mixed
@@ -55,8 +51,8 @@ class User extends Authenticatable implements JWTSubject
      *
      * @var array<string, string>
      */
-
-    protected function casts(): array {
+    protected function casts(): array
+    {
         return [
             'email_verified_at' => 'datetime',
             'agree_to_terms' => 'boolean',
@@ -65,14 +61,18 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
-    public function userDetails(){
-        return $this->hasOne(UserDetails::class,'user_id');
-    }
-    public function ugcProfile(){
-        return $this->hasOne(UGCProfile::class,'user_id');
-    }
-    public function companyProfile(){
-        return $this->hasOne(CompanyProfile::class,'user_id');
+    public function userDetails()
+    {
+        return $this->hasOne(UserDetails::class, 'user_id');
     }
 
+    public function ugcProfile()
+    {
+        return $this->hasOne(UGCProfile::class, 'user_id');
+    }
+
+    public function companyProfile()
+    {
+        return $this->hasOne(CompanyProfile::class, 'user_id');
+    }
 }

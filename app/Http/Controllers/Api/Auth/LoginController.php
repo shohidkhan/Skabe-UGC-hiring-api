@@ -14,12 +14,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Tymon\JWTAuth\Facades\JWTAuth;
-use Illuminate\Support\Str;
 
-class LoginController extends Controller {
-
+class LoginController extends Controller
+{
     use ApiResponse;
 
     /**
@@ -28,8 +28,8 @@ class LoginController extends Controller {
      * @param  \App\Models\User  $user
      * @return void
      */
-
-    private function sendOtp($user) {
+    private function sendOtp($user)
+    {
         $code = rand(1000, 9999);
 
         // Store verification code in the database
@@ -37,7 +37,7 @@ class LoginController extends Controller {
             ['user_id' => $user->id],
             [
                 'verification_code' => $code,
-                'expires_at'        => Carbon::now()->addMinutes(1),
+                'expires_at' => Carbon::now()->addMinutes(1),
             ]
         );
 
@@ -50,8 +50,8 @@ class LoginController extends Controller {
      * @param  \App\Models\User  $user
      * @return void
      */
-
-     private function verifyOTP($user) {
+    private function verifyOTP($user)
+    {
         $code = rand(1000, 9999);
 
         // Store verification code in the database
@@ -59,7 +59,7 @@ class LoginController extends Controller {
             ['user_id' => $user->id],
             [
                 'verification_code' => $code,
-                'expires_at' => Carbon::now()->addMinutes(15)
+                'expires_at' => Carbon::now()->addMinutes(15),
             ]
         );
 
@@ -70,13 +70,13 @@ class LoginController extends Controller {
      * User Login
      *
      * @param  \Illuminate\Http\Request  $request  The HTTP request with the Login query.
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
-
-     public function userLogin(Request $request) {
+    public function userLogin(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
-            'password' => 'required'
+            'password' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -88,22 +88,23 @@ class LoginController extends Controller {
         $userData = User::where('email', $request->email)->first();
 
         if ($userData && Hash::check($request->password, $userData->password)) {
-                if (!$token = JWTAuth::attempt($credentials)) {
-                    return $this->error([], 'Invalid credentials', 401);
-                }
+            if (! $token = JWTAuth::attempt($credentials)) {
+                return $this->error([], 'Invalid credentials', 401);
+            }
 
-                if($userData->email_verified_at === null) {
-                    $userData->verification_token = Str::random(64);
-                    $userData->token_expires_at = Carbon::now()->addMinutes(1);
-                    $userData->save();
-                    $verificationUrl = url('/api/verify-email/' . $userData->verification_token);
-                    Mail::to($userData->email)->send(new VerifyEmail($verificationUrl,$userData));
-                    return $this->success($userData, 'We have sent you an email to verify your email.', 201);
-                }
+            if ($userData->email_verified_at === null) {
+                $userData->verification_token = Str::random(64);
+                $userData->token_expires_at = Carbon::now()->addMinutes(1);
+                $userData->save();
+                $verificationUrl = url('/api/verify-email/'.$userData->verification_token);
+                Mail::to($userData->email)->send(new VerifyEmail($verificationUrl, $userData));
 
-                $userData = auth()->user();
+                return $this->success($userData, 'We have sent you an email to verify your email.', 201);
+            }
 
-                $userData->setAttribute('token', $token);
+            $userData = auth()->user();
+
+            $userData->setAttribute('token', $token);
 
         } else {
             return $this->error([], 'Invalid credentials', 401);
@@ -112,15 +113,15 @@ class LoginController extends Controller {
         return $this->success($userData, 'User authenticated successfully', 200);
     }
 
-
-    public function emailVerify(Request $request) {
+    public function emailVerify(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), 'Validation Error', 422);
         }
 
         try {
@@ -135,24 +136,22 @@ class LoginController extends Controller {
         }
     }
 
-
-
     /**
      * Verify the OTP sent to the user.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function otpVerify(Request $request) {
+    public function otpVerify(Request $request)
+    {
 
         // Validate the request
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
-            'otp'   => 'required|numeric|digits:4',
+            'otp' => 'required|numeric|digits:4',
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), 'Validation Error', 422);
         }
 
         try {
@@ -184,14 +183,13 @@ class LoginController extends Controller {
     /**
      * Password Reset to the user.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\JsonResponse
      */
-
-    public function resetPassword(Request $request) {
+    public function resetPassword(Request $request)
+    {
         $validator = Validator::make($request->all(), [
-            'email'    => 'required|email|exists:users,email',
-           'password'       => [
+            'email' => 'required|email|exists:users,email',
+            'password' => [
                 'required',
                 'string',
                 'min:8',
@@ -200,7 +198,7 @@ class LoginController extends Controller {
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), 'Validation Error', 422);
         }
 
         try {

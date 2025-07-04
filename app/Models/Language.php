@@ -18,8 +18,8 @@ class Language extends Model
         'updated_at' => 'datetime',
     ];
 
-
-    public function products(){
+    public function products()
+    {
         return $this->hasMany(Product::class, 'language_id');
     }
 }

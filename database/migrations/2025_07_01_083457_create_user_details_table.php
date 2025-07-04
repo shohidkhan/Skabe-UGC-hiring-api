@@ -15,16 +15,16 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')
-                    ->cascadeOnUpdate()
-                    ->restrictOnDelete();
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->unsignedBigInteger('currency_id');
             $table->foreign('currency_id')->references('id')->on('currencies')
-                    ->cascadeOnUpdate()
-                    ->restrictOnDelete();
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->unsignedBigInteger('country_id');
             $table->foreign('country_id')->references('id')->on('countries')
-                    ->cascadeOnUpdate()
-                    ->restrictOnDelete();
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->string('address')->nullable();
             $table->string('postal_code')->nullable();
             $table->string('state')->nullable();

@@ -9,7 +9,8 @@ use Yajra\DataTables\Facades\DataTables;
 
 class VideoFileController extends Controller
 {
-   public function index(Request $request) {
+    public function index(Request $request)
+    {
         if ($request->ajax()) {
 
             $data = VideoFile::latest();
@@ -19,7 +20,8 @@ class VideoFileController extends Controller
                 ->addColumn('icon', function ($data) {
                     if ($data->icon) {
                         $url = asset($data->icon);
-                        return '<img src="' . $url . '" alt="image" width="50px" height="50px" style="margin-left:20px;">';
+
+                        return '<img src="'.$url.'" alt="image" width="50px" height="50px" style="margin-left:20px;">';
                     } else {
                         return '<span>No Image Available</span>';
                     }
@@ -27,20 +29,20 @@ class VideoFileController extends Controller
 
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
-                    $status .= ' <input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" getAreaid="' . $data->id . '" name="status"';
-                    if ($data->status == "active") {
-                        $status .= "checked";
+                    $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
+                    if ($data->status == 'active') {
+                        $status .= 'checked';
                     }
-                    $status .= '><label for="customSwitch' . $data->id . '" class="form-check-label" for="customSwitch"></label></div>';
+                    $status .= '><label for="customSwitch'.$data->id.'" class="form-check-label" for="customSwitch"></label></div>';
 
                     return $status;
                 })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="' . route('admin.video-files.edit', ['video_file' => $data->id]) . '" class="text-white btn btn-primary" title="Edit">
+                              <a href="'.route('admin.video-files.edit', ['video_file' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
-                              <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                              <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                               <i class="bi bi-trash"></i>
                             </a>
                             </div></div>';
@@ -48,6 +50,7 @@ class VideoFileController extends Controller
                 ->rawColumns(['icon', 'action', 'status'])
                 ->make(true);
         }
+
         return view('backend.layouts.video_file.index');
     }
 
@@ -72,11 +75,11 @@ class VideoFileController extends Controller
 
         $iconName = null;
         if ($request->hasFile('icon')) {
-                $icon                        = $request->file('icon');
-                $iconName                    = uploadImage($icon, 'video_files'); // Should return relative path like 'video_files/filename.png'
+            $icon = $request->file('icon');
+            $iconName = uploadImage($icon, 'video_files'); // Should return relative path like 'video_files/filename.png'
         }
 
-        $video_file=VideoFile::create([
+        $video_file = VideoFile::create([
             'title' => $request->title,
             'description' => $request->description,
             'icon' => $iconName,
@@ -99,6 +102,7 @@ class VideoFileController extends Controller
     public function edit(string $id)
     {
         $data = VideoFile::findOrFail($id);
+
         return view('backend.layouts.video_file.edit', compact('data'));
     }
 
@@ -115,11 +119,9 @@ class VideoFileController extends Controller
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
-
         // dd($request->hasFile('icon'));
 
         $video_file = VideoFile::findOrFail($id);
-
 
         if ($request->hasFile('icon')) {
             // Delete old icon if it exists
@@ -152,7 +154,7 @@ class VideoFileController extends Controller
      */
     public function destroy(string $id)
     {
-        $video_file= VideoFile::findOrFail($id);
+        $video_file = VideoFile::findOrFail($id);
         if ($video_file->icon) {
             $previousImagePath = public_path($video_file->icon);
             if (file_exists($previousImagePath)) {
@@ -160,15 +162,17 @@ class VideoFileController extends Controller
             }
         }
         $video_file->delete();
+
         return response()->json([
             'success' => true,
             'message' => 'product type deleted successfully.',
         ]);
     }
 
-    public function  status($id){
+    public function status($id)
+    {
         $data = VideoFile::findOrFail($id);
-         if ($data->status == 'inactive') {
+        if ($data->status == 'inactive') {
 
             // return $data;
             $data->status = 'active';
@@ -177,7 +181,7 @@ class VideoFileController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Published Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         } else {
             $data->status = 'inactive';
@@ -186,7 +190,7 @@ class VideoFileController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unpublished Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         }
     }

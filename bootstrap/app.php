@@ -2,12 +2,12 @@
 
 use App\Http\Middleware\Admin;
 use App\Http\Middleware\CompanyMiddleware;
+use App\Http\Middleware\JWTMiddleware;
+use App\Http\Middleware\UGCMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Route;
-use App\Http\Middleware\JWTMiddleware;
-use App\Http\Middleware\UGCMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(

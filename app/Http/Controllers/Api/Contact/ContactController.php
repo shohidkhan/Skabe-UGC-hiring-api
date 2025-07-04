@@ -11,16 +11,19 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
 class ContactController extends Controller
-{ use ApiResponse;
-    public function store(Request $request){
-        $validator=Validator::make($request->all(), [
+{
+    use ApiResponse;
+
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
             'first_name' => 'nullable|string',
             'last_name' => 'nullable|string',
             'email' => 'nullable|email',
             'message' => 'nullable|string|max:1000',
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             return $this->error(
                 $validator->errors(),
                 'Validation Error',
@@ -28,7 +31,7 @@ class ContactController extends Controller
             );
         }
 
-        $Contact=Contact::create([
+        $Contact = Contact::create([
             'first_name' => $request->input('first_name'),
             'last_name' => $request->input('last_name'),
             'email' => $request->input('email'),

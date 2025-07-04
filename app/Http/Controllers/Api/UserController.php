@@ -9,20 +9,21 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
-class UserController extends Controller {
+class UserController extends Controller
+{
     use ApiResponse;
 
     /**
      * Fetch Login User Data
      *
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
-
-    public function userData() {
+    public function userData()
+    {
 
         $user = auth()->user();
 
-        if (!$user) {
+        if (! $user) {
             return $this->error([], 'User Not Found', 404);
         }
 
@@ -33,18 +34,18 @@ class UserController extends Controller {
      * Update User Information
      *
      * @param  \Illuminate\Http\Request  $request  The HTTP request with the register query.
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
-
-    public function userUpdate(Request $request) {
+    public function userUpdate(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
-            'avatar'  => 'nullable|image|mimes:jpeg,png,jpg,svg|max:5120',
-            'name'    => 'required|string|max:255',
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,svg|max:5120',
+            'name' => 'required|string|max:255',
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), 'Validation Error', 422);
         }
 
         try {
@@ -52,8 +53,8 @@ class UserController extends Controller {
             $user = auth()->user();
 
             // If user is not found, return an error response
-            if (!$user) {
-                return $this->error([], "User Not Found", 404);
+            if (! $user) {
+                return $this->error([], 'User Not Found', 404);
             }
 
             if ($request->hasFile('avatar')) {
@@ -65,14 +66,14 @@ class UserController extends Controller {
                     }
                 }
 
-                $image     = $request->file('avatar');
+                $image = $request->file('avatar');
                 $imageName = uploadImage($image, 'User/Avatar');
             } else {
                 $imageName = $user->avatar;
             }
 
-            $user->name    = $request->name;
-            $user->avatar  = $imageName;
+            $user->name = $request->name;
+            $user->avatar = $imageName;
 
             $user->save();
 
@@ -85,10 +86,11 @@ class UserController extends Controller {
     /**
      * Logout the authenticated user's account
      *
-     * @param \Illuminate\Http\Request $request
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
-    public function logoutUser() {
+    public function logoutUser()
+    {
 
         try {
             JWTAuth::invalidate(JWTAuth::getToken());
@@ -105,14 +107,15 @@ class UserController extends Controller {
      *
      * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
-    public function deleteUser() {
+    public function deleteUser()
+    {
         try {
             // Get the authenticated user
             $user = auth()->user();
 
             // If user is not found, return an error response
-            if (!$user) {
-                return $this->error([], "User Not Found", 404);
+            if (! $user) {
+                return $this->error([], 'User Not Found', 404);
             }
 
             // Delete the user's avatar if it exists

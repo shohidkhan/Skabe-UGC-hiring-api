@@ -8,7 +8,6 @@ use App\Models\UGCProfile;
 use App\Models\User;
 use App\Models\UserDetails;
 use App\Traits\ApiResponse;
-use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -17,42 +16,45 @@ class UGCProfileController extends Controller
 {
     use ApiResponse;
 
-    public function index(){
+    public function index()
+    {
         $user = auth()->user();
 
-        $ugcProfile = User::select('id','phone','email','role','first_name','last_name')->with('ugcProfile:id,user_id,pets,gender','userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language,native_language,registration_date','userDetails.currency:id,name,code','userDetails.country:id,name')->where('id',$user->id)->first();
+        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name')->with('ugcProfile:id,user_id,pets,gender', 'userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language,native_language,registration_date', 'userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
 
         if ($ugcProfile->ugcProfile && $ugcProfile->ugcProfile->pets) {
             $ugcProfile->ugcProfile->pets = json_decode($ugcProfile->ugcProfile->pets, true);
         }
 
-        if(!$ugcProfile){
-            return $this->error([],'Ugc Creator Profile not find',404);
+        if (! $ugcProfile) {
+            return $this->error([], 'Ugc Creator Profile not find', 404);
         }
-        return $this->success($ugcProfile,'UGC Creator Profile Details.',200);
+
+        return $this->success($ugcProfile, 'UGC Creator Profile Details.', 200);
     }
 
-    public function update(Request $request){
-        $validator=Validator::make($request->all(),[
+    public function update(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
             'currency_id' => 'required|exists:currencies,id',
             'country_id' => 'required|exists:countries,id',
-            'address'=>'nullable|string',
-            'postal_code'=>'nullable|numeric',
-            'state'=>'nullable|string',
-            'description_language'=>'nullable|string',
-            'native_language'=>'nullable|string',
-            'pets'=>'nullable|array',
-            'gender'=>'required',
-            'age'=>'required|numeric',
-            'diet'=>'nullable|string',
-            'interest_id'=> 'nullable|array',
+            'address' => 'nullable|string',
+            'postal_code' => 'nullable|numeric',
+            'state' => 'nullable|string',
+            'description_language' => 'nullable|string',
+            'native_language' => 'nullable|string',
+            'pets' => 'nullable|array',
+            'gender' => 'required',
+            'age' => 'required|numeric',
+            'diet' => 'nullable|string',
+            'interest_id' => 'nullable|array',
         ]);
 
-        if($validator->fails()){
-            return $this->error($validator->errors(),$validator->errors()->first(),422);
+        if ($validator->fails()) {
+            return $this->error($validator->errors(), $validator->errors()->first(), 422);
         }
 
-        try{
+        try {
             $user = auth()->user();
             $registrationDate = $user->created_at->format('Y-m-d');
 
@@ -80,23 +82,23 @@ class UGCProfileController extends Controller
                     'pets' => json_encode($request->pets),
                     'gender' => $request->gender,
                     'age' => $request->age,
-                    'diet' => $request->diet
-                    ]
+                    'diet' => $request->diet,
+                ]
             );
 
             // Sync interests if provided
-            if (!empty($request->interest_id)) {
+            if (! empty($request->interest_id)) {
                 foreach ($request->interest_id as $interestId) {
                     UGCInterest::firstOrCreate([
                         'ugc_profile_id' => $ugcProfile->id,
-                        'interest_id'    => $interestId,
+                        'interest_id' => $interestId,
                     ]);
                 }
             }
 
-            return $this->success([],'UGC profile updated.',200);
-        }catch(Exception $e){
-            return $this->error([],$e->getMessage(),500);
+            return $this->success($ugcProfile, 'UGC profile updated.', 200);
+        } catch (Exception $e) {
+            return $this->error([], $e->getMessage(), 500);
         }
 
     }

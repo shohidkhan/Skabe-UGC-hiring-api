@@ -13,7 +13,8 @@ class CurrencyController extends Controller
     /**
      * Display a listing of the resource.
      */
-       public function index(Request $request) {
+    public function index(Request $request)
+    {
         if ($request->ajax()) {
 
             $data = currency::latest();
@@ -23,27 +24,28 @@ class CurrencyController extends Controller
 
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
-                    $status .= ' <input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" getAreaid="' . $data->id . '" name="status"';
-                    if ($data->status == "active") {
-                        $status .= "checked";
+                    $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
+                    if ($data->status == 'active') {
+                        $status .= 'checked';
                     }
-                    $status .= '><label for="customSwitch' . $data->id . '" class="form-check-label" for="customSwitch"></label></div>';
+                    $status .= '><label for="customSwitch'.$data->id.'" class="form-check-label" for="customSwitch"></label></div>';
 
                     return $status;
                 })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="' . route('admin.currencies.edit', ['currency' => $data->id]) . '" class="text-white btn btn-primary" title="Edit">
+                              <a href="'.route('admin.currencies.edit', ['currency' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
-                              <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                              <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                               <i class="bi bi-trash"></i>
                             </a>
                             </div></div>';
                 })
-                ->rawColumns([ 'action', 'status'])
+                ->rawColumns(['action', 'status'])
                 ->make(true);
         }
+
         return view('backend.layouts.currency.index');
     }
 
@@ -82,7 +84,6 @@ class CurrencyController extends Controller
             ->with('t-success', 'Currency created successfully!');
     }
 
-
     /**
      * Display the specified resource.
      */
@@ -97,6 +98,7 @@ class CurrencyController extends Controller
     public function edit(string $id)
     {
         $data = Currency::findOrFail($id);
+
         return view('backend.layouts.currency.edit', compact('data'));
     }
 
@@ -106,12 +108,12 @@ class CurrencyController extends Controller
     public function update(Request $request, string $id)
     {
         $validator = Validator::make($request->all(), [
-             'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'code' => 'required|string|max:4',
             'symbol' => 'required',
         ]);
         if ($validator->fails()) {
-            return redirect()->back()->with('t-error',$validator->errors());
+            return redirect()->back()->with('t-error', $validator->errors());
         }
 
         $currency = Currency::findOrFail($id);
@@ -129,17 +131,19 @@ class CurrencyController extends Controller
      */
     public function destroy(string $id)
     {
-        $currency= Currency::findOrFail($id);
+        $currency = Currency::findOrFail($id);
         $currency->delete();
+
         return response()->json([
             'success' => true,
             'message' => 'currency deleted successfully.',
         ]);
     }
 
-    public function  status($id){
+    public function status($id)
+    {
         $data = Currency::findOrFail($id);
-         if ($data->status == 'inactive') {
+        if ($data->status == 'inactive') {
 
             // return $data;
             $data->status = 'active';
@@ -148,7 +152,7 @@ class CurrencyController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Published Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         } else {
             $data->status = 'inactive';
@@ -157,7 +161,7 @@ class CurrencyController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unpublished Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         }
     }

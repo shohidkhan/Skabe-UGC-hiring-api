@@ -3,7 +3,6 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -17,15 +16,15 @@ class VerifyEmail extends Mailable
      * Create a new message instance.
      */
     public $verificationUrl;
+
     public $user;
-    public function __construct($verificationUrl,$user)
+
+    public function __construct($verificationUrl, $user)
     {
         $this->user = $user;
         // Set the verification URL
         $this->verificationUrl = $verificationUrl;
     }
-
-
 
     /**
      * Get the message envelope.

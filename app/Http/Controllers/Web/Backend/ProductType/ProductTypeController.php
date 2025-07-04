@@ -5,12 +5,12 @@ namespace App\Http\Controllers\Web\Backend\ProductType;
 use App\Http\Controllers\Controller;
 use App\Models\ProductType;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\DataTables;
 
 class ProductTypeController extends Controller
 {
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         if ($request->ajax()) {
 
             $data = ProductType::latest();
@@ -20,7 +20,8 @@ class ProductTypeController extends Controller
                 ->addColumn('icon', function ($data) {
                     if ($data->icon) {
                         $url = asset($data->icon);
-                        return '<img src="' . $url . '" alt="image" width="50px" height="50px" style="margin-left:20px;">';
+
+                        return '<img src="'.$url.'" alt="image" width="50px" height="50px" style="margin-left:20px;">';
                     } else {
                         return '<span>No Image Available</span>';
                     }
@@ -28,20 +29,20 @@ class ProductTypeController extends Controller
 
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
-                    $status .= ' <input onclick="showStatusChangeAlert(' . $data->id . ')" type="checkbox" class="form-check-input" id="customSwitch' . $data->id . '" getAreaid="' . $data->id . '" name="status"';
-                    if ($data->status == "active") {
-                        $status .= "checked";
+                    $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
+                    if ($data->status == 'active') {
+                        $status .= 'checked';
                     }
-                    $status .= '><label for="customSwitch' . $data->id . '" class="form-check-label" for="customSwitch"></label></div>';
+                    $status .= '><label for="customSwitch'.$data->id.'" class="form-check-label" for="customSwitch"></label></div>';
 
                     return $status;
                 })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="' . route('admin.product-types.edit', ['product_type' => $data->id]) . '" class="text-white btn btn-primary" title="Edit">
+                              <a href="'.route('admin.product-types.edit', ['product_type' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
-                              <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                              <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                               <i class="bi bi-trash"></i>
                             </a>
                             </div></div>';
@@ -49,6 +50,7 @@ class ProductTypeController extends Controller
                 ->rawColumns(['icon', 'action', 'status'])
                 ->make(true);
         }
+
         return view('backend.layouts.product_type.index');
     }
 
@@ -66,19 +68,18 @@ class ProductTypeController extends Controller
     public function store(Request $request)
     {
 
-         $request->validate( [
+        $request->validate([
             'name' => 'required|string|max:255',
-             'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-
 
         $iconName = null;
         if ($request->hasFile('icon')) {
-                $icon                        = $request->file('icon');
-                $iconName                    = uploadImage($icon, 'icons');
+            $icon = $request->file('icon');
+            $iconName = uploadImage($icon, 'icons');
         }
 
-        $product_type=ProductType::create([
+        $product_type = ProductType::create([
             'name' => $request->name,
             'icon' => $iconName,
         ]);
@@ -100,6 +101,7 @@ class ProductTypeController extends Controller
     public function edit(string $id)
     {
         $data = ProductType::findOrFail($id);
+
         return view('backend.layouts.product_type.edit', compact('data'));
     }
 
@@ -110,13 +112,12 @@ class ProductTypeController extends Controller
     {
 
         // dd($request->icon);
-        $request->validate( [
+        $request->validate([
             'name' => 'required|string|max:255',
-             'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $product_type = ProductType::findOrFail($id);
-
 
         if ($request->hasFile('icon')) {
             // Delete old icon if it exists
@@ -138,7 +139,7 @@ class ProductTypeController extends Controller
 
         $product_type->update([
             'name' => $request->name,
-            'icon' =>  $imageName,
+            'icon' => $imageName,
         ]);
 
         return to_route('admin.product-types.index')->with('t-success', 'product type updated successfully!');
@@ -149,7 +150,7 @@ class ProductTypeController extends Controller
      */
     public function destroy(string $id)
     {
-        $product_type= ProductType::findOrFail($id);
+        $product_type = ProductType::findOrFail($id);
         if ($product_type->icon) {
             $previousImagePath = public_path($product_type->icon);
             if (file_exists($previousImagePath)) {
@@ -157,15 +158,17 @@ class ProductTypeController extends Controller
             }
         }
         $product_type->delete();
+
         return response()->json([
             'success' => true,
             'message' => 'product type deleted successfully.',
         ]);
     }
 
-    public function  status($id){
+    public function status($id)
+    {
         $data = ProductType::findOrFail($id);
-         if ($data->status == 'inactive') {
+        if ($data->status == 'inactive') {
 
             // return $data;
             $data->status = 'active';
@@ -174,7 +177,7 @@ class ProductTypeController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Published Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         } else {
             $data->status = 'inactive';
@@ -183,7 +186,7 @@ class ProductTypeController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unpublished Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         }
     }

@@ -16,16 +16,16 @@ return new class extends Migration
             $table->string('order_id');
             $table->unsignedBigInteger('ugc_creator_id');
             $table->foreign('ugc_creator_id')->references('id')->on('u_g_c_profiles')
-                    ->restrictOnDelete()->cascadeOnUpdate();
-            $table->unsignedBigInteger("company_id");
+                ->restrictOnDelete()->cascadeOnUpdate();
+            $table->unsignedBigInteger('company_id');
             $table->foreign('company_id')->references('id')->on('company_profiles')
-                    ->restrictOnDelete()->cascadeOnUpdate();
+                ->restrictOnDelete()->cascadeOnUpdate();
             $table->unsignedBigInteger('product_id');
             $table->foreign('product_id')->references('id')->on('products')
-                    ->restrictOnDelete()->cascadeOnUpdate();
+                ->restrictOnDelete()->cascadeOnUpdate();
             $table->decimal('price');
-            $table->enum('payment_status',['paid','unpaid']);
-            $table->enum('status',['in progress','pending','completed','canceled']);
+            $table->enum('payment_status', ['paid', 'unpaid']);
+            $table->enum('status', ['in progress', 'pending', 'completed', 'canceled']);
             $table->timestamps();
         });
     }
