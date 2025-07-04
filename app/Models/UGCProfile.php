@@ -15,4 +15,12 @@ class UGCProfile extends Model
         return $this->hasMany(UGCInterest::class,'ugc_profile_id');
     }
 
+
+    public function products(){
+        return $this->hasMany(Product::class, "ugc_creator_id");
+    }
+    public function orders(){
+        return $this->hasMany(Product::class, "ugc_creator_id");
+    }
+
 }

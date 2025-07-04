@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('gender')->nullable();
             $table->string('age')->nullable();
             $table->string('diet')->nullable();
+            $table->string('stripe_account_id')->nullable();
             $table->timestamps();
         });
     }

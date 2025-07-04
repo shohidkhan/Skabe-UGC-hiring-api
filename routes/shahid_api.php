@@ -10,7 +10,9 @@ use App\Http\Controllers\Api\Language\LanguageController;
 use App\Http\Controllers\Api\ProductType\ProductTypeController;
 use App\Http\Controllers\Api\State\StateController;
 use App\Http\Controllers\Api\UGCCreator\PortfolioController;
+use App\Http\Controllers\Api\UGCCreator\ProductController;
 use App\Http\Controllers\Api\UGCCreator\UGCProfileController;
+use App\Http\Controllers\Api\UGCCreatorController;
 use App\Http\Controllers\Api\VideoFile\VideoFileController;
 use App\Http\Controllers\Api\VideoLength\VideoLengthController;
 use Illuminate\Support\Facades\Route;
@@ -37,8 +39,15 @@ Route::middleware('jwt.verify')->group(function(){
             Route::post('/update/portfolio/{id}','update');
             Route::delete('/delete/portfolio/{id}','destroy');
         });
-    });
 
+
+        Route::controller(ProductController::class)->group(function(){
+            Route::post("/create/product","store");
+            Route::get('/product/lists','index');
+            Route::get('/single/product/{id}','show');
+            Route::post('/update/product/{id}','update');
+        });
+    });
 });
 
 //Categories api
@@ -52,3 +61,7 @@ Route::get('/currencies',[CurrencyController::class,'index']);
 Route::get('/languages',[LanguageController::class,'index']);
 Route::get('/countries',[CountryController::class,'index']);
 Route::get('/states',[StateController::class,'index']);
+
+//UGC Creator public route
+
+Route::get('/ugc/creators',[UGCCreatorController::class,'index']);
