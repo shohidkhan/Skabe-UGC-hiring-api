@@ -23,7 +23,7 @@ class StripeService
         $account = $this->stripe->accounts->create([
             'type' => 'express',
             'capabilities' => [
-                'card_payments' => ['requested' => true],
+                // 'card_payments' => ['requested' => true],
                 'transfers' => ['requested' => true],
             ],
         ]);
@@ -36,7 +36,7 @@ class StripeService
         return $account->id;
     }
 
-    public function generateAccountLink($ugcProfile, $stripeAccountId, $success_redirect_url, $cancel_redirect_url)
+    public function generateAccountLink(UGCProfile $ugcProfile, $stripeAccountId, $success_redirect_url, $cancel_redirect_url)
     {
         $accountLink = $this->stripe->accountLinks->create([
             'account' => $stripeAccountId,
@@ -48,22 +48,26 @@ class StripeService
         return $accountLink;
     }
 
-    public function checkAndUpdateAccountStatus($ugcProfile, $stripeAccountId, $successUrl, $cancelUrl)
+    public function checkAndUpdateAccountStatus(UGCProfile $ugcProfile, $stripeAccountId, $successUrl, $cancelUrl)
     {
         $account = $this->stripe->accounts->retrieve($stripeAccountId);
-
+        // return $ugcProfile;
         if (! $account->details_submitted || ! $account->payouts_enabled) {
-            $ugcProfile->update(['stripe_account_status' => 'Rejected']);
-
+            $ugcProfile->stripe_account_status  = 'Rejected';
             return redirect()->away($cancelUrl);
         }
 
-        $ugcProfile->update(['stripe_account_status' => 'Enabled']);
+        // dd($ugcProfile);
+
+        $ugcProfile->stripe_account_status  = 'Enabled';
+
+        $ugcProfile->save();
+        // return $ugcProfile;
 
         return redirect($successUrl);
     }
 
-    public function regenerateAccountLink($ugcProfile, $stripeAccountId, $successUrl, $cancelUrl)
+    public function regenerateAccountLink(UGCProfile $ugcProfile, $stripeAccountId, $successUrl, $cancelUrl)
     {
         return $this->generateAccountLink($ugcProfile, $stripeAccountId, $successUrl, $cancelUrl)->url;
     }

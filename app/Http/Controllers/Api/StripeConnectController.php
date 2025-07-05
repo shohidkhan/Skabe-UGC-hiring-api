@@ -33,6 +33,8 @@ class StripeConnectController extends Controller
             return $this->error([], 'Please complete your profile before connect your stripe account.', 404);
         }
 
+        // dd($ugcProfile);
+
         if ($ugcProfile->stripe_account_status == 'Enabled') {
             return $this->error([], 'Your account is already connected.', 409);
         }
@@ -49,11 +51,16 @@ class StripeConnectController extends Controller
 
     public function success(Request $request)
     {
-        $ugcProfile = UGCProfile::where('user_id', $request->get('userId'));
+        // dd($request->get('userId'));
+        $ugcProfile = UGCProfile::find( $request->get('userId'));
 
+        // return $request->get('userId');
         if (! $ugcProfile) {
             return $this->error([], 'Please complete your profile before connect your stripe account.', 404);
         }
+        // $ugcProfile->stripe_account_status = 'Enabled';
+
+        // return $ugcProfile;
 
         return $this->stripeService->checkAndUpdateAccountStatus(
             $ugcProfile,
@@ -65,7 +72,8 @@ class StripeConnectController extends Controller
 
     public function cancel(Request $request)
     {
-        $ugcProfile = UGCProfile::where('user_id', $request->get('userId'));
+        $ugcProfile = UGCProfile::where( $request->get('userId'))->first();
+        // dd($ugcProfile);
 
         if (! $ugcProfile) {
             return $this->error([], 'Please complete your profile before connect your stripe account.', 404);
