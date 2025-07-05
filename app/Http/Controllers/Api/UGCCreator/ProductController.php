@@ -16,13 +16,13 @@ class ProductController extends Controller
     public function index()
     {
         $ugcCreator = UGCProfile::where('user_id', auth()->user()->id)->first();
-        $products = Product::select('id', 'ad_name', 'video_type', 'video_length_id', 'quantity', 'revision', 'language_id', 'delivery_length', 'price')->with('language:id,name', 'videoLength:id,length')->where('ugc_creator_id', $ugcCreator->id)->get();
+        $products = Product::select('id', 'ad_name', 'video_type', 'video_length_id', 'quantity', 'revision', 'language_id', 'price')->with('language:id,name', 'videoLength:id,length')->where('ugc_creator_id', $ugcCreator->id)->get();
 
         if ($products->isEmpty()) {
-            return $this->error([], 'Price not found', 404);
+            return $this->error([], 'Service not found', 404);
         }
 
-        return $this->success($products, 'Ugc Creator Prices.', 200);
+        return $this->success($products, 'Ugc Creator services.', 200);
     }
 
     public function store(Request $request)
@@ -36,7 +36,7 @@ class ProductController extends Controller
         $products = Product::where('ugc_creator_id', $ugcCreator->id)->get();
 
         if ($products->count() >= 3) {
-            return $this->error([], 'You can not set price more than three.', 422);
+            return $this->error([], 'You can not add service more than three.', 422);
         }
 
         $validator = Validator::make($request->all(), [
@@ -44,7 +44,6 @@ class ProductController extends Controller
             'video_type' => 'required|string',
             'video_length_id' => 'required|exists:video_lengths,id',
             'price' => 'required|numeric',
-            'delivery_length' => 'required|numeric',
             'language_id' => 'required|exists:languages,id',
             'revision' => 'required|numeric',
             'quantity' => 'required|numeric',
@@ -61,12 +60,11 @@ class ProductController extends Controller
             'video_length_id' => $request->video_length_id,
             'price' => $request->price,
             'language_id' => $request->language_id,
-            'delivery_length' => $request->delivery_length,
             'revision' => $request->revision,
             'quantity' => $request->quantity,
         ]);
 
-        return $this->success($product, 'UGC Set Price created successfully.', 200);
+        return $this->success($product, 'UGC  service created successfully.', 200);
     }
 
     public function show($id)
@@ -75,7 +73,7 @@ class ProductController extends Controller
         $product = Product::where('id', $id)->where('ugc_creator_id', $ugcCreator->id)->first();
 
         if (! $product) {
-            return $this->error([], 'Price not found', 404);
+            return $this->error([], 'service not found', 404);
         }
 
         return $this->success($product, 'Ugc Creator Prices.', 200);
@@ -88,7 +86,6 @@ class ProductController extends Controller
             'video_type' => 'required|string',
             'video_length_id' => 'required|exists:video_lengths,id',
             'price' => 'required|numeric',
-            'delivery_length' => 'required|numeric',
             'language_id' => 'required|exists:languages,id',
             'revision' => 'required|numeric',
             'quantity' => 'required|numeric',
@@ -102,7 +99,7 @@ class ProductController extends Controller
         $product = Product::where('id', $id)->where('ugc_creator_id', $ugcCreator->id)->first();
 
         if (! $product) {
-            return $this->error([], 'Price not found', 404);
+            return $this->error([], 'service not found', 404);
         }
 
         $product->update([
@@ -112,11 +109,10 @@ class ProductController extends Controller
             'video_length_id' => $request->video_length_id,
             'price' => $request->price,
             'language_id' => $request->language_id,
-            'delivery_length' => $request->delivery_length,
             'revision' => $request->revision,
             'quantity' => $request->quantity,
         ]);
 
-        return $this->success($product,'Ugc Creator Price updated.',200);
+        return $this->success($product,'Ugc Creator services updated.',200);
     }
 }

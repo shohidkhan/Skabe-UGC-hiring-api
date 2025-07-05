@@ -25,7 +25,6 @@ return new class extends Migration
             $table->integer('revision');
             $table->unsignedBigInteger('language_id');
             $table->foreign('language_id')->references('id')->on('languages')->onDelete('restrict')->onUpdate('cascade');
-            $table->integer('delivery_length');
             $table->decimal('price', 8);
             $table->timestamps();
         });

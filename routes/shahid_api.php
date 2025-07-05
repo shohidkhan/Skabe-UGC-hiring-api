@@ -49,6 +49,8 @@ Route::middleware('jwt.verify')->group(function () {
         Route::post('/stripe/connect', [StripeConnectController::class, 'connect']);
 
     });
+
+    Route::get('/ugc/creators', [UGCCreatorController::class, 'index']);
 });
 
 // Categories api
@@ -64,7 +66,9 @@ Route::get('/states', [StateController::class, 'index']);
 
 // UGC Creator public route
 
-Route::get('/ugc/creators', [UGCCreatorController::class, 'index']);
+
+Route::get('/all/creators',[UGCCreatorController::class,'allCreators']);
+Route::get('/creator/details/{id}',[UGCCreatorController::class,'creatorDetails']);
 
 Route::controller(StripeConnectController::class)->group(function () {
     Route::get('/connect/success', 'success')->name('connect.success');

@@ -3,31 +3,154 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Portfolio;
+use App\Models\Product;
+use App\Models\UGCProfile;
 use App\Models\User;
 use App\Traits\ApiResponse;
+use Illuminate\Http\Request;
 
 class UGCCreatorController extends Controller
 {
     use ApiResponse;
 
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::select('id', 'first_name', 'last_name', 'email', 'phone', 'avatar')->with(['ugcProfile:id,user_id,pets,gender,age,diet', 'userDetails', 'ugcProfile.ugcInterests:id,interest_id,ugc_profile_id', 'ugcProfile.ugcInterests.interest:id,name'])
-            ->where('role', 'ugc')
-            ->get()
-            ->map(function ($user) {
-                if ($user->ugcProfile && $user->ugcProfile->pets) {
-                    // Decode pets JSON string
-                    $user->ugcProfile->pets = json_decode($user->ugcProfile->pets, true);
-                }
+        // return $request->all('gender');
+        $query = User::query()
+            ->select('id', 'first_name', 'last_name', 'avatar')
+            ->with([
+                'ugcProfile:id,user_id,gender,age',
+                'userDetails:id,user_id,country_id',
+                'userDetails.country:id,name',
+                'ugcProfile.ugcInterests:id,interest_id,ugc_profile_id',
+                'ugcProfile.ugcInterests.interest:id,name',
+                'ugcProfile.products:id,price,ugc_creator_id,language_id',
+                'ugcProfile.products.language:id,name',
+            ])
+            ->where('role', 'ugc');
 
-                return $user;
+        // Filter: Gender
+        if ($request->filled('gender')) {
+            $query->whereHas('ugcProfile', function ($q) use ($request) {
+                $q->whereIn('gender', $request->gender);
             });
-
-        if ($users->isEmpty()) {
-            return $this->error([], 'Not found any ugc creators.', 404);
+        }
+        // Filter: Country
+        if ($request->filled('country_id')) {
+            $query->whereHas('userDetails', function ($q) use ($request) {
+                $q->where('country_id', $request->country_id);
+            });
         }
 
-        return $this->success($users, 'Fetched all ugc creators.', 200);
+        // Filter: Interest
+        if ($request->filled('interest_id')) {
+            $query->whereHas('ugcProfile.ugcInterests', function ($q) use ($request) {
+                $q->where('interest_id', $request->interest_id);
+            });
+        }
+
+        // Filter: Age Range
+        if ($request->filled(['from_age', 'to_age'])) {
+            $query->whereHas('ugcProfile', function ($q) use ($request) {
+                $q->whereBetween('age', [$request->from_age, $request->to_age]);
+            });
+        }
+
+        // Filter: Product Price Range
+        if ($request->filled(['from_price', 'to_price'])) {
+            $query->whereHas('ugcProfile.products', function ($q) use ($request) {
+                $q->whereBetween('price', [$request->from_price, $request->to_price]);
+            });
+        }
+
+        // Filter: Product Language
+        if ($request->filled('language_id')) {
+            $query->whereHas('ugcProfile.products', function ($q) use ($request) {
+                $q->where('language_id', $request->language_id);
+            });
+        }
+
+        $users = $query->paginate(10);
+
+        if ($users->isEmpty()) {
+            return $this->error([], 'Not found any UGC creators.', 404);
+        }
+
+        return $this->success($users, 'Fetched all UGC creators.', 200);
     }
+
+    public function allCreators()
+    {
+        $ugcCreators = UGCProfile::select('id','user_id')->with([
+
+            'user:id,first_name,last_name',
+            'user.userDetails:id,user_id,country_id',
+            'user.userDetails.country:id,name',
+            'ugcInterests:id,ugc_profile_id,interest_id',
+            'ugcInterests.interest:id,name'
+        ])->get();
+
+        if ($ugcCreators->isEmpty()) {
+            return $this->error([], 'Not found any UGC creators.', 404);
+        }
+
+        return $this->success($ugcCreators, 'Fetched all UGC creators.', 200);
+    }
+
+    public function creatorDetails($id){
+        $ugcCreator = UGCProfile::select('id','user_id','bio')->with([
+
+            'user:id,first_name,last_name',
+            'user.userDetails:id,user_id,country_id,description_language,native_language',
+        ])->where('id',$id)->first();
+
+        // return $ugcCreator;
+
+        $products = Product::where('ugc_creator_id',$ugcCreator->id)->get();
+
+        $ugcPortfolio =  Portfolio::where('user_id', $ugcCreator->user_id)->get();
+        $data = [
+            'about' => [
+                'data' => $ugcCreator,
+                'type' => 'about',
+            ],
+
+            'portfolios' => [
+                'type' => 'portfolio',
+                'data' => $ugcPortfolio,
+            ],
+            'services' => [
+                'type' => 'services',
+                'data' => $products,
+            ]
+        ];
+
+        if (!$ugcCreator) {
+            return $this->error([], 'Not found any UGC creators.', 404);
+        }
+
+        return $this->success($data, 'Fetched all UGC creators.', 200);
+    }
+
+    // public function index()
+    // {
+    //     $users = User::select('id', 'first_name', 'last_name', 'email', 'phone', 'avatar')->with(['ugcProfile:id,user_id,pets,gender,age,diet', 'userDetails', 'ugcProfile.ugcInterests:id,interest_id,ugc_profile_id', 'ugcProfile.ugcInterests.interest:id,name'])
+    //         ->where('role', 'ugc')
+    //         ->get()
+    //         ->map(function ($user) {
+    //             if ($user->ugcProfile && $user->ugcProfile->pets) {
+    //                 // Decode pets JSON string
+    //                 $user->ugcProfile->pets = json_decode($user->ugcProfile->pets, true);
+    //             }
+
+    //             return $user;
+    //         });
+
+    //     if ($users->isEmpty()) {
+    //         return $this->error([], 'Not found any ugc creators.', 404);
+    //     }
+
+    //     return $this->success($users, 'Fetched all ugc creators.', 200);
+    // }
 }

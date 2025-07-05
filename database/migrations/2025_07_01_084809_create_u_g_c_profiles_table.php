@@ -19,6 +19,7 @@ return new class extends Migration
                 ->restrictOnDelete();
             $table->json('pets')->nullable();
             $table->string('gender')->nullable();
+            $table->text('bio')->nullable();
             $table->string('age')->nullable();
             $table->string('diet')->nullable();
             $table->string('stripe_account_id')->nullable();
