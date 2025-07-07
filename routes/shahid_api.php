@@ -77,3 +77,5 @@ Route::controller(StripeConnectController::class)->group(function () {
 });
 
 Route::get('/home-content',[HomeController::class,'index']);
+Route::get('/privacy-policy',[HomeController::class,'privacyPolicy']);
+Route::get('/faqs',[HomeController::class,'faqs']);

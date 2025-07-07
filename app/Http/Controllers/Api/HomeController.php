@@ -6,6 +6,9 @@ use App\Enums\PageEnum;
 use App\Enums\SectionEnum;
 use App\Http\Controllers\Controller;
 use App\Models\CMS;
+use App\Models\DynamicPage;
+use App\Models\Faq;
+use App\Models\Portfolio;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 
@@ -21,16 +24,30 @@ class HomeController extends Controller
 
         $homeSkabeUgc =  CMS::where('page_name',PageEnum::HOME)->where('section_name',SectionEnum::HOME_SKABE)->where('type','ugc')->get();
         $homeSkabeCompany =  CMS::where('page_name',PageEnum::HOME)->where('section_name',SectionEnum::HOME_SKABE)->where('type','company')->get();
-
+        $portfolios =  Portfolio::select('id','title','video_url')->get();
+        // return $portfolios;
         $data = [
             'homeBanner' => $homeBanner,
             'homeUGC' => $homeUGC,
             'homeAdvantage' => $homeAdvantage,
+            'portfolios' =>$portfolios,
             'sakabeWorks' => [
                 'homeSkabeUgc' =>$homeSkabeUgc,
                 'homeSkabeCompany' =>$homeSkabeCompany,
             ]
             ];
         return $this->success($data,'Home page cms.',200);
+    }
+
+
+    public function privacyPolicy(){
+        $privacyPolicy = DynamicPage::select('page_title','page_content')->first();
+
+        return $this->success($privacyPolicy,"privacy and policy",200);
+    }
+    public function faqs(){
+        $faqs = Faq::select('id','question','answer')->get();
+
+        return $this->success($faqs,"FAQ",200);
     }
 }
