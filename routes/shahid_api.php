@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Company\CompanyProfileController;
 use App\Http\Controllers\Api\Contact\ContactController;
 use App\Http\Controllers\Api\Country\CountryController;
 use App\Http\Controllers\Api\Currency\CurrencyController;
+use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\Interest\InterestController;
 use App\Http\Controllers\Api\Language\LanguageController;
 use App\Http\Controllers\Api\ProductType\ProductTypeController;
@@ -74,3 +75,5 @@ Route::controller(StripeConnectController::class)->group(function () {
     Route::get('/connect/success', 'success')->name('connect.success');
     Route::get('/connect/cancel', 'cancel')->name('connect.cancel');
 });
+
+Route::get('/home-content',[HomeController::class,'index']);
