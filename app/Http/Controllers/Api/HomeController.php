@@ -45,36 +45,27 @@ class HomeController extends Controller
 
     //     return $this->success($privacyPolicy,"privacy and policy",200);
     // }
-    public function pages(){
-        // Get all dynamic pages
-        $privacyPolicyPages = DynamicPage::select('page_title', 'page_content', 'page_slug')->get();
-
+    public function faqs(){
         // Get all FAQs
         $faqs = Faq::select('id', 'question', 'answer')->get();
-        // var
-        // return $faqs;
 
-        // Create the FAQ page structure
-        $faqPage = [
-            'page_title' => 'Frequently Asked Questions (FAQ)',
-            'page_content' => null,
-            'page_slug' => 'faqs',
-            'faqs' => $faqs,
-        ];
-
-        // Convert dynamic pages collection to array
-        $pages = $privacyPolicyPages->toArray();
-        // return $privacyPolicyPages;
-        // dd(var_dump($pages));
-        // Append the FAQ page to the array
-        $pages[] = $faqPage;
-
-        // Build response
-        $data = [
-            'dynamic_pages' => $pages,
-        ];
-
-        return $this->success($data, "Pages ", 200);
+        return $this->success($faqs, "faqs data ", 200);
     }
+    public function dynamicPages(){
+        $dynamicPages = DynamicPage::select('page_title', 'page_content', 'page_slug')->get();
+        if($dynamicPages->isEmpty()){
+            return $this->error([],'Dynamic pages not found.',400);
+        }
+        return $this->success($dynamicPages, "Dynamic pages ", 200);
+    }
+    public function dynamicPage($slug){
+        $dynamicPage = DynamicPage::where('page_slug',$slug)->first();
+        if(!$dynamicPage){
+            return $this->error([],'Dynamic pages not found.',400);
+        }
+        return $this->success($dynamicPage, "Dynamic pages", 200);
+    }
+
+
 
 }

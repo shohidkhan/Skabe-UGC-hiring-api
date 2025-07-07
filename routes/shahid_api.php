@@ -80,4 +80,6 @@ Route::controller(StripeConnectController::class)->group(function () {
 
 Route::get('/home-content',[HomeController::class,'index']);
 Route::get('/privacy-policy',[HomeController::class,'privacyPolicy']);
-Route::get('/dynamic-pages',[HomeController::class,'pages']);
+Route::get('/faqs',[HomeController::class,'faqs']);
+Route::get('/dynamic-pages',[HomeController::class,'dynamicPages']);
+Route::get('/dynamic-page/{slug}',[HomeController::class,'dynamicPage']);
