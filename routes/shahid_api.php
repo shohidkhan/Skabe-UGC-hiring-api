@@ -25,6 +25,8 @@ Route::middleware('jwt.verify')->group(function () {
     Route::middleware('company')->prefix('/company')->group(function () {
         Route::get('/details', [CompanyProfileController::class, 'index']);
         Route::post('/update/details', [CompanyProfileController::class, 'update']);
+
+
     });
     Route::middleware('ugc')->prefix('/ugc')->group(function () {
         Route::get('/details', [UGCProfileController::class, 'index']);
@@ -78,4 +80,4 @@ Route::controller(StripeConnectController::class)->group(function () {
 
 Route::get('/home-content',[HomeController::class,'index']);
 Route::get('/privacy-policy',[HomeController::class,'privacyPolicy']);
-Route::get('/faqs',[HomeController::class,'faqs']);
+Route::get('/dynamic-pages',[HomeController::class,'pages']);

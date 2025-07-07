@@ -30,13 +30,17 @@ class ProductController extends Controller
 
         $ugcCreator = UGCProfile::where('user_id', auth()->user()->id)->first();
         if (! $ugcCreator) {
-            return $this->error([], 'Please Complete your profile before you set price.', 422);
+            return $this->error([], 'Please Complete your profile before you set price.', 400);
+        }
+
+        if($ugcCreator->stripe_account_id == null){
+             return $this->error([], 'Please Connect your stripe with this platform before add service price.', 400);
         }
 
         $products = Product::where('ugc_creator_id', $ugcCreator->id)->get();
 
         if ($products->count() >= 3) {
-            return $this->error([], 'You can not add service more than three.', 422);
+            return $this->error([], 'You can not add service more than three.', 400);
         }
 
         $validator = Validator::make($request->all(), [

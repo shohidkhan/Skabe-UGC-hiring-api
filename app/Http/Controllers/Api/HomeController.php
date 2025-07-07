@@ -40,14 +40,41 @@ class HomeController extends Controller
     }
 
 
-    public function privacyPolicy(){
-        $privacyPolicy = DynamicPage::select('page_title','page_content')->first();
+    // public function privacyPolicy(){
 
-        return $this->success($privacyPolicy,"privacy and policy",200);
-    }
-    public function faqs(){
-        $faqs = Faq::select('id','question','answer')->get();
 
-        return $this->success($faqs,"FAQ",200);
+    //     return $this->success($privacyPolicy,"privacy and policy",200);
+    // }
+    public function pages(){
+        // Get all dynamic pages
+        $privacyPolicyPages = DynamicPage::select('page_title', 'page_content', 'page_slug')->get();
+
+        // Get all FAQs
+        $faqs = Faq::select('id', 'question', 'answer')->get();
+        // var
+        // return $faqs;
+
+        // Create the FAQ page structure
+        $faqPage = [
+            'page_title' => 'Frequently Asked Questions (FAQ)',
+            'page_content' => null,
+            'page_slug' => 'faqs',
+            'faqs' => $faqs,
+        ];
+
+        // Convert dynamic pages collection to array
+        $pages = $privacyPolicyPages->toArray();
+        // return $privacyPolicyPages;
+        // dd(var_dump($pages));
+        // Append the FAQ page to the array
+        $pages[] = $faqPage;
+
+        // Build response
+        $data = [
+            'dynamic_pages' => $pages,
+        ];
+
+        return $this->success($data, "Pages ", 200);
     }
+
 }
