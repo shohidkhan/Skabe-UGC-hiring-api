@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Category\CategoryController;
+use App\Http\Controllers\Api\Company\CheckoutController;
 use App\Http\Controllers\Api\Company\CompanyProfileController;
 use App\Http\Controllers\Api\Contact\ContactController;
 use App\Http\Controllers\Api\Country\CountryController;
@@ -26,6 +27,9 @@ Route::middleware('jwt.verify')->group(function () {
         Route::get('/details', [CompanyProfileController::class, 'index']);
         Route::post('/update/details', [CompanyProfileController::class, 'update']);
 
+        Route::controller(CheckoutController::class)->group(function(){
+            Route::post("/order/service/{id}",'orderService');
+        });
 
     });
     Route::middleware('ugc')->prefix('/ugc')->group(function () {
@@ -83,3 +87,9 @@ Route::get('/privacy-policy',[HomeController::class,'privacyPolicy']);
 Route::get('/faqs',[HomeController::class,'faqs']);
 Route::get('/dynamic-pages',[HomeController::class,'dynamicPages']);
 Route::get('/dynamic-page/{slug}',[HomeController::class,'dynamicPage']);
+
+
+Route::controller(CheckoutController::class)->group(function(){
+    Route::get('/checkout/success','checkoutSuccess')->name('checkout.success');
+    Route::get('/checkout/cancel','checkoutCancel')->name('checkout.cancel');
+});

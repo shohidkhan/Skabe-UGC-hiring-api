@@ -24,6 +24,7 @@ return new class extends Migration
             $table->foreign('product_id')->references('id')->on('products')
                 ->restrictOnDelete()->cascadeOnUpdate();
             $table->decimal('price');
+            $table->date('due_date')->nullable();
             $table->enum('payment_status', ['paid', 'unpaid']);
             $table->enum('status', ['in progress', 'pending', 'completed', 'canceled']);
             $table->timestamps();
