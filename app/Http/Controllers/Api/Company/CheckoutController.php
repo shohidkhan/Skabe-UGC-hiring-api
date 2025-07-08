@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CompanyProfile;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Transaction;
 use App\Models\UGCProfile;
 use App\Traits\ApiResponse;
 use Exception;
@@ -87,8 +88,11 @@ class CheckoutController extends Controller
                 'metadata' => [
                     'ugc_creator_id' => $ugcCreatorId,
                     'company_id'    => $companyProfile->id,
+                    'platform_fee' => $platformFee,
+                    'ugc_fee' => $ultimateServiceFee,
                     'product_id'      => $id,
                     'price' => $service->price,
+                    'total_fee' => $service->price,
                     'due_date'         => $request->due_date,
                     'success_redirect_url' => $request->get('success_redirect_url'),
                     'cancel_redirect_url'  => $request->get('cancel_redirect_url'),
@@ -110,13 +114,9 @@ class CheckoutController extends Controller
             $checkoutSession = Session::retrieve($sessionId);
             $metadata = $checkoutSession->metadata;
             $success_redirect_url = $metadata->success_redirect_url ?? '';
-
-            $ugcCreator =  UGCProfile::with('user')->find($metadata->ugc_creator_id);
-            $company =  CompanyProfile::with('user')->find($metadata->company_id);
-            $service = Product::find($metadata->product_id);
             $due_date  = $metadata->due_date;
             $order_id =   time();
-            Order::create([
+            $order = Order::create([
                 'order_id' => $order_id,
                 'due_date' => $due_date,
                 'ugc_creator_id' => $metadata->ugc_creator_id,
@@ -125,6 +125,14 @@ class CheckoutController extends Controller
                 'price' => $metadata->price,
                 'payment_status' => 'paid',
                 'status' => 'in progress',
+            ]);
+
+            Transaction::create([
+                'order_id' => $order->id,
+                'ugc_creator_id' => $metadata->ugc_creator_id,
+                'platform_fee' => $metadata->platform_fee,
+                'ugc_fee' => $metadata->ugc_fee,
+                'total_fee' => $metadata->total_fee,
             ]);
             DB::commit();
             return redirect($success_redirect_url);

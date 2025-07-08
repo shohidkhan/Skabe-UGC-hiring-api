@@ -12,6 +12,8 @@ use App\Http\Controllers\Api\Language\LanguageController;
 use App\Http\Controllers\Api\ProductType\ProductTypeController;
 use App\Http\Controllers\Api\State\StateController;
 use App\Http\Controllers\Api\StripeConnectController;
+use App\Http\Controllers\Api\UGC\OrderController;
+use App\Http\Controllers\Api\UGC\TransactionController;
 use App\Http\Controllers\Api\UGCCreator\PortfolioController;
 use App\Http\Controllers\Api\UGCCreator\ProductController;
 use App\Http\Controllers\Api\UGCCreator\UGCProfileController;
@@ -19,6 +21,7 @@ use App\Http\Controllers\Api\UGCCreatorController;
 use App\Http\Controllers\Api\VideoFile\VideoFileController;
 use App\Http\Controllers\Api\VideoLength\VideoLengthController;
 use Illuminate\Support\Facades\Route;
+use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 
 Route::post('/contact', [ContactController::class, 'store']);
 
@@ -29,6 +32,11 @@ Route::middleware('jwt.verify')->group(function () {
 
         Route::controller(CheckoutController::class)->group(function(){
             Route::post("/order/service/{id}",'orderService');
+        });
+
+        Route::controller(\App\Http\Controllers\Api\Company\OrderController::class)->group(function(){
+            Route::get('/all-orders','index');
+            Route::get('/order/{id}','orderDetails');
         });
 
     });
@@ -54,6 +62,15 @@ Route::middleware('jwt.verify')->group(function () {
         });
 
         Route::post('/stripe/connect', [StripeConnectController::class, 'connect']);
+
+
+        Route::controller(TransactionController::class)->group(function(){
+            Route::get('/transaction-history','index');
+        });
+        Route::controller(OrderController::class)->group(function(){
+            Route::get('/all-orders','index');
+            Route::get('/order/{id}','orderDetails');
+        });
 
     });
 

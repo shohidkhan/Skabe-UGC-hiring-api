@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forgot Password OTP</title>
+    <title>Email Verification</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -58,9 +58,6 @@
 
 <body>
     <div class="container">
-        <h2>Hello {{ $user->name }},</h2>
-
-
         <p>To proceed, please verify your email by Clicking the link given below.</p>
 
             <a class="btn" href="{{ $verificationUrl }}">Click  here to verify your email</a>
