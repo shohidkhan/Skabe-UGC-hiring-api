@@ -12,10 +12,20 @@ class OrderController extends Controller
 {
     use ApiResponse;
 
-    public function index(){
+    public function index(Request $request){
         $user = auth()->user();
         $ugcCreator =  UGCProfile::where('user_id',$user->id)->first();
-        $orders  = Order::with('company','product')->where('ugc_creator_id',$ugcCreator->id)->get();
+        $query  = Order::query();
+
+        if($request->filled('status')){
+            $query = $query->where('status',$request->status);
+        }
+
+        if($request->filled('order_id')){
+            $query = $query->where('order_id',$request->order_id);
+        }
+
+        $orders = $query->with('company','product')->where('ugc_creator_id',$ugcCreator->id)->get();
 
         if($orders->isEmpty()){
             return $this->error([],'Not found data.',404);
