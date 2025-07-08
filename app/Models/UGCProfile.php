@@ -27,4 +27,8 @@ class UGCProfile extends Model
     {
         return $this->hasMany(Product::class, 'ugc_creator_id');
     }
+
+    public function review(){
+        return $this->hasMany(Review::class,'ugc_creator_id');
+    }
 }

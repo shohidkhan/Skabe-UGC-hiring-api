@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Portfolio;
 use App\Models\Product;
+use App\Models\Review;
 use App\Models\UGCProfile;
 use App\Models\User;
 use App\Traits\ApiResponse;
@@ -110,6 +111,14 @@ class UGCCreatorController extends Controller
         $products = Product::where('ugc_creator_id',$ugcCreator->id)->get();
 
         $ugcPortfolio =  Portfolio::where('user_id', $ugcCreator->user_id)->get();
+
+        $reviews  = Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->get();
+        $reviewsCount = Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->count();
+
+        $sumOfReviews  =  Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->sum('rating');
+
+        $totalReview =  $sumOfReviews / $reviewsCount;
+        // return $totalReview;
         $data = [
             'about' => [
                 'data' => $ugcCreator,
@@ -123,7 +132,10 @@ class UGCCreatorController extends Controller
             'services' => [
                 'type' => 'services',
                 'data' => $products,
-            ]
+            ],
+            'reviews' => $reviews,
+            'reviewsCount' => $reviewsCount,
+            'reviewPoint' => $totalReview,
         ];
 
         if (!$ugcCreator) {

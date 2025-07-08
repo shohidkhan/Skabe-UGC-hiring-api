@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api\Company;
 use App\Http\Controllers\Controller;
 use App\Models\CompanyProfile;
 use App\Models\Order;
+use App\Models\Review;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class OrderController extends Controller
 {
@@ -28,6 +30,42 @@ class OrderController extends Controller
         if(!$order){
             return $this->error([],'Not found data.',404);
         }
+
         return $this->success($order, ' orders Details ');
+    }
+
+
+    public function storeReview(Request $request){
+        $validator = Validator::make($request->all(),[
+            'ugc_creator_id' => 'required|exists:u_g_c_profiles,id',
+            'rating' => 'required|numeric|max:5|min:1',
+            'review' => 'required|string'
+        ]);
+
+        if($validator->fails()){
+            return $this->error($validator->errors(),$validator->errors()->first(),422);
+        }
+
+        $user = auth()->user();
+        $company =  CompanyProfile::where('user_id',$user->id)->first();
+
+        $order =  Order::where('company_id',$company->id)->exists();
+        if(!$order){
+            return $this->error([],'You can not give a review until purchase a service',400);
+        }
+
+        $orderFromCreator  =  Order::where('company_id',$company->id)->where('ugc_creator_id',$request->ugc_creator_id)->exists();
+        if(!$orderFromCreator){
+            return $this->error([],'You can not give a review until purchase a service from this creator.',400);
+        }
+
+        $review  =  Review::create([
+            'ugc_creator_id' => $request->ugc_creator_id,
+            'company_id' => $company->id,
+            'rating' => $request->rating,
+            'review' => $request->review,
+        ]);
+
+        return $this->success($review,'Review submitted successfully.',201);
     }
 }

@@ -37,6 +37,7 @@ Route::middleware('jwt.verify')->group(function () {
         Route::controller(\App\Http\Controllers\Api\Company\OrderController::class)->group(function(){
             Route::get('/all-orders','index');
             Route::get('/order/{id}','orderDetails');
+            Route::post('/review','storeReview');
         });
 
     });
