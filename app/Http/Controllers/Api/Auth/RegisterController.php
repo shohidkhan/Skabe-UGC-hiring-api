@@ -79,12 +79,13 @@ class RegisterController extends Controller
 
     public function verifyEmail($token)
     {
+        // dd($token,$link);
         try {
 
             $user = User::where('verification_token', $token)->first();
 
             if ($user->email_verified_at) {
-                return $this->error([], 'Email already verified.', 422);
+                return redirect()->route('email-verified');
             }
             if (! $user) {
                 return $this->error([], 'Invalid verification token.', 422);
@@ -92,7 +93,7 @@ class RegisterController extends Controller
 
             // Check if the token has expired
             if ($user->token_expires_at < Carbon::now()) {
-                return $this->error([], 'Token has been expired', 422);
+                return redirect()->route('email.verificationExpired');
             }
 
             $user->email_verified_at = Carbon::now();
@@ -102,10 +103,21 @@ class RegisterController extends Controller
             $token = JWTAuth::fromUser($user);
             $user->setAttribute('token', $token);
 
-            return redirect()->away('https://yourfrontend.com/email-verified-successfully');
+            return redirect()->route('email-verify-confirm');
 
         } catch (\Exception $e) {
             return $this->error([], $e->getMessage(), 500);
         }
+    }
+
+
+    public function verifyEmailConfirm(){
+        return view('errors.email_verification_confirmation');
+    }
+    public function verifiedEmail(){
+        return view('errors.already_verified');
+    }
+    public function verificationExpired(){
+        return view('errors.email_expired');
     }
 }
