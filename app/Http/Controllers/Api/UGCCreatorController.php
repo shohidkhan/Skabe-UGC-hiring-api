@@ -20,7 +20,7 @@ class UGCCreatorController extends Controller
         // return $request->all('gender');
         $query = User::query()
             ->select('id', 'first_name', 'last_name', 'avatar')
-            ->with([
+            ->with(relations: [
                 'ugcProfile:id,user_id,gender,age',
                 'userDetails:id,user_id,country_id',
                 'userDetails.country:id,name',
