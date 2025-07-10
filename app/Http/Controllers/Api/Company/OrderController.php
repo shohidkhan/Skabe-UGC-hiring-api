@@ -20,7 +20,7 @@ class OrderController extends Controller
         $orders  = Order::with('company','product')->where('company_id',$company->id)->get();
 
         if($orders->isEmpty()){
-            return $this->error([],'Not found data.',422);
+            return $this->error([],'Not found data.',200);
         }
         return $this->success($orders, 'All orders data');
     }
@@ -28,7 +28,7 @@ class OrderController extends Controller
         $order = Order::with('company','product')->find($id);
 
         if(!$order){
-            return $this->error([],'Not found data.',422);
+            return $this->error([],'Not found data.',200);
         }
 
         return $this->success($order, ' orders Details ');
@@ -43,7 +43,7 @@ class OrderController extends Controller
         ]);
 
         if($validator->fails()){
-            return $this->error($validator->errors(),$validator->errors()->first(),422);
+            return $this->error($validator->errors(),$validator->errors()->first(),200);
         }
 
         $user = auth()->user();

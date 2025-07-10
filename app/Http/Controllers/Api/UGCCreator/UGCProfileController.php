@@ -27,7 +27,7 @@ class UGCProfileController extends Controller
         }
 
         if (! $ugcProfile) {
-            return $this->error([], 'Ugc Creator Profile not find', 422);
+            return $this->error([], 'Ugc Creator Profile not find', 200);
         }
 
         return $this->success($ugcProfile, 'UGC Creator Profile Details.', 200);

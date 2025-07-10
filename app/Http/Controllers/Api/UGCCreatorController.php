@@ -75,7 +75,7 @@ class UGCCreatorController extends Controller
         $users = $query->paginate(10);
 
         if ($users->isEmpty()) {
-            return $this->error([], 'Not found any UGC creators.', 422);
+            return $this->error([], 'Not found any UGC creators.', 200);
         }
 
         return $this->success($users, 'Fetched all UGC creators.', 200);
@@ -93,7 +93,7 @@ class UGCCreatorController extends Controller
         ])->get();
 
         if ($ugcCreators->isEmpty()) {
-            return $this->error([], 'Not found any UGC creators.', 422);
+            return $this->error([], 'Not found any UGC creators.', 200);
         }
 
         return $this->success($ugcCreators, 'Fetched all UGC creators.', 200);
@@ -139,7 +139,7 @@ class UGCCreatorController extends Controller
         ];
 
         if (!$ugcCreator) {
-            return $this->error([], 'Not found any UGC creators.', 422);
+            return $this->error([], 'Not found any UGC creators.', 200);
         }
 
         return $this->success($data, 'Fetched all UGC creators.', 200);
