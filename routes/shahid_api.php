@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\ProductType\ProductTypeController;
 use App\Http\Controllers\Api\State\StateController;
 use App\Http\Controllers\Api\StripeConnectController;
 use App\Http\Controllers\Api\UGC\OrderController;
+use App\Http\Controllers\Api\UGC\OverviewController;
 use App\Http\Controllers\Api\UGC\TransactionController;
 use App\Http\Controllers\Api\UGCCreator\PortfolioController;
 use App\Http\Controllers\Api\UGCCreator\ProductController;
@@ -72,6 +73,8 @@ Route::middleware('jwt.verify')->group(function () {
             Route::get('/all-orders','index');
             Route::get('/order/{id}','orderDetails');
         });
+
+        Route::get('/overview',[OverviewController::class,'index']);
 
     });
 

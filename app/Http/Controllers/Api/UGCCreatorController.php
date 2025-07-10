@@ -83,14 +83,16 @@ class UGCCreatorController extends Controller
 
     public function allCreators()
     {
-        $ugcCreators = UGCProfile::select('id','user_id')->with([
+        $ugcCreators = UGCProfile::select('id','user_id','views')->with([
 
             'user:id,first_name,last_name',
             'user.userDetails:id,user_id,country_id',
             'user.userDetails.country:id,name',
             'ugcInterests:id,ugc_profile_id,interest_id',
             'ugcInterests.interest:id,name'
-        ])->get();
+        ])->simplePaginate(1);
+
+
 
         if ($ugcCreators->isEmpty()) {
             return $this->error([], 'Not found any UGC creators.', 200);
@@ -100,13 +102,20 @@ class UGCCreatorController extends Controller
     }
 
     public function creatorDetails($id){
-        $ugcCreator = UGCProfile::select('id','user_id','bio')->with([
+        $ugcCreator = UGCProfile::select('id','user_id','bio','views')->with([
 
             'user:id,first_name,last_name',
             'user.userDetails:id,user_id,country_id,description_language,native_language',
         ])->where('id',$id)->first();
 
-        // return $ugcCreator;
+        if(!$ugcCreator){
+            return $this->error([],'not found Creator details.',422);
+        }
+
+        $ugcCreator->update([
+            'views' => $ugcCreator->views+1,
+        ]);
+
 
         $products = Product::where('ugc_creator_id',$ugcCreator->id)->get();
 
@@ -116,8 +125,12 @@ class UGCCreatorController extends Controller
         $reviewsCount = Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->count();
 
         $sumOfReviews  =  Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->sum('rating');
+        if($sumOfReviews > 0 ){
+            $totalReview = round( $sumOfReviews / $reviewsCount);
+        }else{
+            $totalReview = 0;
+        }
 
-        $totalReview =  $sumOfReviews / $reviewsCount;
         // return $totalReview;
         $data = [
             'about' => [

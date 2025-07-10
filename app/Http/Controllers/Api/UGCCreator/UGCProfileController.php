@@ -88,6 +88,11 @@ class UGCProfileController extends Controller
 
             // Sync interests if provided
             if (! empty($request->interest_id)) {
+
+               $isExistsInterests =  UGCInterest::where('ugc_profile_id',$ugcProfile->id)->exists();
+               if($isExistsInterests){
+                    UGCInterest::where('ugc_profile_id',$ugcProfile->id)->delete();
+               }
                 foreach ($request->interest_id as $interestId) {
                     UGCInterest::firstOrCreate([
                         'ugc_profile_id' => $ugcProfile->id,

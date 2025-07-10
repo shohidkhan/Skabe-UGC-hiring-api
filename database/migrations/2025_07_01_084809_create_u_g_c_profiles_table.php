@@ -22,6 +22,7 @@ return new class extends Migration
             $table->text('bio')->nullable();
             $table->string('age')->nullable();
             $table->string('diet')->nullable();
+            $table->decimal('views')->nullable();
             $table->string('stripe_account_id')->nullable();
             $table->enum('stripe_account_status', ['Enabled', 'Rejected', 'pending'])->default('pending');
             $table->timestamps();
