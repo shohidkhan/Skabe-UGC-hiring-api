@@ -17,15 +17,7 @@ class ProductTypeController extends Controller
 
             return DataTables::of($data)
                 ->addIndexColumn()
-                ->addColumn('icon', function ($data) {
-                    if ($data->icon) {
-                        $url = asset($data->icon);
 
-                        return '<img src="'.$url.'" alt="image" width="50px" height="50px" style="margin-left:20px;">';
-                    } else {
-                        return '<span>No Image Available</span>';
-                    }
-                })
 
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
@@ -70,18 +62,12 @@ class ProductTypeController extends Controller
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
-        $iconName = null;
-        if ($request->hasFile('icon')) {
-            $icon = $request->file('icon');
-            $iconName = uploadImage($icon, 'icons');
-        }
+
 
         $product_type = ProductType::create([
             'name' => $request->name,
-            'icon' => $iconName,
         ]);
 
         return to_route('admin.product-types.index')->with('t-success', 'product type created successfully!');
@@ -114,32 +100,13 @@ class ProductTypeController extends Controller
         // dd($request->icon);
         $request->validate([
             'name' => 'required|string|max:255',
-            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $product_type = ProductType::findOrFail($id);
 
-        if ($request->hasFile('icon')) {
-            // Delete old icon if it exists
-            if ($product_type->icon) {
-                $previousImagePath = public_path($product_type->icon);
-                if (file_exists($previousImagePath)) {
-                    unlink($previousImagePath);
-                }
-            }
-
-            // Upload new image
-            $image = $request->file('icon');
-            $imageName = uploadImage($image, 'icons'); // Should return relative path like 'icons/filename.png'
-
-        } else {
-            // Keep existing icon
-            $imageName = $product_type->icon; // ✅ Fixed typo: was `$product_type->icons`
-        }
 
         $product_type->update([
             'name' => $request->name,
-            'icon' => $imageName,
         ]);
 
         return to_route('admin.product-types.index')->with('t-success', 'product type updated successfully!');
@@ -151,12 +118,7 @@ class ProductTypeController extends Controller
     public function destroy(string $id)
     {
         $product_type = ProductType::findOrFail($id);
-        if ($product_type->icon) {
-            $previousImagePath = public_path($product_type->icon);
-            if (file_exists($previousImagePath)) {
-                unlink($previousImagePath);
-            }
-        }
+
         $product_type->delete();
 
         return response()->json([

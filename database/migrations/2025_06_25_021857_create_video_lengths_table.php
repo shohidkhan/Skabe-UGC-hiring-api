@@ -17,7 +17,6 @@ return new class extends Migration
             $table->foreign('product_type_id')->references('id')->on('product_types')
                     ->cascadeOnUpdate()->restrictOnDelete();
             $table->string('length')->nullable();
-            $table->string('icon')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });

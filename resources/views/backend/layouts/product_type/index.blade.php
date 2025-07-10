@@ -42,7 +42,6 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Type Name</th>
-                                        <th>Icon</th>
                                         <th>Status</th>
                                         <th class="text-center">Actions</th>
                                     </tr>
@@ -110,12 +109,7 @@
                                 orderable: true,
                                 searchable: true
                             },
-                            {
-                                data: 'icon',
-                                name: 'icon',
-                                orderable: true,
-                                searchable: true
-                            },
+
                             {
                                 data: 'status',
                                 name: 'status',

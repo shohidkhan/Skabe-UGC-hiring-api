@@ -65,19 +65,7 @@
                                 @enderror
                             </div>
 
-                            <div class="mt-4">
-                                    <div class="input-style-1">
-                                        <label for="icon">Icon:</label>
-                                        <input type="file" class="dropify @error('icon') is-invalid @enderror"
-                                            name="icon" id="icon"
-                                            data-default-file="@isset($data){{ asset($data->icon) }}@endisset" />
-                                    </div>
-                                    @error('icon')
-                                        <span class="text-danger" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                            </div>
+
                             </div>
 
 
