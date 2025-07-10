@@ -37,7 +37,22 @@
                         <form action="{{ route('admin.video-lengths.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
 
-                            <div class="mt-4">
+                          <div class="row">
+                            <div class="mt-4 col-lg-6">
+                                <label for="product_type_id" class="form-label">Video Types</label>
+                                <select name="product_type_id" id="product_type_id" class="form-control @error('product_type_id') is-invalid @enderror">
+                                    <option value="">Select Video type</option>
+                                    @foreach ($product_types as $type)
+                                    <option value="{{ $type->id }}" {{ old('product_type_id') == $type->id  ?  'selected'  : ' ' }}>{{ $type->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('product_type_id')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                            <div class="mt-4 col-lg-6">
                                 <label for="length" class="form-label">Length</label>
                                 <input name="length" id="length" class="form-control @error('length') is-invalid @enderror"
                                     placeholder="Enter video length" value="{{ old('length') }}" >
@@ -61,6 +76,7 @@
                                         </span>
                                     @enderror
                             </div>
+                          </div>
 
                             <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">

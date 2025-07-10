@@ -14,17 +14,17 @@ class ProductTypeSeeder extends Seeder
     {
         ProductType::insert([
             [
-                'name' => 'Service',
+                'name' => 'Organic Content',
                 'icon' => '/backend/images/service.png',
                 'created_at' => now(),
             ],
             [
-                'name' => 'Digital',
+                'name' => 'Paid Content',
                 'icon' => '/backend/images/degital.png',
                 'created_at' => now(),
             ],
             [
-                'name' => 'Physical',
+                'name' => 'Raw Material',
                 'icon' => '/backend/images/physical.png',
                 'created_at' => now(),
             ],

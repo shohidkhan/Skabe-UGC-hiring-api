@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('video_lengths', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('product_type_id');
+            $table->foreign('product_type_id')->references('id')->on('product_types')
+                    ->cascadeOnUpdate()->restrictOnDelete();
             $table->string('length')->nullable();
             $table->string('icon')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');

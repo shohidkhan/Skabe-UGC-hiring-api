@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Backend\VideoLength;
 
 use App\Http\Controllers\Controller;
+use App\Models\ProductType;
 use App\Models\VideoLength;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -14,12 +15,16 @@ class VideoLengthController extends Controller
     {
         if ($request->ajax()) {
 
-            $data = VideoLength::latest();
+            $data = VideoLength::with('productType')->latest()->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('length', function ($data) {
-                    return "{$data->length } seconds";
+                    return "{$data->length}";
+                })
+                ->addColumn('product_type_id', function ($data) {
+                    $product_type = $data->productType;
+                    return "{$product_type->name}";
                 })
                 ->addColumn('icon', function ($data) {
                     if ($data->icon) {
@@ -63,7 +68,8 @@ class VideoLengthController extends Controller
      */
     public function create()
     {
-        return view('backend.layouts.video_length.create');
+        $product_types =  ProductType::all();
+        return view('backend.layouts.video_length.create',compact('product_types'));
     }
 
     /**
@@ -72,8 +78,9 @@ class VideoLengthController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
+            'product_type_id' => 'required|exists:product_types,id',
             'length' => 'required|numeric|max:255',
-            'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
         // if ($validator->fails()) {
         //     return redirect()->back()->with('t-error',$validator->errors()->first())->withInput();
@@ -86,6 +93,7 @@ class VideoLengthController extends Controller
         }
 
         $video_length = VideoLength::create([
+            'product_type_id' => $request->product_type_id,
             'length' => $request->length,
             'icon' => $iconName,
         ]);
@@ -107,8 +115,9 @@ class VideoLengthController extends Controller
     public function edit(string $id)
     {
         $data = VideoLength::findOrFail($id);
+        $product_types =  ProductType::all();
 
-        return view('backend.layouts.video_length.edit', compact('data'));
+        return view('backend.layouts.video_length.edit', compact('data','product_types'));
     }
 
     /**
@@ -119,6 +128,7 @@ class VideoLengthController extends Controller
 
         // dd($request->icon);
         $request->validate([
+            'product_type_id' => 'required|exists:product_types,id',
             'length' => 'required|numeric|max:255',
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);

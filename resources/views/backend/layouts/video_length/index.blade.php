@@ -41,6 +41,7 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
+                                        <th>Video Type</th>
                                         <th>Length</th>
                                         <th>Icon</th>
                                         <th>Status</th>
@@ -104,6 +105,12 @@
                                 searchable: false
                             },
 
+                            {
+                                data: 'product_type_id',
+                                name: 'product_type_id',
+                                orderable: true,
+                                searchable: true
+                            },
                             {
                                 data: 'length',
                                 name: 'length',

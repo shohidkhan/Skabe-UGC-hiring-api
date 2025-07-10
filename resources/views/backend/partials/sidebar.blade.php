@@ -103,7 +103,7 @@
                         <span class="menu-title">Product Types</span>
                     </a>
                 </div>
-                <div class="menu-item">
+                {{-- <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.video-files.*') ? 'active' : '' }}"
                         href="{{ route('admin.video-files.index') }}">
                         <span class="menu-icon">
@@ -111,7 +111,7 @@
                         </span>
                         <span class="menu-title">Video File</span>
                     </a>
-                </div>
+                </div> --}}
                 <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.video-lengths.*') ? 'active' : '' }}"
                         href="{{ route('admin.video-lengths.index') }}">

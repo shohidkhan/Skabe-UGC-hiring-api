@@ -83,6 +83,7 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/product-types', [ProductTypeController::class, 'index']);
 Route::get('/video-files', [VideoFileController::class, 'index']);
 Route::get('/video-lengths', [VideoLengthController::class, 'index']);
+Route::get('/video/type/{id}/length',[VideoLengthController::class,'typeWiseVideoLength']);
 Route::get('/interests', [InterestController::class, 'index']);
 Route::get('/currencies', [CurrencyController::class, 'index']);
 Route::get('/languages', [LanguageController::class, 'index']);

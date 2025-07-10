@@ -12,4 +12,8 @@ class VideoLength extends Model
     {
         return $this->hasMany(Product::class, 'video_length_id');
     }
+
+    public function productType(){
+        return $this->belongsTo(ProductType::class,'product_type_id');
+    }
 }

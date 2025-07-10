@@ -70,7 +70,7 @@ class ProductTypeController extends Controller
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $iconName = null;
@@ -114,7 +114,7 @@ class ProductTypeController extends Controller
         // dd($request->icon);
         $request->validate([
             'name' => 'required|string|max:255',
-            'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $product_type = ProductType::findOrFail($id);
