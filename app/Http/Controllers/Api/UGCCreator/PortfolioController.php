@@ -19,7 +19,7 @@ class PortfolioController extends Controller
         $portfolios = Portfolio::select('id', 'title', 'video_url')->where('user_id', $user->id)->get();
 
         if ($portfolios->isEmpty()) {
-            return $this->error([], 'Portfolios not found.', 404);
+            return $this->error([], 'Portfolios not found.', 204);
         }
 
         return $this->success($portfolios, 'Fetched all portfolios.');
@@ -127,7 +127,7 @@ class PortfolioController extends Controller
         $portfolio = Portfolio::where('id', $id)->where('user_id', $user->id)->first();
         // return $portfolio;
         if (! $portfolio) {
-            return $this->error([], 'Portfolio not found', 404);
+            return $this->error([], 'Portfolio not found', 204);
         }
 
         $storagePath = str_replace('storage/', '', $portfolio->video_url);
