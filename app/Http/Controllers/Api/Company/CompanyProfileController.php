@@ -23,7 +23,7 @@ class CompanyProfileController extends Controller
         $companyProfile = User::select('id', 'phone', 'email', 'role', 'company_name')->with('companyProfile:id,user_id,category_id,tag_line,website', 'companyProfile.category:id,name', 'userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language,native_language,registration_date', 'userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
 
         if (! $companyProfile) {
-            return $this->error([], 'Company Profile not find', 204);
+            return $this->error([], 'Company Profile not find', 422);
         }
 
         return $this->success($companyProfile, 'Company Profile Details.', 200);

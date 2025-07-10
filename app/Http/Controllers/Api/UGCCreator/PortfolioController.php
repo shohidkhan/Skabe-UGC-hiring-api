@@ -19,7 +19,7 @@ class PortfolioController extends Controller
         $portfolios = Portfolio::select('id', 'title', 'video_url')->where('user_id', $user->id)->get();
 
         if ($portfolios->isEmpty()) {
-            return $this->error([], 'Portfolios not found.', 204);
+            return $this->error([], 'Portfolios not found.', 422);
         }
 
         return $this->success($portfolios, 'Fetched all portfolios.');
@@ -56,7 +56,7 @@ class PortfolioController extends Controller
         $portfolio = Portfolio::select('id', 'user_id', 'title', 'video_url')->where('id', $id)->where('user_id', $user->id)->first();
 
         if (! $portfolio) {
-            return $this->error([], 'Portfolio not found', 204);
+            return $this->error([], 'Portfolio not found', 422);
         }
 
         return $this->success($portfolio, 'Fetched the portfolio.', 200);
@@ -77,7 +77,7 @@ class PortfolioController extends Controller
         $user = auth()->user();
         $portfolio = Portfolio::find($id);
         if (! $portfolio) {
-            return $this->error([], 'Portfolio not found', 204);
+            return $this->error([], 'Portfolio not found', 422);
         }
 
         if ($request->hasFile('video_url')) {
@@ -106,7 +106,7 @@ class PortfolioController extends Controller
         $portfolio = Portfolio::find($id);
 
         if (! $portfolio) {
-            return $this->error([], 'Portfolio not found', 204);
+            return $this->error([], 'Portfolio not found', 422);
         }
 
         if ($portfolio->video_url) {
@@ -127,14 +127,14 @@ class PortfolioController extends Controller
         $portfolio = Portfolio::where('id', $id)->where('user_id', $user->id)->first();
         // return $portfolio;
         if (! $portfolio) {
-            return $this->error([], 'Portfolio not found', 204);
+            return $this->error([], 'Portfolio not found', 422);
         }
 
         $storagePath = str_replace('storage/', '', $portfolio->video_url);
         if ($portfolio->video_url) {
             // return $storagePath;
             if (! Storage::disk('public')->exists($storagePath)) {
-                return response()->json(['message' => 'Video not found.'], 204);
+                return response()->json(['message' => 'Video not found.'], 422);
             }
         }
 

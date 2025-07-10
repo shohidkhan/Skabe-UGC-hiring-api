@@ -47,13 +47,13 @@ class CheckoutController extends Controller
         $companyProfile  =  CompanyProfile::where('user_id',$company->id)->first();
 
         if(!$companyProfile){
-            return $this->error([],'Please complete your profile before order a service.',204);
+            return $this->error([],'Please complete your profile before order a service.',422);
         }
 
         // return $companyProfile;
 
         if(!$service){
-            return $this->error([],'Service not found',204);
+            return $this->error([],'Service not found',422);
         }
         $ugcCreatorId  = $service->ugc_creator_id;
         $ugcCreator =  UGCProfile::with('user')->find($ugcCreatorId);
