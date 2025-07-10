@@ -56,7 +56,7 @@ class PortfolioController extends Controller
         $portfolio = Portfolio::select('id', 'user_id', 'title', 'video_url')->where('id', $id)->where('user_id', $user->id)->first();
 
         if (! $portfolio) {
-            return $this->error([], 'Portfolio not found', 404);
+            return $this->error([], 'Portfolio not found', 204);
         }
 
         return $this->success($portfolio, 'Fetched the portfolio.', 200);
@@ -77,7 +77,7 @@ class PortfolioController extends Controller
         $user = auth()->user();
         $portfolio = Portfolio::find($id);
         if (! $portfolio) {
-            return $this->error([], 'Portfolio not found', 404);
+            return $this->error([], 'Portfolio not found', 204);
         }
 
         if ($request->hasFile('video_url')) {
@@ -106,7 +106,7 @@ class PortfolioController extends Controller
         $portfolio = Portfolio::find($id);
 
         if (! $portfolio) {
-            return $this->error([], 'Portfolio not found', 404);
+            return $this->error([], 'Portfolio not found', 204);
         }
 
         if ($portfolio->video_url) {
@@ -134,7 +134,7 @@ class PortfolioController extends Controller
         if ($portfolio->video_url) {
             // return $storagePath;
             if (! Storage::disk('public')->exists($storagePath)) {
-                return response()->json(['message' => 'Video not found.'], 404);
+                return response()->json(['message' => 'Video not found.'], 204);
             }
         }
 
