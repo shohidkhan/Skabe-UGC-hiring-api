@@ -20,8 +20,7 @@ class OverviewController extends Controller
 
 
         $data  =[
-            ['totalProjects' => $totalProjects,],
-           [ 'totalInprogressProjects' => $totalInprogressProjects,],
+            ['totalProjects' => $totalProjects,'totalInprogressProjects' => $totalInprogressProjects],
            [ 'profilesViews' => $ugcProfile->views,]
         ];
 
