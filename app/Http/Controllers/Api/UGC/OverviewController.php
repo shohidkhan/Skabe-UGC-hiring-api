@@ -19,10 +19,10 @@ class OverviewController extends Controller
         $totalInprogressProjects  = Order::where('ugc_creator_id',$ugcProfile->id)->where('status','in progress')->count();
 
 
-        $data =[
-            'totalProjects' => $totalProjects,
-            'totalInprogressProjects' => $totalInprogressProjects,
-            'profilesViews' => $ugcProfile->views,
+        $data  =[
+            ['totalProjects' => $totalProjects,],
+           [ 'totalInprogressProjects' => $totalInprogressProjects,],
+           [ 'profilesViews' => $ugcProfile->views,]
         ];
 
         return $this->success($data, " Overview data.",200);
