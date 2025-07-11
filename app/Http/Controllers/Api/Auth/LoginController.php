@@ -107,7 +107,7 @@ class LoginController extends Controller
             $userData->setAttribute('token', $token);
 
         } else {
-            return $this->error([], 'Invalid credentials', 401);
+            return $this->error([], 'Invalid credentials', 422);
         }
 
         return $this->success($userData, 'User authenticated successfully', 200);
