@@ -22,4 +22,12 @@ class UserDetails extends Model
     {
         return $this->belongsTo(Country::class, 'country_id');
     }
+
+
+    public function descriptionLanguage(){
+        return $this->belongsTo(Language::class,'description_language_id','id');
+    }
+    public function nativeLanguage(){
+        return $this->belongsTo(Language::class,'native_language_id','id');
+    }
 }

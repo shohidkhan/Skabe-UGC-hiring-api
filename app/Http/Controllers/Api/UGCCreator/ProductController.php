@@ -16,7 +16,7 @@ class ProductController extends Controller
     public function index()
     {
         $ugcCreator = UGCProfile::where('user_id', auth()->user()->id)->first();
-        $products = Product::select('id', 'ad_name', 'video_type', 'video_length_id', 'quantity', 'revision', 'language_id', 'price')->with('language:id,name', 'videoLength:id,length')->where('ugc_creator_id', $ugcCreator->id)->get();
+        $products = Product::select('id', 'ad_name', 'video_type_id', 'video_length_id', 'quantity', 'revision', 'price')->with('language:id,name', 'videoType:id,name','videoLength:id,length')->where('ugc_creator_id', $ugcCreator->id)->get();
 
         if ($products->isEmpty()) {
             return $this->error([], 'Service not found', 404);
@@ -45,10 +45,9 @@ class ProductController extends Controller
 
         $validator = Validator::make($request->all(), [
             'ad_name' => 'required|not_regex:/[^A-Za-z0-9 ]/',
-            'video_type' => 'required|string',
+            'video_type_id' => 'required|exists:product_types,id',
             'video_length_id' => 'required|exists:video_lengths,id',
             'price' => 'required|numeric',
-            'language_id' => 'required|exists:languages,id',
             'revision' => 'required|numeric',
             'quantity' => 'required|numeric',
         ]);
@@ -60,10 +59,9 @@ class ProductController extends Controller
         $product = Product::create([
             'ugc_creator_id' => $ugcCreator->id,
             'ad_name' => $request->ad_name,
-            'video_type' => $request->video_type,
+            'video_type_id' => $request->video_type_id,
             'video_length_id' => $request->video_length_id,
             'price' => $request->price,
-            'language_id' => $request->language_id,
             'revision' => $request->revision,
             'quantity' => $request->quantity,
         ]);
@@ -85,12 +83,11 @@ class ProductController extends Controller
 
     public function update(Request $request, $id)
     {
-        $validator = Validator::make($request->all(), [
+       $validator = Validator::make($request->all(), [
             'ad_name' => 'required|not_regex:/[^A-Za-z0-9 ]/',
-            'video_type' => 'required|string',
+            'video_type_id' => 'required|exists:product_types,id',
             'video_length_id' => 'required|exists:video_lengths,id',
             'price' => 'required|numeric',
-            'language_id' => 'required|exists:languages,id',
             'revision' => 'required|numeric',
             'quantity' => 'required|numeric',
         ]);
@@ -109,10 +106,9 @@ class ProductController extends Controller
         $product->update([
             'ugc_creator_id' => $ugcCreator->id,
             'ad_name' => $request->ad_name,
-            'video_type' => $request->video_type,
+            'video_type_id' => $request->video_type_id,
             'video_length_id' => $request->video_length_id,
             'price' => $request->price,
-            'language_id' => $request->language_id,
             'revision' => $request->revision,
             'quantity' => $request->quantity,
         ]);

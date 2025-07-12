@@ -20,7 +20,7 @@ class CompanyProfileController extends Controller
     {
         $user = auth()->user();
 
-        $companyProfile = User::select('id', 'phone', 'email', 'role', 'company_name')->with('companyProfile:id,user_id,category_id,tag_line,website', 'companyProfile.category:id,name', 'userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language,native_language,registration_date', 'userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
+        $companyProfile = User::select('id', 'phone', 'email', 'role', 'company_name')->with('companyProfile:id,user_id,category_id,tag_line,website', 'companyProfile.category:id,name', 'userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.descriptionLanguage:id,name','userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
 
         if (! $companyProfile) {
             return $this->error([], 'Company Profile not find', 422);
@@ -60,8 +60,8 @@ class CompanyProfileController extends Controller
                     'address' => $request->address,
                     'postal_code' => $request->postal_code,
                     'state' => $request->state,
-                    'description_language' => $request->description_language,
-                    'native_language' => $request->native_language,
+                    'description_language_id' => $request->description_language_id,
+                    'native_language_id' => $request->native_language_id,
                     'registration_date' => $registrationDate,
                 ]
             );
@@ -75,7 +75,9 @@ class CompanyProfileController extends Controller
                 ]
             );
 
-            return $this->success([], 'Company profile updated.', 200);
+            $user->load('UserDetails','companyProfile');
+
+            return $this->success($user, 'Company profile updated.', 200);
         } catch (Exception $e) {
             return $this->error([], $e->getMessage(), 500);
         }

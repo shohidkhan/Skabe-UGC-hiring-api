@@ -28,9 +28,12 @@ return new class extends Migration
             $table->string('address')->nullable();
             $table->string('postal_code')->nullable();
             $table->string('state')->nullable();
-            $table->string('description_language')->nullable();
-            $table->string('native_language')->nullable();
-
+            $table->unsignedBigInteger('description_language_id')->nullable();
+            $table->foreign('description_language_id')->references('id')->on('languages')
+                    ->cascadeOnUpdate()->restrictOnDelete();
+            $table->unsignedBigInteger('native_language_id')->nullable();
+            $table->foreign('native_language_id')->references('id')->on('languages')
+                    ->cascadeOnUpdate()->restrictOnDelete();
             $table->date('registration_date')->nullable();
             $table->timestamps();
         });

@@ -10,6 +10,7 @@ use App\Models\UserDetails;
 use App\Traits\ApiResponse;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class UGCProfileController extends Controller
@@ -20,7 +21,7 @@ class UGCProfileController extends Controller
     {
         $user = auth()->user();
 
-        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name')->with('ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id','ugcProfile.ugcInterests.interest:id,name','userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language,native_language,registration_date', 'userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
+        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name')->with('ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status,category_id','ugcProfile.category:id,name', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id','ugcProfile.ugcInterests.interest:id,name','userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.descriptionLanguage:id,name', 'userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
 
         if ($ugcProfile->ugcProfile && $ugcProfile->ugcProfile->pets) {
             $ugcProfile->ugcProfile->pets = json_decode($ugcProfile->ugcProfile->pets, true);
@@ -41,8 +42,9 @@ class UGCProfileController extends Controller
             'address' => 'nullable|string',
             'postal_code' => 'nullable|numeric',
             'state' => 'nullable|string',
-            'description_language' => 'nullable|string',
-            'native_language' => 'nullable|string',
+            'description_language_id' => 'nullable|exists:languages,id',
+            'native_language_id' => 'nullable|exists:languages,id',
+            'category_id' => 'nullable|exists:categories,id',
             'pets' => 'nullable|array',
             'gender' => 'nullable',
             'age' => 'nullable|numeric',
@@ -54,6 +56,8 @@ class UGCProfileController extends Controller
             return $this->error($validator->errors(), $validator->errors()->first(), 422);
         }
 
+        DB::beginTransaction();
+
         try {
             $user = auth()->user();
             $registrationDate = $user->created_at->format('Y-m-d');
@@ -64,8 +68,8 @@ class UGCProfileController extends Controller
                 'address',
                 'postal_code',
                 'state',
-                'description_language',
-                'native_language',
+                'description_language_id',
+                'native_language_id',
             ]);
 
             $data['registration_date'] = $registrationDate;
@@ -83,6 +87,7 @@ class UGCProfileController extends Controller
                     'gender' => $request->gender,
                     'age' => $request->age,
                     'diet' => $request->diet,
+                    'category_id' => $request->category_id
                 ]
             );
 
@@ -101,8 +106,10 @@ class UGCProfileController extends Controller
                 }
             }
 
+            DB::commit();
             return $this->success($ugcProfile, 'UGC profile updated.', 200);
         } catch (Exception $e) {
+            DB::rollBack();
             return $this->error([], $e->getMessage(), 500);
         }
 

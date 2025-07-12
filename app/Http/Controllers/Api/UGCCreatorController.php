@@ -20,13 +20,14 @@ class UGCCreatorController extends Controller
         // return $request->all('gender');
         $query = User::query()
             ->select('id', 'first_name', 'last_name', 'avatar')
-            ->with(relations: [
-                'ugcProfile:id,user_id,gender,age',
-                'userDetails:id,user_id,country_id',
+            ->with( [
+                'ugcProfile:id,user_id,gender,age,category_id',
+                'ugcProfile.category:id,name',
+                'userDetails:id,user_id,country_id,description_language_id',
                 'userDetails.country:id,name',
                 'ugcProfile.ugcInterests:id,interest_id,ugc_profile_id',
                 'ugcProfile.ugcInterests.interest:id,name',
-                'ugcProfile.products:id,price,ugc_creator_id,language_id',
+                'ugcProfile.products:id,price,ugc_creator_id',
                 'ugcProfile.products.language:id,name',
             ])
             ->where('role', 'ugc');
@@ -41,6 +42,13 @@ class UGCCreatorController extends Controller
         if ($request->filled('country_id')) {
             $query->whereHas('userDetails', function ($q) use ($request) {
                 $q->where('country_id', $request->country_id);
+            });
+        }
+
+        //language interest
+        if ($request->filled('language_id')) {
+            $query->whereHas('userDetails', function ($q) use ($request) {
+                $q->where('description_language_id', $request->language_id);
             });
         }
 
@@ -66,11 +74,7 @@ class UGCCreatorController extends Controller
         }
 
         // Filter: Product Language
-        if ($request->filled('language_id')) {
-            $query->whereHas('ugcProfile.products', function ($q) use ($request) {
-                $q->where('language_id', $request->language_id);
-            });
-        }
+
 
         $users = $query->paginate(10);
 
@@ -84,7 +88,6 @@ class UGCCreatorController extends Controller
     public function allCreators()
     {
         $ugcCreators = UGCProfile::select('id','user_id','views')->with([
-
             'user:id,first_name,last_name',
             'user.userDetails:id,user_id,country_id',
             'user.userDetails.country:id,name',

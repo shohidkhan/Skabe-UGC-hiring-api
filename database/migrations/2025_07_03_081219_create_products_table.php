@@ -17,14 +17,14 @@ return new class extends Migration
             $table->foreign('ugc_creator_id')->references('id')->on('u_g_c_profiles')
                 ->restrictOnDelete()->cascadeOnUpdate();
             $table->string('ad_name');
-            $table->string('video_type');
+            $table->unsignedBigInteger('video_type_id');
+            $table->foreign('video_type_id')->references('id')->on('product_types')
+                    ->restrictOnDelete()->cascadeOnUpdate();
             $table->unsignedBigInteger('video_length_id');
             $table->foreign('video_length_id')->references('id')->on('video_lengths')
-                ->restrictOnDelete()->cascadeOnUpdate();
+                    ->restrictOnDelete()->cascadeOnUpdate();
             $table->string('quantity');
             $table->integer('revision');
-            $table->unsignedBigInteger('language_id');
-            $table->foreign('language_id')->references('id')->on('languages')->onDelete('restrict')->onUpdate('cascade');
             $table->decimal('price', 8);
             $table->timestamps();
         });
