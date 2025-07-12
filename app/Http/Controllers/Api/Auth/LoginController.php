@@ -180,6 +180,39 @@ class LoginController extends Controller
         }
     }
 
+
+     /**
+     * Resend an OTP to the user.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+
+    public function otpResend(Request $request)
+    {
+
+        // return "ok";
+
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email|exists:users,email',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->error([], $validator->errors(), 422);
+        }
+
+        try {
+            // Retrieve the user by email
+            $user = User::where('email', $request->input('email'))->first();
+
+            $this->sendOtp($user);
+
+            return $this->success($user, 'OTP has been sent successfully.', 200);
+        } catch (\Exception $e) {
+            return $this->error([], $e->getMessage(), 500);
+        }
+    }
+
     /**
      * Password Reset to the user.
      *
