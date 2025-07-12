@@ -30,7 +30,10 @@ class UGCCreatorController extends Controller
                 'ugcProfile.products:id,price,ugc_creator_id',
                 'ugcProfile.products.language:id,name',
             ])
-            ->where('role', 'ugc');
+            ->withMin('ugcProducts as lowest_price', 'price')
+            ->where('role', 'ugc')
+            ->whereHas('ugcProfile')
+            ->whereHas('ugcProfile.products');
 
         // Filter: Gender
         if ($request->filled('gender')) {

@@ -75,4 +75,16 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->hasOne(CompanyProfile::class, 'user_id');
     }
+
+    public function ugcProducts()
+{
+    return $this->hasManyThrough(
+        \App\Models\Product::class,    // Final model
+        \App\Models\UgcProfile::class,    // Intermediate model
+        'user_id',                        // Foreign key on UgcProfile
+        'ugc_creator_id',                 // Foreign key on UgcProduct
+        'id',                             // Local key on User
+        'id'                              // Local key on UgcProfile
+    );
+}
 }
