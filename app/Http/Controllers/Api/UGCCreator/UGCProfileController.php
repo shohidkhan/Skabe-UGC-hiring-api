@@ -44,7 +44,7 @@ class UGCProfileController extends Controller
             'state' => 'nullable|string',
             'description_language_id' => 'nullable|exists:languages,id',
             'native_language_id' => 'nullable|exists:languages,id',
-            'category_id' => 'nullable|exists:categories,id',
+            'category_id' => 'required|exists:categories,id',
             'pets' => 'nullable|array',
             'gender' => 'nullable',
             'age' => 'nullable|numeric',
