@@ -22,6 +22,15 @@ class CategoryController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
 
+                ->addColumn('type', function ($data) {
+                    $type = $data->type;
+
+                    if ($type == 'ugc') {
+                        return  'UGC Creator';
+                    }else{
+                        return 'Company/Brand';
+                    }
+                })
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
                     $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
@@ -63,17 +72,28 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
+            'name' => 'required|array',
+            'type' => 'required|string'
         ]);
 
-        // dd($request->name);
+
+        // dd($request->type);
+
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
+        $rawJson = $request->name[0]; // get the first element of the array
+        $categories = json_decode($rawJson, true); // decode the JSON string into PHP array
+        // dd($tags);
+        // $categories = json_decode($request->name, true); // decode to PHP array
 
-        $category = Category::create([
-            'name' => $request->name,
-        ]);
+        foreach ($categories as $category) {
+            $name = $category['value'];
+            $c = Category::create([
+                'name' => $name,
+                'type' => $request->type,
+            ]);
+        }
 
         return to_route('admin.categories.index')->with('t-success', 'Category created successfully!');
     }

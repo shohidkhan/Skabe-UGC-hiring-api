@@ -21,7 +21,7 @@ class UGCProfileController extends Controller
     {
         $user = auth()->user();
 
-        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name','avatar')->with('ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status,category_id','ugcProfile.category:id,name', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id','ugcProfile.ugcInterests.interest:id,name','userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.descriptionLanguage:id,name', 'userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
+        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name','avatar')->with('ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id','ugcProfile.ugcInterests.interest:id,name','userDetails:id,user_id,category_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.category:id,name','userDetails.descriptionLanguage:id,name', 'userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
 
         if ($ugcProfile->ugcProfile && $ugcProfile->ugcProfile->pets) {
             $ugcProfile->ugcProfile->pets = json_decode($ugcProfile->ugcProfile->pets, true);
@@ -70,6 +70,7 @@ class UGCProfileController extends Controller
                 'state',
                 'description_language_id',
                 'native_language_id',
+                'category_id'
             ]);
 
             $data['registration_date'] = $registrationDate;
@@ -87,7 +88,6 @@ class UGCProfileController extends Controller
                     'gender' => $request->gender,
                     'age' => $request->age,
                     'diet' => $request->diet,
-                    'category_id' => $request->category_id
                 ]
             );
 

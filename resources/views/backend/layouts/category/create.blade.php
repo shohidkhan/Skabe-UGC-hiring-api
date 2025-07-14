@@ -49,6 +49,15 @@
                             </div>
 
                             <div class="mt-4">
+                                <label for="type">Type</label>
+                                <select name="type" id="" class="form-control">
+                                    <option value="">Select Type</option>
+                                    <option value="ugc">UGC Creator</option>
+                                    <option value="company">Company/Brand</option>
+                                </select>
+                            </div>
+
+                            <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">
                                 <a href="{{ route('admin.categories.index') }}" class="btn btn-danger btn-lg">Back</a>
                             </div>
@@ -65,7 +74,10 @@
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             var input = document.querySelector('#input-example');
-            new Tagify(input);
+            new Tagify(input,{
+                enforceWhitelist: false,
+                delimiters: ",",
+            });
         });
     </script>
 @endpush

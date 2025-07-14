@@ -21,6 +21,10 @@ return new class extends Migration
             $table->foreign('currency_id')->references('id')->on('currencies')
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
+            $table->unsignedBigInteger('category_id');
+            $table->foreign('category_id')->references('id')->on('categories')
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
             $table->unsignedBigInteger('country_id');
             $table->foreign('country_id')->references('id')->on('countries')
                 ->cascadeOnUpdate()

@@ -83,6 +83,7 @@ Route::middleware('jwt.verify')->group(function () {
 
 // Categories api
 Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/ugc/categories', [CategoryController::class, 'show']);
 Route::get('/product-types', [ProductTypeController::class, 'index']);
 Route::get('/video-files', [VideoFileController::class, 'index']);
 Route::get('/video-lengths', [VideoLengthController::class, 'index']);

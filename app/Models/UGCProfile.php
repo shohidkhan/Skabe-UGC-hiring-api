@@ -32,7 +32,5 @@ class UGCProfile extends Model
         return $this->hasMany(Review::class,'ugc_creator_id');
     }
 
-    public function category(){
-        return $this->belongsTo(Category::class,'category_id');
-    }
+
 }
