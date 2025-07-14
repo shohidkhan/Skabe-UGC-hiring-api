@@ -65,6 +65,8 @@ class CategoryController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
         ]);
+
+        // dd($request->name);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }

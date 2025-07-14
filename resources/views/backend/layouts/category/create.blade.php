@@ -39,8 +39,8 @@
 
                             <div class="mt-4">
                                 <label for="name" class="form-label">Name</label>
-                                <input name="name" id="name" class="form-control @error('name') is-invalid @enderror"
-                                    placeholder="Enter category name" value="{{ old('name') }}" >
+                                <input name="name[]" id="input-example" style="padding-left: 10px;" class="form-control @error('name') is-invalid @enderror"
+                                    placeholder="Enter category name" value="{{ old('name') }}" autofocus>
                                 @error('name')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
@@ -59,3 +59,13 @@
         </div>
     </section>
 @endsection
+
+
+@push('script')
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var input = document.querySelector('#input-example');
+            new Tagify(input);
+        });
+    </script>
+@endpush

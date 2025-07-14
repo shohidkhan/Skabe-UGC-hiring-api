@@ -18,7 +18,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary"> Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Faq </li>
+                    <li class="breadcrumb-item text-muted">  Category </li>
 
                 </ul>
                 <!--end::Breadcrumb-->

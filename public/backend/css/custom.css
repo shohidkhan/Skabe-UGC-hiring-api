@@ -15,6 +15,9 @@
     position: relative;
     z-index: 1;
 }
+.tagify__tag {
+    margin-left: 10px !important;
+}
 
 .settings-card-1 .profile-info .profile-image img {
     width: 100%;

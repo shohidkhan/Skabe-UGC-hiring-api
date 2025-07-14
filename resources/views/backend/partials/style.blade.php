@@ -17,7 +17,11 @@
 <!--begin::Global Stylesheets Bundle(mandatory for all pages)-->
 <link rel="stylesheet" type="text/css" href="{{ asset('backend/plugins/global/plugins.bundle.css') }}" />
 <link rel="stylesheet" type="text/css" href="{{ asset('backend/css/style.bundle.css') }}" />
+<!-- Core Stylesheet -->
+<link href="{{ asset('backend/css/tagify.css') }}" rel="stylesheet" type="text/css" />
 <link rel="stylesheet" type="text/css" href="{{ asset('backend/css/custom.css') }}" />
+
+
 <!--end::Global Stylesheets Bundle-->
 
 {{-- dropify and ck-editor start --}}

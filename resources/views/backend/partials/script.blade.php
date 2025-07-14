@@ -36,10 +36,18 @@
 <script src="{{ asset('backend/js/ckeditor.js') }}"></script>
 {{-- Main-Resourse end --}}
 
+<!-- Core JavaScript -->
+<script src="{{ asset('backend/js/tagify.js') }}"></script>
+
+<!-- Polyfills for IE -->
+<script src="{{ asset('backend/js/tagify.polyfills.min.js') }}"></script>
+
 
 {{-- toastr start --}}
 <script>
     $(document).ready(function() {
+        // var input = document.querySelector('#input-example');
+
         toastr.options.timeOut = 10000;
         toastr.options.positionClass = 'toast-top-right';
 
