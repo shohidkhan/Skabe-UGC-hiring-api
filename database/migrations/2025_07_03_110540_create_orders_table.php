@@ -20,9 +20,7 @@ return new class extends Migration
             $table->unsignedBigInteger('company_id');
             $table->foreign('company_id')->references('id')->on('company_profiles')
                 ->restrictOnDelete()->cascadeOnUpdate();
-            $table->unsignedBigInteger('product_id');
-            $table->foreign('product_id')->references('id')->on('products')
-                ->restrictOnDelete()->cascadeOnUpdate();
+
             $table->decimal('price');
             $table->date('due_date')->nullable();
             $table->enum('payment_status', ['paid', 'unpaid']);

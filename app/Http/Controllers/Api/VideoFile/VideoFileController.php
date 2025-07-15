@@ -18,6 +18,6 @@ class VideoFileController extends Controller
             return $this->error([], 'video files Not Found.', 422);
         }
 
-        return $this->success($video_files, 'All video files.', 422);
+        return $this->success($video_files, 'All video files.', 200);
     }
 }

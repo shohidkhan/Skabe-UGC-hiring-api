@@ -18,7 +18,7 @@ class VideoLengthController extends Controller
             return $this->error([], 'video lengths Not Found.', 422);
         }
 
-        return $this->success($video_length, 'All video lengths.', 422);
+        return $this->success($video_length, 'All video lengths.', 200);
     }
 
     // public function typeWiseVideoLength($id){
