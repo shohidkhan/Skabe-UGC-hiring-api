@@ -18,8 +18,16 @@ class Order extends Model
         return $this->belongsTo(CompanyProfile::class, 'company_id');
     }
 
-    public function product()
-    {
-        return $this->belongsTo(Product::class, 'product_id');
+    // public function product()
+    // {
+    //     return $this->belongsTo(Product::class, 'product_id');
+    // }
+
+
+    public function videoLength(){
+        return $this->belongsTo(VideoLength::class,'video_length');
+    }
+    public function videoFile(){
+        return $this->belongsTo(VideoFile::class,'video_file_id');
     }
 }

@@ -32,7 +32,7 @@ Route::middleware('jwt.verify')->group(function () {
         Route::post('/update/details', [CompanyProfileController::class, 'update']);
 
         Route::controller(CheckoutController::class)->group(function(){
-            Route::post("/order/service/{id}",'orderService');
+            Route::post("/order/service",'orderService');
         });
 
         Route::controller(\App\Http\Controllers\Api\Company\OrderController::class)->group(function(){
@@ -78,7 +78,7 @@ Route::middleware('jwt.verify')->group(function () {
 
     });
 
-    Route::get('/ugc/creators', [UGCCreatorController::class, 'index']);
+
 });
 
 // Categories api
@@ -96,8 +96,8 @@ Route::get('/states', [StateController::class, 'index']);
 
 // UGC Creator public route
 
-
-Route::get('/all/creators',[UGCCreatorController::class,'allCreators']);
+Route::get('/ugc/creators', [UGCCreatorController::class, 'index']);
+// Route::get('/all/creators',[UGCCreatorController::class,'allCreators']);
 Route::get('/creator/details/{id}',[UGCCreatorController::class,'creatorDetails']);
 
 Route::controller(StripeConnectController::class)->group(function () {

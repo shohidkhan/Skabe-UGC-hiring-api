@@ -21,7 +21,7 @@ class UGCProfileController extends Controller
     {
         $user = auth()->user();
 
-        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name','avatar')->with('ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id','ugcProfile.ugcInterests.interest:id,name','userDetails:id,user_id,category_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.category:id,name','userDetails.descriptionLanguage:id,name', 'userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
+        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name','avatar')->with('ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status,designation', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id','ugcProfile.ugcInterests.interest:id,name','userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.descriptionLanguage:id,name', 'userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
 
         if ($ugcProfile->ugcProfile && $ugcProfile->ugcProfile->pets) {
             $ugcProfile->ugcProfile->pets = json_decode($ugcProfile->ugcProfile->pets, true);
@@ -44,13 +44,13 @@ class UGCProfileController extends Controller
             'state' => 'nullable|string',
             'description_language_id' => 'nullable|exists:languages,id',
             'native_language_id' => 'nullable|exists:languages,id',
-            'category_id' => 'required|exists:categories,id',
             'pets' => 'nullable|array',
             'gender' => 'nullable',
             'age' => 'nullable|numeric',
             'diet' => 'nullable|string',
             'interest_id' => 'nullable|array',
-            'min_price' => 'required|numeric'
+            'min_price' => 'required|numeric',
+            'designation' =>'required|string'
         ]);
 
         if ($validator->fails()) {
@@ -71,7 +71,6 @@ class UGCProfileController extends Controller
                 'state',
                 'description_language_id',
                 'native_language_id',
-                'category_id'
             ]);
 
             $data['registration_date'] = $registrationDate;
@@ -90,6 +89,7 @@ class UGCProfileController extends Controller
                     'age' => $request->age,
                     'diet' => $request->diet,
                     'min_price' => $request->min_price,
+                    'designation' =>$request->designation
                 ]
             );
 

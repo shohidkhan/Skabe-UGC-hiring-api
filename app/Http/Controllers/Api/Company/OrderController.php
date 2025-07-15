@@ -17,7 +17,7 @@ class OrderController extends Controller
     public function index(){
         $user = auth()->user();
         $company =  CompanyProfile::where('user_id',$user->id)->first();
-        $orders  = Order::with('company','product')->where('company_id',$company->id)->get();
+        $orders  = Order::with('company','videoFile','videoLength')->where('company_id',$company->id)->get();
 
         if($orders->isEmpty()){
             return $this->error([],'Not found data.',200);
@@ -25,7 +25,7 @@ class OrderController extends Controller
         return $this->success($orders, 'All orders data');
     }
     public function orderDetails($id){
-        $order = Order::with('company','product')->find($id);
+        $order = Order::with('company','videoFile','videoLength')->find($id);
 
         if(!$order){
             return $this->error([],'Not found data.',200);

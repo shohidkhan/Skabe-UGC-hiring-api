@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('gender')->nullable();
             $table->text('bio')->nullable();
             $table->string('age')->nullable();
+            $table->string('designation')->nullable();
             $table->string('diet')->nullable();
             $table->decimal('min_price', 8, 2);
             $table->integer('views')->nullable()->default(0);

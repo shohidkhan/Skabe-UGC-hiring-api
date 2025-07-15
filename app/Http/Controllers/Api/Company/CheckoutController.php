@@ -27,55 +27,59 @@ class CheckoutController extends Controller
 
 
 
-    public function orderService(Request $request,$id){
+    public function orderService(Request $request){
 
         // return 'ok';
         $validator =  Validator::make($request->all(),[
             'due_date' => 'required|date|after_or_equal:today',
+            'video_file_id' => 'required|exists:video_files,id',
+            'video_length_id' => 'required|exists:video_lengths,id',
+            'ugc_creator_id' =>'required|exists:u_g_c_profiles,id',
+            'price' => 'required|numeric',
         ]);
 
         if($validator->fails()){
             return $this->error($validator->errors(),$validator->errors()->first(),422);
         }
 
-
+        // return $request->all();
 
         try{
-        $company =  auth()->user();
-        // return
-        $service =  Product::find($id);
-        $companyProfile  =  CompanyProfile::where('user_id',$company->id)->first();
-
+        $user =  auth()->user();
+        // return $user;
+        // $service =  Product::find($id);
+        $companyProfile  =  CompanyProfile::whereUserId($user->id)->first();
         if(!$companyProfile){
             return $this->error([],'Please complete your profile before order a service.',422);
         }
-
         // return $companyProfile;
 
-        if(!$service){
-            return $this->error([],'Service not found',422);
-        }
-        $ugcCreatorId  = $service->ugc_creator_id;
+
+
+        // if(!$service){
+        //     return $this->error([],'Service not found',422);
+        // }
+        $ugcCreatorId  = $request->ugc_creator_id;
         $ugcCreator =  UGCProfile::with('user')->find($ugcCreatorId);
         $ugcCreatorName  =  $ugcCreator->user->first_name  ." ".$ugcCreator->user->last_name;
         // return $ugcCreatorName;
-        $platformFee = round(($service->price * 0.20));
+        $platformFee = round(($request->price * 0.20));
         // return $platformFee;
-        $ultimateServiceFee =  $service->price - $platformFee;
+        $ultimateServiceFee =  $request->price - $platformFee;
 
         $checkoutSession = Session::create([
                 'payment_method_types' => ['card'],
                 'line_items'           => [[
                     'price_data' => [
                         'currency'     => 'usd',
-                        'unit_amount'  => $service->price * 100,
+                        'unit_amount'  => $request->price * 100,
                         'product_data' => [
                             'name' => $ugcCreatorName,
                         ],
                     ],
                     'quantity'   => 1,
                 ]],
-                'customer_email'       => $company->email,
+                'customer_email'       => $user->email,
                 'mode'                 => 'payment',
                 'success_url'          => route('checkout.success') . '?session_id={CHECKOUT_SESSION_ID}',
                 'cancel_url'           => route('checkout.cancel') . '?redirect_url=' . $request->get('cancel_redirect_url'),
@@ -88,11 +92,11 @@ class CheckoutController extends Controller
                 'metadata' => [
                     'ugc_creator_id' => $ugcCreatorId,
                     'company_id'    => $companyProfile->id,
+                    'video_length_id'    => $request->video_length_id,
+                    'video_file_id'    => $request->video_file_id,
                     'platform_fee' => $platformFee,
                     'ugc_fee' => $ultimateServiceFee,
-                    'product_id'      => $id,
-                    'price' => $service->price,
-                    'total_fee' => $service->price,
+                    'total_fee' => $request->price,
                     'due_date'         => $request->due_date,
                     'success_redirect_url' => $request->get('success_redirect_url'),
                     'cancel_redirect_url'  => $request->get('cancel_redirect_url'),
@@ -115,14 +119,17 @@ class CheckoutController extends Controller
             $metadata = $checkoutSession->metadata;
             $success_redirect_url = $metadata->success_redirect_url ?? '';
             $due_date  = $metadata->due_date;
+            $video_file_id  = $metadata->video_file_id;
+            $video_length_id  = $metadata->video_length_id;
             $order_id =   time();
             $order = Order::create([
                 'order_id' => $order_id,
                 'due_date' => $due_date,
                 'ugc_creator_id' => $metadata->ugc_creator_id,
+                'video_file_id' => $video_file_id,
+                'video_length_id' => $video_length_id,
                 'company_id' => $metadata->company_id,
-                'product_id' => $metadata->product_id,
-                'price' => $metadata->price,
+                'price' => $metadata->total_fee,
                 'payment_status' => 'paid',
                 'status' => 'in progress',
             ]);

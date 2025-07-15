@@ -20,7 +20,7 @@ class CompanyProfileController extends Controller
     {
         $user = auth()->user();
 
-        $companyProfile = User::select('id', 'phone', 'email', 'role', 'company_name')->with('companyProfile:id,user_id,tag_line,website', 'userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date,category_id', 'userDetails.category:id,name','userDetails.descriptionLanguage:id,name','userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
+        $companyProfile = User::select('id', 'phone', 'email', 'role', 'company_name')->with('companyProfile:id,user_id,tag_line,website,category_id', 'companyProfile.category:id,name','userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.descriptionLanguage:id,name','userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
 
         if (! $companyProfile) {
             return $this->error([], 'Company Profile not find', 422);
@@ -63,7 +63,7 @@ class CompanyProfileController extends Controller
                     'description_language_id' => $request->description_language_id,
                     'native_language_id' => $request->native_language_id,
                     'registration_date' => $registrationDate,
-                    'category_id' => $request->category_id,
+
                 ]
             );
 
@@ -72,6 +72,7 @@ class CompanyProfileController extends Controller
                 [
                     'tag_line' => $request->tag_line,
                     'website' => $request->website,
+                    'category_id' => $request->category_id,
                 ]
             );
 
