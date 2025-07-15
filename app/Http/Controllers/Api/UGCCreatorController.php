@@ -21,19 +21,16 @@ class UGCCreatorController extends Controller
         $query = User::query()
             ->select('id', 'first_name', 'last_name', 'avatar')
             ->with( [
-                'ugcProfile:id,user_id,gender,age,category_id',
-                'ugcProfile.category:id,name',
+                'ugcProfile:id,user_id,gender,age,min_price',
                 'userDetails:id,user_id,country_id,description_language_id',
                 'userDetails.country:id,name',
                 'ugcProfile.ugcInterests:id,interest_id,ugc_profile_id',
                 'ugcProfile.ugcInterests.interest:id,name',
-                'ugcProfile.products:id,price,ugc_creator_id',
-                'ugcProfile.products.language:id,name',
             ])
-            ->withMin('ugcProducts as lowest_price', 'price')
             ->where('role', 'ugc')
-            ->whereHas('ugcProfile')
-            ->whereHas('ugcProfile.products');
+            ->whereHas('ugcProfile', function($query){
+                $query->whereNotNull('min_price');
+            });
 
         // Filter: Gender
         if ($request->filled('gender')) {
@@ -71,8 +68,8 @@ class UGCCreatorController extends Controller
 
         // Filter: Product Price Range
         if ($request->filled(['from_price', 'to_price'])) {
-            $query->whereHas('ugcProfile.products', function ($q) use ($request) {
-                $q->whereBetween('price', [$request->from_price, $request->to_price]);
+            $query->whereHas('ugcProfile', function ($q) use ($request) {
+                $q->whereBetween('min_price', [$request->from_price, $request->to_price]);
             });
         }
 
@@ -97,8 +94,6 @@ class UGCCreatorController extends Controller
             'ugcInterests:id,ugc_profile_id,interest_id',
             'ugcInterests.interest:id,name'
         ])->simplePaginate(1);
-
-
 
         if ($ugcCreators->isEmpty()) {
             return $this->error([], 'Not found any UGC creators.', 200);

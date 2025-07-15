@@ -37,7 +37,8 @@
                         <form action="{{ route('admin.video-files.update', $data->id) }}" method="POST" enctype="multipart/form-data">
                             @method('PUT')
                             @csrf
-                            <div class="mt-4">
+                            <div class="row">
+                                <div class="mt-4 col-lg-6">
                                 <label for="title" class="form-label">Title</label>
                                 <input name="title" id="title" class="form-control @error('title') is-invalid @enderror"
                                     placeholder="Enter title" value="{{ old('title',$data->title) }}" >
@@ -47,7 +48,17 @@
                                     </span>
                                 @enderror
                             </div>
-                            <div class="mt-4">
+                            <div class="mt-4 col-lg-6">
+                                <label for="percentage" class="form-label">Edit Percentage of UGC price</label>
+                                <input name="percentage" id="percentage" class="form-control @error('percentage') is-invalid @enderror"
+                                    placeholder="Enter percentage" value="{{ old('percentage',$data->percentage) }}" >
+                                @error('percentage')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                            <div class="mt-4 col-lg-12">
                                 <label for="description" class="form-label">Description</label>
                                 <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
                                     placeholder="Enter description" rows="7">{{ old('description',$data->description) }}</textarea>
@@ -59,7 +70,7 @@
                             </div>
 
 
-                            <div class="mt-4">
+                            <div class="mt-4 col-lg-12">
                                     <div class="input-style-1">
                                         <label for="icon">Icon:</label>
                                         <input type="file" class="dropify @error('icon') is-invalid @enderror"
@@ -72,9 +83,7 @@
                                         </span>
                                     @enderror
                             </div>
-
-
-
+                            </div>
                             <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">
                                 <a href="{{ route('admin.product-types.index') }}" class="btn btn-danger btn-lg">Back</a>

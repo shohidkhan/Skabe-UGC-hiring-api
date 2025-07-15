@@ -26,6 +26,15 @@ class VideoFileController extends Controller
                         return '<span>No Image Available</span>';
                     }
                 })
+                ->addColumn('percentage',function($data){
+                    return "$data->percentage %";
+                })
+
+                ->addColumn('description',function($data){
+                    $des = $data->description;
+
+                    return strlen($des) > 40 ? substr($des, 0, 40) . '...' : $des;
+                })
 
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
@@ -69,6 +78,7 @@ class VideoFileController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
+            'percentage' => 'required|numeric',
             'description' => 'nullable|string|max:1000',
             'icon' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
@@ -76,16 +86,17 @@ class VideoFileController extends Controller
         $iconName = null;
         if ($request->hasFile('icon')) {
             $icon = $request->file('icon');
-            $iconName = uploadImage($icon, 'video_files'); // Should return relative path like 'video_files/filename.png'
+            $iconName = uploadImage($icon, 'video_files');
         }
 
         $video_file = VideoFile::create([
             'title' => $request->title,
+            'percentage' => $request->percentage,
             'description' => $request->description,
             'icon' => $iconName,
         ]);
 
-        return to_route('admin.video-files.index')->with('t-success', 'product type created successfully!');
+        return to_route('admin.video-files.index')->with('t-success', 'Video files created successfully!');
     }
 
     /**
@@ -115,6 +126,7 @@ class VideoFileController extends Controller
         // dd($request->icon);
         $request->validate([
             'title' => 'required|string|max:255',
+            'percentage' => 'required|numeric',
             'description' => 'nullable|string|max:1000',
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
@@ -142,11 +154,12 @@ class VideoFileController extends Controller
         }
 
         $video_file->title = $request->title;
+        $video_file->percentage = $request->percentage;
         $video_file->description = $request->description;
         $video_file->icon = $imageName;
         $video_file->save();
 
-        return to_route('admin.video-files.index')->with('t-success', 'product type updated successfully!');
+        return to_route('admin.video-files.index')->with('t-success', 'video files updated successfully!');
     }
 
     /**

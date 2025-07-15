@@ -50,6 +50,7 @@ class UGCProfileController extends Controller
             'age' => 'nullable|numeric',
             'diet' => 'nullable|string',
             'interest_id' => 'nullable|array',
+            'min_price' => 'required|numeric'
         ]);
 
         if ($validator->fails()) {
@@ -88,6 +89,7 @@ class UGCProfileController extends Controller
                     'gender' => $request->gender,
                     'age' => $request->age,
                     'diet' => $request->diet,
+                    'min_price' => $request->min_price,
                 ]
             );
 

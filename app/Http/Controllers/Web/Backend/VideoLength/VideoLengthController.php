@@ -20,11 +20,20 @@ class VideoLengthController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('length', function ($data) {
-                    return "{$data->length}";
+                    return "{$data->length} seconds";
                 })
-                ->addColumn('product_type_id', function ($data) {
-                    $product_type = $data->productType;
-                    return "{$product_type->name}";
+
+                ->addColumn('icon', function ($data) {
+                    if ($data->icon) {
+                        $url = asset($data->icon);
+
+                        return '<img src="'.$url.'" alt="image" width="50px" height="50px" style="margin-left:20px;">';
+                    } else {
+                        return '<span>No Image Available</span>';
+                    }
+                })
+                 ->addColumn('percentage',function($data){
+                    return "$data->percentage %";
                 })
 
 
@@ -60,8 +69,7 @@ class VideoLengthController extends Controller
      */
     public function create()
     {
-        $product_types =  ProductType::all();
-        return view('backend.layouts.video_length.create',compact('product_types'));
+        return view('backend.layouts.video_length.create');
     }
 
     /**
@@ -69,22 +77,29 @@ class VideoLengthController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'product_type_id' => 'required|exists:product_types,id',
+        $request->validate( [
             'length' => 'required|numeric|max:255',
+            'percentage' => 'required|numeric',
+            'icon'  => 'required|mimes:png,jpg,gif',
         ]);
         // if ($validator->fails()) {
         //     return redirect()->back()->with('t-error',$validator->errors()->first())->withInput();
         // }
 
+        $iconName = null;
+        if ($request->hasFile('icon')) {
+            $icon = $request->file('icon');
+            $iconName = uploadImage($icon, 'video_length');
+        }
 
 
         $video_length = VideoLength::create([
-            'product_type_id' => $request->product_type_id,
             'length' => $request->length,
+            'percentage' => $request->percentage,
+            'icon' => $iconName,
         ]);
 
-        return to_route('admin.video-lengths.index')->with('t-success', 'product type created successfully!');
+        return to_route('admin.video-lengths.index')->with('t-success', 'video length created successfully!');
     }
 
     /**
@@ -101,9 +116,8 @@ class VideoLengthController extends Controller
     public function edit(string $id)
     {
         $data = VideoLength::findOrFail($id);
-        $product_types =  ProductType::all();
 
-        return view('backend.layouts.video_length.edit', compact('data','product_types'));
+        return view('backend.layouts.video_length.edit', compact('data'));
     }
 
     /**
@@ -114,9 +128,9 @@ class VideoLengthController extends Controller
 
         // dd($request->icon);
         $request->validate([
-            'product_type_id' => 'required|exists:product_types,id',
             'length' => 'required|numeric|max:255',
-            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'percentage' => 'required|numeric',
+            'icon'  => 'required|mimes:png,jpg,gif',
         ]);
         // if ($validator->fails()) {
         //     return redirect()->back()->with('t-error',$validator->errors());
@@ -126,12 +140,31 @@ class VideoLengthController extends Controller
 
         $video_length = VideoLength::findOrFail($id);
 
+         if ($request->hasFile('icon')) {
+            // Delete old icon if it exists
+            if ($video_length->icon) {
+                $previousImagePath = public_path($video_length->icon);
+                if (file_exists($previousImagePath)) {
+                    unlink($previousImagePath);
+                }
+            }
+
+            // Upload new image
+            $image = $request->file('icon');
+            $imageName = uploadImage($image, 'video_length'); // Should return relative path like 'icons/filename.png'
+
+        } else {
+            // Keep existing icon
+            $imageName = $video_length->icon; // ✅ Fixed typo: was `$video_file->icons`
+        }
 
 
         $video_length->length = $request->length;
+        $video_length->percentage = $request->percentage;
+        $video_length->icon = $imageName;
         $video_length->save();
 
-        return to_route('admin.video-lengths.index')->with('t-success', 'product type updated successfully!');
+        return to_route('admin.video-lengths.index')->with('t-success', 'video length updated successfully!');
     }
 
     /**
@@ -140,7 +173,12 @@ class VideoLengthController extends Controller
     public function destroy(string $id)
     {
         $video_length = VideoLength::findOrFail($id);
-
+        if ($video_length->icon) {
+            $previousImagePath = public_path($video_length->icon);
+            if (file_exists($previousImagePath)) {
+                unlink($previousImagePath);
+            }
+        }
         $video_length->delete();
 
         return response()->json([

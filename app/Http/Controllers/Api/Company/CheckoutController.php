@@ -41,7 +41,7 @@ class CheckoutController extends Controller
 
 
         try{
-            $company =  auth()->user();
+        $company =  auth()->user();
         // return
         $service =  Product::find($id);
         $companyProfile  =  CompanyProfile::where('user_id',$company->id)->first();

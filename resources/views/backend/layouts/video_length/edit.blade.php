@@ -40,32 +40,39 @@
 
                             <div class="row">
                                 <div class="mt-4 col-lg-6">
-                                <label for="length" class="form-label">Video Types</label>
-                                <select name="length" id="length" class="form-control @error('length') is-invalid @enderror"
-                                    placeholder="Enter video length"  >
-                                    <option value="">Select Video type</option>
-                                    @foreach ($product_types as $type)
-                                    <option value="{{ $type->id }}" {{ old('product_type_id',$data->product_type_id) == $type->id  ?  'selected'  : ' ' }}>{{ $type->name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('length')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                            <div class="mt-4 col-lg-6">
-                                <label for="length" class="form-label">Length</label>
-                                <input name="length" id="length" class="form-control @error('length') is-invalid @enderror"
-                                    placeholder="Enter video length" value="{{ old('length',$data->length) }}" >
-                                @error('length')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
+                                    <label for="length" class="form-label">Length</label>
+                                    <input name="length" id="length" class="form-control @error('length') is-invalid @enderror"
+                                        placeholder="Enter video length" value="{{ old('length',$data->length) }}" >
+                                    @error('length')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
 
-
+                                <div class="mt-4 col-lg-6">
+                                    <label for="percentage" class="form-label">Adding percentage of UGC price</label>
+                                    <input name="percentage" id="percentage" class="form-control @error('percentage') is-invalid @enderror"
+                                        placeholder="Enter percentage of UGC price." value="{{ old('percentage',$data->percentage) }}" >
+                                    @error('percentage')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                                <div class="mt-4 col-lg-12">
+                                        <div class="input-style-1">
+                                            <label for="icon">Icon:</label>
+                                            <input type="file" class="dropify @error('icon') is-invalid @enderror"
+                                                name="icon" id="icon"
+                                                data-default-file="@isset($data){{ asset($data->icon) }}@endisset" />
+                                        </div>
+                                        @error('icon')
+                                            <span class="text-danger" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                </div>
                             </div>
 
 

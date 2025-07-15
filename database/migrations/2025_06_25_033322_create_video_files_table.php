@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title')->nullable();
             $table->string('description')->nullable();
+            $table->integer('percentage');
             $table->string('icon')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();

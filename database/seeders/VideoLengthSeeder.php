@@ -14,21 +14,29 @@ class VideoLengthSeeder extends Seeder
     {
         VideoLength::insert([
             [
-                'product_type_id' => 3,
-                'length' =>"Up to 1 minutes" ,
+                'length' =>15,
+                'icon' => 'backend/images/15.png',
+                'percentage' => 0,
                 'created_at' => now(),
             ],
             [
-                'product_type_id' => 3,
-                'length' => "Up to 3 minutes",
+                'length' => 30,
+                'percentage' => 0,
+                'icon' => 'backend/images/30.png',
                 'created_at' => now(),
             ],
             [
-                'product_type_id' => 3,
-                'length' => "Up to 5 minutes",
+                'length' => 60,
+                'percentage' => 50,
+                'icon' => 'backend/images/60.png',
                 'created_at' => now(),
             ],
-
+            [
+                'length' => 90,
+                'percentage' => 85,
+                'icon' => 'backend/images/90.png',
+                'created_at' => now(),
+            ],
         ]);
     }
 }

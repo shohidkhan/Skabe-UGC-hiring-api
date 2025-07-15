@@ -37,11 +37,22 @@
                         <form action="{{ route('admin.video-files.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
 
-                            <div class="mt-4">
+                            <div class="row">
+                                <div class="mt-4 col-lg-6">
                                 <label for="title" class="form-label">Title</label>
                                 <input name="title" id="title" class="form-control @error('title') is-invalid @enderror"
                                     placeholder="Enter title" value="{{ old('title') }}" >
                                 @error('title')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                            <div class="mt-4 col-lg-6">
+                                <label for="percentage" class="form-label">Add Percentage of UGC price</label>
+                                <input name="percentage" id="percentage" class="form-control @error('percentage') is-invalid @enderror"
+                                    placeholder="Enter percentage" value="{{ old('percentage') }}" >
+                                @error('percentage')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
@@ -70,6 +81,7 @@
                                             <strong>{{ $message }}</strong>
                                         </span>
                                     @enderror
+                            </div>
                             </div>
 
                             <div class="mt-4">

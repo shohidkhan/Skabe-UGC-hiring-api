@@ -12,7 +12,7 @@ class VideoFileController extends Controller
 
     public function index()
     {
-        $video_files = VideoFile::select('id', 'title', 'description')->latest()->get();
+        $video_files = VideoFile::select('id', 'title', 'description','percentage')->latest()->get();
 
         if ($video_files->isEmpty()) {
             return $this->error([], 'video files Not Found.', 422);

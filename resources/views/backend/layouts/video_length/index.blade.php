@@ -41,9 +41,9 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Video Type</th>
                                         <th>Length</th>
-
+                                        <th>Add percentage price</th>
+                                        <th>Icon</th>
                                         <th>Status</th>
                                         <th class="text-center">Actions</th>
                                     </tr>
@@ -104,16 +104,21 @@
                                 orderable: false,
                                 searchable: false
                             },
-
                             {
-                                data: 'product_type_id',
-                                name: 'product_type_id',
+                                data: 'length',
+                                name: 'length',
                                 orderable: true,
                                 searchable: true
                             },
                             {
-                                data: 'length',
-                                name: 'length',
+                                data: 'percentage',
+                                name: 'percentage',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'icon',
+                                name: 'icon',
                                 orderable: true,
                                 searchable: true
                             },
@@ -121,7 +126,7 @@
                             {
                                 data: 'status',
                                 name: 'status',
-                                orderable: true,
+                                orderable: false,
                                 searchable: true
                             },
                             {

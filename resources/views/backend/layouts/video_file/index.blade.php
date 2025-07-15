@@ -42,6 +42,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Title</th>
+                                        <th>Add Percentage of UGC Price</th>
                                         <th>Description</th>
                                         <th>Icon</th>
                                         <th>Status</th>
@@ -112,6 +113,12 @@
                                 searchable: true
                             },
                             {
+                                data: 'percentage',
+                                name: 'percentage',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
                                 data: 'description',
                                 name: 'description',
                                 orderable: true,
@@ -126,7 +133,7 @@
                             {
                                 data: 'status',
                                 name: 'status',
-                                orderable: true,
+                                orderable: false,
                                 searchable: true
                             },
                             {
