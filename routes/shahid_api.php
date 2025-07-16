@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Category\CategoryController;
+use App\Http\Controllers\Api\Chat\ChatController;
 use App\Http\Controllers\Api\Company\CheckoutController;
 use App\Http\Controllers\Api\Company\CompanyProfileController;
 use App\Http\Controllers\Api\Contact\ContactController;
@@ -27,6 +28,7 @@ use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 Route::post('/contact', [ContactController::class, 'store']);
 
 Route::middleware('jwt.verify')->group(function () {
+
     Route::middleware('company')->prefix('/company')->group(function () {
         Route::get('/details', [CompanyProfileController::class, 'index']);
         Route::post('/update/details', [CompanyProfileController::class, 'update']);
@@ -42,6 +44,7 @@ Route::middleware('jwt.verify')->group(function () {
         });
 
     });
+
     Route::middleware('ugc')->prefix('/ugc')->group(function () {
         Route::get('/details', [UGCProfileController::class, 'index']);
         Route::post('/update/details', [UGCProfileController::class, 'update']);
@@ -76,6 +79,13 @@ Route::middleware('jwt.verify')->group(function () {
 
         Route::get('/overview',[OverviewController::class,'index']);
 
+    });
+
+
+    Route::controller(ChatController::class)->group(function () {
+        Route::post('/send-message/{id}', 'sendMessage');
+        Route::get('/chat/{id}', 'getChat');
+        Route::get('/conversations', 'conversations');
     });
 
 

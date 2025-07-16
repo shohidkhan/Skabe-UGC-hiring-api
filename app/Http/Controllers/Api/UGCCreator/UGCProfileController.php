@@ -21,7 +21,15 @@ class UGCProfileController extends Controller
     {
         $user = auth()->user();
 
-        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name','avatar')->with('ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status,designation', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id','ugcProfile.ugcInterests.interest:id,name','userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.descriptionLanguage:id,name', 'userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
+        $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name','avatar')->with(
+            'ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status,designation,min_price', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id',
+            'ugcProfile.ugcInterests.interest:id,name',
+            'userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date',
+            'userDetails.descriptionLanguage:id,name',
+            'userDetails.nativeLanguage:id,name',
+            'userDetails.currency:id,name,code',
+            'userDetails.country:id,name')
+            ->where('id', $user->id)->first();
 
         if ($ugcProfile->ugcProfile && $ugcProfile->ugcProfile->pets) {
             $ugcProfile->ugcProfile->pets = json_decode($ugcProfile->ugcProfile->pets, true);
