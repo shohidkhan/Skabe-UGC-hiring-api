@@ -12,3 +12,7 @@ Broadcast::channel('chat-channel.{receiverId}', function ($user, $receiverId) {
 Broadcast::channel('latest-message-channel.{receiverId}', function ($user, $receiverId) {
     return (int) $user->id === (int) $receiverId;
 });
+
+Broadcast::channel('total-unread-messages-count.{receiverId}', function ($user, $receiverId) {
+    return (int) $user->id === (int) $receiverId;
+});

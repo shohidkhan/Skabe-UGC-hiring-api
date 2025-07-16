@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Chat;
 
 use App\Events\LatestMassageEvent;
 use App\Events\MessageSentEvent;
+use App\Events\UnreadMessagesCountEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Conversation;
 use App\Models\Message;
@@ -46,7 +47,11 @@ class ChatController extends Controller
             return optional($conversation->lastMessage)->created_at;
         })->values();
 
+        // $totalUnread = Message::where('receiver_id', $user->id)
+        //                         ->where('is_read', false)
+        //                         ->count();
 
+        // event(new UnreadMessagesCountEvent($totalUnread, $user->id));
         if ($data->isEmpty()) {
             return $this->error([], 'No conversations found', 404);
         }
@@ -102,11 +107,15 @@ class ChatController extends Controller
         $validator = Validator::make($request->all(), [
             'message' => 'nullable|string',
             'file'    => 'nullable|max:10240',
+            'voice' => 'required|file|mimes:mp3,wav,ogg|max:10240',
         ]);
 
         if ($validator->fails()) {
             return $this->error($validator->errors()->first());
         }
+
+
+        // dd($request->file('voice'));
 
         $user = auth()->user();
 
@@ -151,7 +160,24 @@ class ChatController extends Controller
                     'type'            => 'file',
                     'is_read'         => false,
                 ]);
-            } else {
+            } elseif($request->file('voice')){
+                $fileName         = time() . '.' . $request->file('voice')->getClientOriginalExtension();
+                $fileOriginalName = $request->file('voice')->getClientOriginalName();
+                $filePath         = $request->file('voice')->storeAs('voice', $fileName, 'public');
+                $fileType         = $request->file('voice')->getClientMimeType();
+                 $data = Message::create([
+                    'sender_id'       => $user->id,
+                    'receiver_id'     => $id,
+                    'conversation_id' => $conversations->id,
+                    'file_name'       => $fileName,
+                    'original_name'   => $fileOriginalName,
+                    'file_path'       => $filePath,
+                    'file_type'       => $fileType,
+                    'type'            => 'voice',
+                    'is_read'         => false,
+                ]);
+            }
+            else {
                 $data = Message::create([
                     'sender_id'       => $user->id,
                     'receiver_id'     => $id,
@@ -166,13 +192,19 @@ class ChatController extends Controller
                 return $this->error([], 'Message not sent', 404);
             }
 
-            $unreadMessageCount = Message::where('receiver_id', $id)->where('is_read', false)->count();
+            $unreadMessageCount = Message::where('receiver_id', $id)->where('sender_id',$user->id)->where('is_read', false)->count();
 
             // # Broadcast the message
             broadcast(new MessageSentEvent($data));
 
             // # Broadcast the unread message
             broadcast(new LatestMassageEvent($data->sender_id, $data->receiver_id, $data, $unreadMessageCount))->toOthers();
+
+            // $totalUnread = Message::where('receiver_id', $data->receiver_id)
+            //                     ->where('is_read', false)
+            //                     ->count();
+
+            // event(new UnreadMessagesCountEvent($totalUnread, $data->receiver_id));
 
             DB::commit();
             return $this->success($data, 'Message sent successfully.', 200);
