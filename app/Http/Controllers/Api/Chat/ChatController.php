@@ -65,6 +65,13 @@ class ChatController extends Controller
 
         $receiverUser = User::find($id);
 
+
+        if($receiverUser->role == 'ugc'){
+            $receiverUser->load('ugcProfile');
+        }elseif($receiverUser->role == 'company'){
+            $receiverUser->load('companyProfile');
+        }
+
         if (!$receiverUser) {
             return $this->error([], 'User not found', 200);
         }
@@ -81,7 +88,6 @@ class ChatController extends Controller
                 $query->where('sender_id', $user->id)
                     ->where('receiver_id', $id);
             })->orWhere(function ($query) use ($user, $id) {
-
                 $query->where('sender_id', $id)
                     ->where('receiver_id', $user->id);
             })->orderBy('created_at', 'asc')->get();
