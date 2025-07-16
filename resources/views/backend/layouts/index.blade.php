@@ -159,6 +159,18 @@
             Echo.private('total-unread-messages-count.' + 1).listen('UnreadMessagesCountEvent', (e) => {
                 console.log('total Unread Message count:', e);
             })
+
+            Echo.join('online-users-channel')
+                .here(users => {
+                    console.log('Users currently online:', users);
+                })
+                .joining(user => {
+                    console.log(user.name + ' joined.');
+                })
+                .leaving(user => {
+                    console.log(user.name + ' left.');
+                });
+
         });
     </script>
 @endpush
