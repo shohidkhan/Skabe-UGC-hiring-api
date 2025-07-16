@@ -103,7 +103,7 @@ class UGCCreatorController extends Controller
     }
 
     public function creatorDetails($id){
-        $ugcCreator = UGCProfile::select('id','user_id','bio','views')->with([
+        $ugcCreator = UGCProfile::select('id','user_id','bio','views','age')->with([
 
             'user:id,first_name,last_name',
             'user.userDetails:id,user_id,country_id,description_language_id,native_language_id',
