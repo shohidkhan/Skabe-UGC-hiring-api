@@ -7,10 +7,12 @@ use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class UnreadMessagesCountEvent
+class UnreadMessagesCountEvent implements ShouldBroadcastNow
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
@@ -33,7 +35,7 @@ class UnreadMessagesCountEvent
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel('total-unread-messages-count' . $this->receiverId),
+            new PrivateChannel('total-unread-messages-count.' . $this->receiverId),
         ];
     }
 

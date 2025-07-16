@@ -51,7 +51,7 @@ class ChatController extends Controller
         //                         ->where('is_read', false)
         //                         ->count();
 
-        // event(new UnreadMessagesCountEvent($totalUnread, $user->id));
+        // broadcast(new UnreadMessagesCountEvent($totalUnread, $user->id))->toOthers();
         if ($data->isEmpty()) {
             return $this->error([], 'No conversations found', 404);
         }
@@ -192,6 +192,10 @@ class ChatController extends Controller
                 return $this->error([], 'Message not sent', 404);
             }
 
+            $totalUnread = Message::where('receiver_id', $id)
+                                ->where('is_read', false)
+                                ->count();
+            // dd($totalUnread);
             $unreadMessageCount = Message::where('receiver_id', $id)->where('sender_id',$user->id)->where('is_read', false)->count();
 
             // # Broadcast the message
@@ -200,11 +204,8 @@ class ChatController extends Controller
             // # Broadcast the unread message
             broadcast(new LatestMassageEvent($data->sender_id, $data->receiver_id, $data, $unreadMessageCount))->toOthers();
 
-            // $totalUnread = Message::where('receiver_id', $data->receiver_id)
-            //                     ->where('is_read', false)
-            //                     ->count();
 
-            // event(new UnreadMessagesCountEvent($totalUnread, $data->receiver_id));
+            broadcast(new UnreadMessagesCountEvent($totalUnread, $id))->toOthers();
 
             DB::commit();
             return $this->success($data, 'Message sent successfully.', 200);
