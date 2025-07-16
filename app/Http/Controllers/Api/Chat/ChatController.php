@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Chat;
 
 use App\Events\LatestMassageEvent;
 use App\Events\MessageSentEvent;
+use App\Events\OnlineUserStatusEvent;
 use App\Events\UnreadMessagesCountEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Conversation;
@@ -26,6 +27,8 @@ class ChatController extends Controller
             ->with([
                 'participants' => function ($query) {
                     $query->with('user:id,first_name,last_name,avatar')->where('user_id', '!=', auth()->id());
+
+                    // broadcast(new OnlineUserStatusEvent())
                 },
                 'lastMessage:id,sender_id,receiver_id,conversation_id,message,type,is_read,created_at'
             ]);
@@ -205,6 +208,7 @@ class ChatController extends Controller
             $unreadMessageCount = Message::where('receiver_id', $id)->where('sender_id',$user->id)->where('is_read', false)->count();
 
             // # Broadcast the message
+            broadcast(new OnlineUserStatusEvent('hi'));
             broadcast(new MessageSentEvent($data));
 
             // # Broadcast the unread message

@@ -164,11 +164,14 @@
                 .here(users => {
                     console.log('Users currently online:', users);
                 })
-                .joining(user => {
-                    console.log(user.name + ' joined.');
+                .joining((user) => {
+                    console.log(user + ' joined.');
                 })
-                .leaving(user => {
-                    console.log(user.name + ' left.');
+                .leaving((user) => {
+                    console.log(user + ' left.');
+                })
+                .listen('UnreadMessagesCountEvent',(e)=>{
+                    console.log(e);
                 });
 
         });

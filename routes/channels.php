@@ -17,5 +17,5 @@ Broadcast::channel('total-unread-messages-count.{receiverId}', function ($user, 
     return (int) $user->id === (int) $receiverId;
 });
 Broadcast::channel('online-users-channel', function ($user) {
-    return ['id' => $user];
+    return  $user;
 });

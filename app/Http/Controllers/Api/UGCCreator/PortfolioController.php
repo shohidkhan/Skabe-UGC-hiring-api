@@ -16,7 +16,7 @@ class PortfolioController extends Controller
     public function index()
     {
         $user = auth()->user();
-        $portfolios = Portfolio::select('id', 'title', 'video_url')->where('user_id', $user->id)->get();
+        $portfolios = Portfolio::select('id', 'title', 'video_url')->where('user_id', $user->id)->latest()->get();
 
         if ($portfolios->isEmpty()) {
             return $this->error([], 'Portfolios not found.', 200);
