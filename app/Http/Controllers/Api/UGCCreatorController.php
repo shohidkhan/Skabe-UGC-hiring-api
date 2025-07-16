@@ -103,12 +103,12 @@ class UGCCreatorController extends Controller
     }
 
     public function creatorDetails($id){
-        $ugcCreator = UGCProfile::select('id','user_id','bio','views','age')->with([
-
-            'user:id,first_name,last_name',
-            'user.userDetails:id,user_id,country_id,description_language_id,native_language_id',
-            'user.userDetails.descriptionLanguage:id,name',
-            'user.userDetails.nativeLanguage:id,name',
+        $ugcCreator = UGCProfile::with([
+            'user',
+            'user.userDetails',
+            'user.userDetails.descriptionLanguage',
+            'user.userDetails.country',
+            'user.userDetails.nativeLanguage',
         ])->where('id',$id)->first();
 
         if(!$ugcCreator){
