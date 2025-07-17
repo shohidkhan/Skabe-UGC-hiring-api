@@ -26,11 +26,15 @@ class UGCCreatorController extends Controller
                 'userDetails.country:id,name',
                 'ugcProfile.ugcInterests:id,interest_id,ugc_profile_id',
                 'ugcProfile.ugcInterests.interest:id,name',
+                'ugcProfile.review'
             ])
             ->where('role', 'ugc')
             ->whereHas('ugcProfile', function($query){
                 $query->whereNotNull('min_price');
             });
+            // ->whereHas('ugcProfile.review',function($q){
+            //     $q->sum('rating');
+            // });
 
         // Filter: Gender
         if ($request->filled('gender')) {
@@ -77,6 +81,18 @@ class UGCCreatorController extends Controller
 
 
         $users = $query->paginate(10);
+
+        // $reviewCount = $users->withCount('ugcProfile.review');
+
+        // $reviews  = Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$users->ugcProfile->id)->get();
+        // $reviewsCount = Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$user->ugcProfile->id)->count();
+
+        // $sumOfReviews  =  Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->sum('rating');
+        // if($sumOfReviews > 0 ){
+        //     $totalReview = round( $sumOfReviews / $reviewsCount);
+        // }else{
+        //     $totalReview = 0;
+        // }
 
         if ($users->isEmpty()) {
             return $this->error([], 'Not found any UGC creators.', 200);

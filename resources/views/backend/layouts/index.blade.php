@@ -159,19 +159,34 @@
             Echo.private('total-unread-messages-count.' + 1).listen('UnreadMessagesCountEvent', (e) => {
                 console.log('total Unread Message count:', e);
             })
+           let updatedUsers = [];
+
+            // Reusable function to handle updated user list
+            function updateOnlineUsers() {
+                console.log('Current online users:', [...updatedUsers]);
+            }
 
             Echo.join('online-users-channel')
                 .here(users => {
-                    console.log('Users currently online:', users);
+                    updatedUsers = [...users]; // Clone to avoid shared references
+                    console.log('Initial online users fetched.');
+                    updateOnlineUsers();
                 })
-                .joining((user) => {
-                    console.log(user + ' joined.');
+                .joining(user => {
+                    if (!updatedUsers.find(u => u.id === user.id)) {
+                        updatedUsers.push(user);
+                    }
+                    console.log(`${user.first_name} joined.`);
+                    updateOnlineUsers();
                 })
-                .leaving((user) => {
-                    console.log(user + ' left.');
+                .leaving(user => {
+                    updatedUsers = updatedUsers.filter(u => u.id !== user.id);
+                    console.log(`${user.first_name} left.`);
+                    updateOnlineUsers();
                 })
-                .listen('UnreadMessagesCountEvent',(e)=>{
-                    console.log(e);
+                .listen('OnlineUserStatusEvent', e => {
+                    console.log('Status Event:', e);
+                    // You can handle online/offline toggle updates here if needed
                 });
 
         });

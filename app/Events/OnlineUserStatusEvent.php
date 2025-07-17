@@ -20,10 +20,13 @@ class OnlineUserStatusEvent implements ShouldBroadcastNow
      * Create a new event instance.
      */
 
-    public $message;
-    public function __construct($message)
+    // public $user;
+    // public $status; // 'online' or 'offline'
+
+    public function __construct($user, $status)
     {
-        $this->message  = $message;
+        // $this->user = $user;
+        // $this->status = $status;
     }
 
     /**
@@ -38,11 +41,10 @@ class OnlineUserStatusEvent implements ShouldBroadcastNow
         ];
 
     }
-    // public function broadcastWith()
-    // {
+    // public function broadcastWith(){
     //     return [
-    //         ['users' => $this->user]
+    //         'user_id' => $this->user->id,
+    //         'status' => $this->status,
     //     ];
-
     // }
 }

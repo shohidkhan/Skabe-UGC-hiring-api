@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Api\Auth;
 
+use App\Events\OnlineUserStatusEvent;
 use App\Http\Controllers\Controller;
 use App\Mail\ForgotPasswordOtp;
 use App\Mail\RegistationOtp;
 use App\Mail\VerifyEmail;
+use App\Models\Conversation;
 use App\Models\EmailOtp;
 use App\Models\User;
 use App\Traits\ApiResponse;
@@ -103,6 +105,19 @@ class LoginController extends Controller
             }
 
             $userData = auth()->user();
+
+            // $chatUsers = Conversation::whereHas('participants', fn($q) => $q->where('user_id', $userData->id))
+            //                         ->with('participants.user')
+            //                         ->get()
+            //                         ->pluck('participants')
+            //                         ->flatten()
+            //                         ->pluck('user')
+            //                         ->unique('id')
+            //                         ->where('id', '!=', $userData->id); // remove self
+
+            //                     foreach ($chatUsers as $chatUser) {
+            //                         broadcast(new OnlineUserStatusEvent($userData, 'online'))->toOthers();
+            //                     }
 
             $userData->setAttribute('token', $token);
 

@@ -30,7 +30,7 @@ class JWTMiddleware
             } elseif ($e instanceof TokenExpiredException) {
                 return $this->error([], 'Token is Expired', 401);
             } else {
-                return $this->error([], 'Unauthorized', 401);
+                return $this->error([], 'Please login.', 401);
             }
         }
 

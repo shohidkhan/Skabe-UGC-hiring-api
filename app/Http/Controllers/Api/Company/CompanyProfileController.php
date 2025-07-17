@@ -20,7 +20,7 @@ class CompanyProfileController extends Controller
     {
         $user = auth()->user();
 
-        $companyProfile = User::select('id', 'phone', 'email', 'role', 'company_name')->with('companyProfile:id,user_id,tag_line,website,category_id', 'companyProfile.category:id,name','userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date','userDetails.descriptionLanguage:id,name','userDetails.nativeLanguage:id,name','userDetails.currency:id,name,code', 'userDetails.country:id,name')->where('id', $user->id)->first();
+        $companyProfile = User::with('companyProfile', 'companyProfile.categor','userDetails','userDetails.descriptionLanguage','userDetails.nativeLanguage','userDetails.currency', 'userDetails.country')->where('id', $user->id)->first();
 
         if (! $companyProfile) {
             return $this->error([], 'Company Profile not find', 422);
@@ -42,6 +42,7 @@ class CompanyProfileController extends Controller
             'tag_line' => 'nullable|string',
             'website' => 'nullable|url',
             'category_id' => 'required|exists:categories,id',
+            'avatar' => 'nullable|mimes:jpg,png,gif'
         ]);
 
         if ($validator->fails()) {
@@ -50,6 +51,25 @@ class CompanyProfileController extends Controller
 
         try {
             $user = auth()->user();
+
+            if ($request->hasFile('avatar')) {
+
+                if ($user->avatar) {
+                    $previousImagePath = public_path($user->avatar);
+                    if (file_exists($previousImagePath)) {
+                        unlink($previousImagePath);
+                    }
+                }
+
+                $image = $request->file('avatar');
+                $imageName = uploadImage($image, 'User/Avatar');
+            } else {
+                $imageName = $user->avatar;
+            }
+
+            $user->avatar = $imageName;
+
+            $user->save();
 
             $registrationDate = Carbon::parse($user->created_at)->format('Y-m-d');
             UserDetails::updateOrCreate(

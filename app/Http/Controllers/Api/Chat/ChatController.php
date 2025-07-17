@@ -25,13 +25,17 @@ class ChatController extends Controller
 
         $query = $user->conversations()
             ->with([
-                'participants' => function ($query) {
+                'participants' => function ($query)  {
                     $query->with('user:id,first_name,last_name,avatar')->where('user_id', '!=', auth()->id());
 
                     // broadcast(new OnlineUserStatusEvent())
                 },
                 'lastMessage:id,sender_id,receiver_id,conversation_id,message,type,is_read,created_at'
             ]);
+
+
+            // broadcast(new OnlineUserStatusEvent($user));
+
 
         // Filter by participant name
         if ($request->filled('search')) {
@@ -43,6 +47,8 @@ class ChatController extends Controller
                         $q2->where('first_name', 'like', '%' . $search . '%')
                             ->orWhere('last_name', 'like', '%' . $search . '%');
                     });
+
+
             });
         }
 
@@ -128,6 +134,8 @@ class ChatController extends Controller
 
         $user = auth()->user();
 
+        // return $user;
+
         try {
             DB::beginTransaction();
 
@@ -139,6 +147,8 @@ class ChatController extends Controller
                 })
                 ->where('type', 'private')
                 ->first();
+
+                // return $conversations;
 
             if (! $conversations) {
                 $conversations = Conversation::create([
@@ -197,6 +207,7 @@ class ChatController extends Controller
                 ]);
             }
 
+            // return $data;
             if (! $data) {
                 return $this->error([], 'Message not sent', 404);
             }
@@ -204,11 +215,11 @@ class ChatController extends Controller
             $totalUnread = Message::where('receiver_id', $id)
                                 ->where('is_read', false)
                                 ->count();
-            // dd($totalUnread);
-            $unreadMessageCount = Message::where('receiver_id', $id)->where('sender_id',$user->id)->where('is_read', false)->count();
+                                $unreadMessageCount = Message::where('receiver_id', $id)->where('sender_id',$user->id)->where('is_read', false)->count();
 
+                                // dd($unreadMessageCount);
             // # Broadcast the message
-            broadcast(new OnlineUserStatusEvent('hi'));
+            // broadcast(new OnlineUserStatusEvent('hi'));
             broadcast(new MessageSentEvent($data));
 
             // # Broadcast the unread message

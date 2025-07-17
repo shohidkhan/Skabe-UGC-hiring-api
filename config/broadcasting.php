@@ -45,6 +45,7 @@ return [
                 // Guzzle client options: https://docs.guzzlephp.org/en/stable/request-options.html
             ],
         ],
+        'guards' => ['web','api'], // or 'api' if you're using token-based API auth
 
         'pusher' => [
             'driver' => 'pusher',

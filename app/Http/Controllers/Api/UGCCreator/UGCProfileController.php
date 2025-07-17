@@ -58,7 +58,8 @@ class UGCProfileController extends Controller
             'diet' => 'nullable|string',
             'interest_id' => 'nullable|array',
             'min_price' => 'required|numeric',
-            'designation' =>'required|string'
+            'designation' =>'required|string',
+            'avatar' => 'nullable|mimes:jpg,png,gif'
         ]);
 
         if ($validator->fails()) {
@@ -69,6 +70,26 @@ class UGCProfileController extends Controller
 
         try {
             $user = auth()->user();
+
+            if ($request->hasFile('avatar')) {
+
+                if ($user->avatar) {
+                    $previousImagePath = public_path($user->avatar);
+                    if (file_exists($previousImagePath)) {
+                        unlink($previousImagePath);
+                    }
+                }
+
+                $image = $request->file('avatar');
+                $imageName = uploadImage($image, 'User/Avatar');
+            } else {
+                $imageName = $user->avatar;
+            }
+
+            $user->avatar = $imageName;
+
+            $user->save();
+
             $registrationDate = $user->created_at->format('Y-m-d');
 
             $data = $request->only([
