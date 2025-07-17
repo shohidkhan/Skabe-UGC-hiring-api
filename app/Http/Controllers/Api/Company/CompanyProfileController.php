@@ -20,7 +20,7 @@ class CompanyProfileController extends Controller
     {
         $user = auth()->user();
 
-        $companyProfile = User::with('companyProfile', 'companyProfile.categor','userDetails','userDetails.descriptionLanguage','userDetails.nativeLanguage','userDetails.currency', 'userDetails.country')->where('id', $user->id)->first();
+        $companyProfile = User::with('companyProfile', 'companyProfile.category','userDetails','userDetails.descriptionLanguage','userDetails.nativeLanguage','userDetails.currency', 'userDetails.country')->where('id', $user->id)->first();
 
         if (! $companyProfile) {
             return $this->error([], 'Company Profile not find', 422);
