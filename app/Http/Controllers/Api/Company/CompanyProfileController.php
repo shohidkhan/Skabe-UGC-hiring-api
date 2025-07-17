@@ -41,7 +41,7 @@ class CompanyProfileController extends Controller
             'native_language' => 'nullable|string',
             'tag_line' => 'nullable|string',
             'website' => 'nullable|url',
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => 'nullable|exists:categories,id',
             'avatar' => 'nullable|mimes:jpg,png,gif'
         ]);
 
