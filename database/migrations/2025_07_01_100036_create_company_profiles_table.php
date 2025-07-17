@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users')
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
-            $table->unsignedBigInteger('category_id');
+            $table->unsignedBigInteger('category_id')->nullable();
             $table->foreign('category_id')->references('id')->on('categories')
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
