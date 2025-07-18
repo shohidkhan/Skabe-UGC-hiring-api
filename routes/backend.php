@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Chat\ChatController;
 use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\HomeBannerController;
 use App\Http\Controllers\Web\Backend\CMS\HomeSkabeWorksController;
@@ -80,3 +81,6 @@ Route::post('/video-lengths/status/{id}', [VideoLengthController::class, 'status
 // video files routes
 Route::resource('video-files', VideoFileController::class)->names('admin.video-files');
 Route::post('/video-files/status/{id}', [VideoFileController::class, 'status'])->name('admin.video-files.status');
+
+
+Route::get('/conversations',[ChatController::class,'conversations']);

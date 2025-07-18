@@ -20,21 +20,25 @@ class UGCCreatorController extends Controller
         // return $request->all('gender');
         $query = User::query()
             ->select('id', 'first_name', 'last_name', 'avatar')
-            ->with( [
-                'ugcProfile:id,user_id,gender,age,min_price,designation',
-                'userDetails:id,user_id,country_id,description_language_id',
-                'userDetails.country:id,name',
-                'ugcProfile.ugcInterests:id,interest_id,ugc_profile_id',
-                'ugcProfile.ugcInterests.interest:id,name',
-                'ugcProfile.review'
-            ])
+            // ->with( [
+            //     'ugcProfile:id,user_id,gender,age,min_price,designation',
+            //     'userDetails:id,user_id,country_id,description_language_id',
+            //     'userDetails.country:id,name',
+            //     'ugcProfile.ugcInterests:id,interest_id,ugc_profile_id',
+            //     'ugcProfile.ugcInterests.interest:id,name',
+            //     'ugcProfile.review'
+            // ])
+            ->with('ugcProfile.review')
             ->where('role', 'ugc')
-            ->whereHas('ugcProfile', function($query){
+            ->whereHas('ugcProfile', function ($query) {
                 $query->whereNotNull('min_price');
             });
-            // ->whereHas('ugcProfile.review',function($q){
-            //     $q->sum('rating');
-            // });
+        // ->whereHas('ugcProfile.review',function($q){
+        //     $q->sum('rating');
+        // });
+
+
+
 
         // Filter: Gender
         if ($request->filled('gender')) {
@@ -94,6 +98,14 @@ class UGCCreatorController extends Controller
         //     $totalReview = 0;
         // }
 
+
+        foreach ($users as $profile) {
+            $ugcData = $profile->ugcProfile;
+            $ugcData->total_review = $ugcData->review->count();
+            $avg_review_rating = $ugcData->review->avg('rating');
+            $ugcData->avg_review_rating = round($avg_review_rating, 1);
+        }
+
         if ($users->isEmpty()) {
             return $this->error([], 'Not found any UGC creators.', 200);
         }
@@ -103,7 +115,7 @@ class UGCCreatorController extends Controller
 
     public function allCreators()
     {
-        $ugcCreators = UGCProfile::select('id','user_id','views')->with([
+        $ugcCreators = UGCProfile::select('id', 'user_id', 'views')->with([
             'user:id,first_name,last_name',
             'user.userDetails:id,user_id,country_id',
             'user.userDetails.country:id,name',
@@ -118,35 +130,36 @@ class UGCCreatorController extends Controller
         return $this->success($ugcCreators, 'Fetched all UGC creators.', 200);
     }
 
-    public function creatorDetails($id){
+    public function creatorDetails($id)
+    {
         $ugcCreator = UGCProfile::with([
             'user',
             'user.userDetails',
             'user.userDetails.descriptionLanguage',
             'user.userDetails.country',
             'user.userDetails.nativeLanguage',
-        ])->where('id',$id)->first();
+        ])->where('id', $id)->first();
 
-        if(!$ugcCreator){
-            return $this->error([],'not found Creator details.',422);
+        if (!$ugcCreator) {
+            return $this->error([], 'not found Creator details.', 422);
         }
 
         $ugcCreator->update([
-            'views' => $ugcCreator->views+1,
+            'views' => $ugcCreator->views + 1,
         ]);
 
 
-        $products = Product::where('ugc_creator_id',$ugcCreator->id)->get();
+        $products = Product::where('ugc_creator_id', $ugcCreator->id)->get();
 
         $ugcPortfolio =  Portfolio::where('user_id', $ugcCreator->user_id)->get();
 
-        $reviews  = Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->get();
-        $reviewsCount = Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->count();
+        $reviews  = Review::with('company:id,user_id', 'company.user:id,company_name')->where('ugc_creator_id', $ugcCreator->id)->get();
+        $reviewsCount = Review::with('company:id,user_id', 'company.user:id,company_name')->where('ugc_creator_id', $ugcCreator->id)->count();
 
-        $sumOfReviews  =  Review::with('company:id,user_id','company.user:id,company_name')->where('ugc_creator_id',$ugcCreator->id)->sum('rating');
-        if($sumOfReviews > 0 ){
-            $totalReview = round( $sumOfReviews / $reviewsCount);
-        }else{
+        $sumOfReviews  =  Review::with('company:id,user_id', 'company.user:id,company_name')->where('ugc_creator_id', $ugcCreator->id)->sum('rating');
+        if ($sumOfReviews > 0) {
+            $totalReview = round($sumOfReviews / $reviewsCount);
+        } else {
             $totalReview = 0;
         }
 

@@ -142,7 +142,7 @@
 @push('script')
     <script>
         $(document).ready(function() {
-            Echo.private('chat-channel.' + 1).listen('MessageSentEvent', (e) => {
+            Echo.private('chat-channel.' + 2).listen('MessageSentEvent', (e) => {
                 console.log('Message Receiver:', e);
             })
             // Echo.private('chat-channel.' + 2).listen('MessageSentEvent', (e) => {
@@ -153,41 +153,84 @@
             //     console.log('React Receive:', e);
             // })
 
-            Echo.private('latest-message-channel.' + 1).listen('LatestMassageEvent', (e) => {
+            Echo.private('latest-message-channel.' + 2).listen('LatestMassageEvent', (e) => {
                 console.log('Unread Message count:', e);
             })
-            Echo.private('total-unread-messages-count.' + 1).listen('UnreadMessagesCountEvent', (e) => {
+
+            Echo.private('total-unread-messages-count.' + 2).listen('UnreadMessagesCountEvent', (e) => {
                 console.log('total Unread Message count:', e);
             })
-           let updatedUsers = [];
 
-            // Reusable function to handle updated user list
-            function updateOnlineUsers() {
-                console.log('Current online users:', [...updatedUsers]);
+        //   let updatedUsers = [];
+
+        //     // Reusable function to handle updated user list
+        //     function updateOnlineUsers() {
+        //         console.log('Current online users:', [...updatedUsers]);
+        //     }
+
+        //     Echo.join('online-users-channel')
+        //         .here(users => {
+        //             updatedUsers = [...users]; // Clone to avoid shared references
+        //             console.log('Initial online users fetched.');
+        //             updateOnlineUsers();
+        //         })
+        //         .joining(user => {
+        //             if (!updatedUsers.find(u => u.id === user.id)) {
+        //                 updatedUsers.push(user);
+        //             }
+        //             console.log(`${user.first_name} joined.`);
+        //             updateOnlineUsers();
+        //         })
+        //         .leaving(user => {
+        //             updatedUsers = updatedUsers.filter(u => u.id !== user.id);
+        //             console.log(`${user.first_name} left.`);
+        //             updateOnlineUsers();
+        //         })
+        //         .listen('OnlineUserStatusEvent', e => {
+        //             console.log('Status Event:', e);
+        //             // You can handle online/offline toggle updates here if needed
+        //         });
+
+
+            async function fetchConnectedUserIdsAndInitEcho() {
+                const res = await fetch('http://rovel_y_backend.test/admin/conversations');
+                const data = await res.json();
+
+                const connectedUserIds = data.data.flatMap(convo =>
+                    convo.participants.map(p => p)
+                );
+
+                console.log("Connected user IDs:", connectedUserIds);
+
+                initPresenceChannel(connectedUserIds); // 👈 Pass into here
             }
 
-            Echo.join('online-users-channel')
-                .here(users => {
-                    updatedUsers = [...users]; // Clone to avoid shared references
-                    console.log('Initial online users fetched.');
-                    updateOnlineUsers();
-                })
-                .joining(user => {
-                    if (!updatedUsers.find(u => u.id === user.id)) {
-                        updatedUsers.push(user);
-                    }
-                    console.log(`${user.first_name} joined.`);
-                    updateOnlineUsers();
-                })
-                .leaving(user => {
-                    updatedUsers = updatedUsers.filter(u => u.id !== user.id);
-                    console.log(`${user.first_name} left.`);
-                    updateOnlineUsers();
-                })
-                .listen('OnlineUserStatusEvent', e => {
-                    console.log('Status Event:', e);
-                    // You can handle online/offline toggle updates here if needed
-                });
+            function initPresenceChannel(connectedUserIds) {
+                let updatedUsers = [];
+
+                Echo.join('online-users-channel')
+                    .here(users => {
+                        updatedUsers = users.filter(user => connectedUserIds.includes(user.id));
+                        updateOnlineUsers(updatedUsers);
+                    })
+                    .joining(user => {
+                        if (connectedUserIds.includes(user.id) && !updatedUsers.find(u => u.id === user.id)) {
+                            updatedUsers.push(user);
+                        }
+                        updateOnlineUsers(updatedUsers);
+                    })
+                    .leaving(user => {
+                        updatedUsers = updatedUsers.filter(u => u.id !== user.id);
+                        updateOnlineUsers(updatedUsers);
+                    });
+            }
+
+            function updateOnlineUsers(users) {
+                console.log('Filtered Online Users:', users);
+            }
+
+            fetchConnectedUserIdsAndInitEcho(); // 🔥 Entry point
+
 
         });
     </script>

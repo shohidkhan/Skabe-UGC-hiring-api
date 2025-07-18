@@ -117,12 +117,11 @@ class ChatController extends Controller
         return $this->success($response, 'Messages fetched successfully.', 200);
     }
 
-    public function sendMessage(Request $request, $id)
-    {
+    public function sendMessage(Request $request, $id){
         $validator = Validator::make($request->all(), [
             'message' => 'nullable|string',
             'file'    => 'nullable|max:10240',
-            'voice' => 'required|file|mimes:mp3,wav,ogg|max:10240',
+            'voice' => 'nullable|file|mimes:mp3,wav,ogg|max:10240',
         ]);
 
         if ($validator->fails()) {
