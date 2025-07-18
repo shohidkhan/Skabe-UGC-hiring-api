@@ -2,17 +2,17 @@
 
 namespace Database\Seeders;
 
-use App\Models\ProductType;
+use App\Models\VideoType;
 use Illuminate\Database\Seeder;
 
-class ProductTypeSeeder extends Seeder
+class VideoTypeSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        ProductType::insert([
+        VideoType::insert([
             [
                 'name' => 'Organic Content',
                 'created_at' => now(),

@@ -1,5 +1,5 @@
 @extends('backend.app')
-@section('title', 'Edit category')
+@section('title', 'Edit Video Type')
 @section('content')
     <!--begin::Toolbar-->
     <div class="toolbar" id="kt_toolbar">
@@ -18,7 +18,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary"> Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Edit category </li>
+                    <li class="breadcrumb-item text-muted"> Edit Video type </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
@@ -33,7 +33,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="card card-body">
-                        <h1 class="mb-4">Edit Category</h1>
+                        <h1 class="mb-4">Edit Video Type</h1>
                         <form action="{{ route('admin.product-types.update', $data->id) }}" method="POST" enctype="multipart/form-data">
                             @method('PUT')
                             @csrf

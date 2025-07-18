@@ -18,7 +18,7 @@ return new class extends Migration
                 ->restrictOnDelete()->cascadeOnUpdate();
             $table->string('ad_name');
             $table->unsignedBigInteger('video_type_id');
-            $table->foreign('video_type_id')->references('id')->on('product_types')
+            $table->foreign('video_type_id')->references('id')->on('video_types')
                     ->restrictOnDelete()->cascadeOnUpdate();
             $table->unsignedBigInteger('video_length_id');
             $table->foreign('video_length_id')->references('id')->on('video_lengths')

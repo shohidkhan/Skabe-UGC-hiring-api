@@ -9,8 +9,7 @@ use Yajra\DataTables\Facades\DataTables;
 
 class VideoFileController extends Controller
 {
-    public function index(Request $request)
-    {
+    public function index(Request $request){
         if ($request->ajax()) {
 
             $data = VideoFile::latest();
@@ -66,16 +65,14 @@ class VideoFileController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
+    public function create(){
         return view('backend.layouts.video_file.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
+    public function store(Request $request){
         $request->validate([
             'title' => 'required|string|max:255',
             'percentage' => 'required|numeric',
@@ -102,16 +99,14 @@ class VideoFileController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
+    public function show(string $id){
         //
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
+    public function edit(string $id){
         $data = VideoFile::findOrFail($id);
 
         return view('backend.layouts.video_file.edit', compact('data'));
@@ -120,8 +115,7 @@ class VideoFileController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
+    public function update(Request $request, string $id){
 
         // dd($request->icon);
         $request->validate([
@@ -165,8 +159,7 @@ class VideoFileController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
+    public function destroy(string $id){
         $video_file = VideoFile::findOrFail($id);
         if ($video_file->icon) {
             $previousImagePath = public_path($video_file->icon);
@@ -182,8 +175,7 @@ class VideoFileController extends Controller
         ]);
     }
 
-    public function status($id)
-    {
+    public function status($id){
         $data = VideoFile::findOrFail($id);
         if ($data->status == 'inactive') {
 

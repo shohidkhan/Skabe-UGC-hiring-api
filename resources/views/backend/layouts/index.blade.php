@@ -142,7 +142,7 @@
 @push('script')
     <script>
         $(document).ready(function() {
-            Echo.private('chat-channel.' + 2).listen('MessageSentEvent', (e) => {
+            Echo.private('chat-channel.' + 1).listen('MessageSentEvent', (e) => {
                 console.log('Message Receiver:', e);
             })
             // Echo.private('chat-channel.' + 2).listen('MessageSentEvent', (e) => {
@@ -153,11 +153,11 @@
             //     console.log('React Receive:', e);
             // })
 
-            Echo.private('latest-message-channel.' + 2).listen('LatestMassageEvent', (e) => {
+            Echo.private('latest-message-channel.' + 1).listen('LatestMassageEvent', (e) => {
                 console.log('Unread Message count:', e);
             })
 
-            Echo.private('total-unread-messages-count.' + 2).listen('UnreadMessagesCountEvent', (e) => {
+            Echo.private('total-unread-messages-count.' + 1).listen('UnreadMessagesCountEvent', (e) => {
                 console.log('total Unread Message count:', e);
             })
 

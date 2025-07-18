@@ -15,7 +15,7 @@ class VideoLengthController extends Controller
     {
         if ($request->ajax()) {
 
-            $data = VideoLength::with('productType')->latest()->get();
+            $data = VideoLength::latest()->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()

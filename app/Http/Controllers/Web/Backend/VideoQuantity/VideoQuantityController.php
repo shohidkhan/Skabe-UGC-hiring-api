@@ -1,24 +1,21 @@
 <?php
 
-namespace App\Http\Controllers\Web\Backend\ProductType;
+namespace App\Http\Controllers\Web\Backend\VideoQuantity;
 
 use App\Http\Controllers\Controller;
-use App\Models\ProductType;
+use App\Models\VideoQuantity;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 
-class ProductTypeController extends Controller
+class VideoQuantityController extends Controller
 {
-    public function index(Request $request)
-    {
+     public function index(Request $request){
         if ($request->ajax()) {
 
-            $data = ProductType::latest();
+            $data = VideoQuantity::all();
 
             return DataTables::of($data)
                 ->addIndexColumn()
-
-
                 ->addColumn('status', function ($data) {
                     $status = ' <div class="form-check form-switch">';
                     $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
@@ -31,7 +28,7 @@ class ProductTypeController extends Controller
                 })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="'.route('admin.product-types.edit', ['product_type' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
+                              <a href="'.route('admin.video_quantity.edit', ['video_quantity' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
                               <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
@@ -39,87 +36,79 @@ class ProductTypeController extends Controller
                             </a>
                             </div></div>';
                 })
-                ->rawColumns(['icon', 'action', 'status'])
+                ->rawColumns([ 'action', 'status'])
                 ->make(true);
         }
 
-        return view('backend.layouts.product_type.index');
+        return view('backend.layouts.video_quantity.index');
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        return view('backend.layouts.product_type.create');
+    public function create(){
+        return view('backend.layouts.video_quantity.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-
+    public function store(Request $request){
         $request->validate([
-            'name' => 'required|string|max:255',
+            'quantity' => 'numeric|required',
+        ]);
+        $video_quantity = VideoQuantity::create([
+            'quantity' => $request->quantity,
         ]);
 
-
-
-        $product_type = ProductType::create([
-            'name' => $request->name,
-        ]);
-
-        return to_route('admin.product-types.index')->with('t-success', 'product type created successfully!');
+        return to_route('admin.video_quantity.index')->with('t-success', 'Video files created successfully!');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
+    public function show(string $id){
         //
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        $data = ProductType::findOrFail($id);
+    public function edit(string $id){
+        $data = VideoQuantity::findOrFail($id);
 
-        return view('backend.layouts.product_type.edit', compact('data'));
+        return view('backend.layouts.video_quantity.edit', compact('data'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
+    public function update(Request $request, string $id){
 
         // dd($request->icon);
         $request->validate([
-            'name' => 'required|string|max:255',
+            'quantity' => 'numeric|required',
         ]);
 
-        $product_type = ProductType::findOrFail($id);
+        // dd($request->hasFile('icon'));
+
+        $video_quantity = VideoQuantity::findOrFail($id);
 
 
-        $product_type->update([
-            'name' => $request->name,
-        ]);
 
-        return to_route('admin.product-types.index')->with('t-success', 'product type updated successfully!');
+        $video_quantity->quantity = $request->quantity;
+        $video_quantity->save();
+
+        return to_route('admin.video_quantity.index')->with('t-success', 'video files updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        $product_type = ProductType::findOrFail($id);
+    public function destroy(string $id){
+        $video_quantity = VideoQuantity::findOrFail($id);
 
-        $product_type->delete();
+        $video_quantity->delete();
 
         return response()->json([
             'success' => true,
@@ -127,9 +116,8 @@ class ProductTypeController extends Controller
         ]);
     }
 
-    public function status($id)
-    {
-        $data = ProductType::findOrFail($id);
+    public function status($id){
+        $data = VideoQuantity::findOrFail($id);
         if ($data->status == 'inactive') {
 
             // return $data;

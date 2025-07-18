@@ -1,5 +1,5 @@
 @extends('backend.app')
-@section('title', 'Product Type List')
+@section('title', 'Video Type List')
 @section('content')
     <!--begin::Toolbar-->
     <div class="toolbar" id="kt_toolbar">
@@ -18,7 +18,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary"> Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Faq </li>
+                    <li class="breadcrumb-item text-muted"> Video Type </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
@@ -34,7 +34,7 @@
                 <div class="col-12">
                     <div class="bg-white p-5">
                         <div class="d-flex justify-content-start mb-5">
-                            <a href="{{ route('admin.product-types.create') }}" class="btn btn-primary">Add product type</a>
+                            <a href="{{ route('admin.product-types.create') }}" class="btn btn-primary">Add Video type</a>
                         </div>
                         <div class="table-wrapper table-responsive mt-5">
                             <table id="data-table" class="table table-bordered mt-5">

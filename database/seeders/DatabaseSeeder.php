@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+use App\Models\VideoQuantity;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -27,10 +29,14 @@ class DatabaseSeeder extends Seeder
         $this->call(InterestSeeder::class);
         $this->call(DietSeeder::class);
         $this->call(CategorySeeder::class);
-        $this->call(ProductTypeSeeder::class);
+        $this->call(VideoTypeSeeder::class);
         $this->call(VideoLengthSeeder::class);
         $this->call(HomeSkabeWorksSeeder::class);
         $this->call(HomeUGCAdvantageSeeder::class);
         $this->call(VideoFileSeeder::class);
+        $this->call(VideoQuantitySeeder::class);
+        $this->call(ExtraVideoLengthSeeder::class);
+        $this->call(VideoTypeLengthSeeder::class);
+        $this->call(BuyoutSeeder::class);
     }
 }
