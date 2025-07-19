@@ -19,7 +19,7 @@ class ProductTypeController extends Controller
             return $this->error([], 'Product Types Not Found.', 422);
         }
 
-        return $this->success($productTypes, 'All recent product types.', 422);
+        return $this->success($productTypes, 'All recent product types.', 200);
     }
 
     public function videoTypeWiseVideoLength($id)  {
