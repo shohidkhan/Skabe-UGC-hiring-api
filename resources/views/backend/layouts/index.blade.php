@@ -197,10 +197,10 @@
                 const data = await res.json();
 
                 const connectedUserIds = data.data.flatMap(convo =>
-                    convo.participants.map(p => p)
+                    convo.participants.map(p => p.user_id)
                 );
 
-                console.log("Connected user IDs:", connectedUserIds);
+                // console.log("Connected user IDs:", connectedUserIds);
 
                 initPresenceChannel(connectedUserIds); // 👈 Pass into here
             }
@@ -210,7 +210,10 @@
 
                 Echo.join('online-users-channel')
                     .here(users => {
+                        // console.log("online users");
+                        // console.log(users);
                         updatedUsers = users.filter(user => connectedUserIds.includes(user.id));
+                        // console.log("online"+updatedUsers);
                         updateOnlineUsers(updatedUsers);
                     })
                     .joining(user => {
@@ -229,7 +232,7 @@
                 console.log('Filtered Online Users:', users);
             }
 
-            fetchConnectedUserIdsAndInitEcho(); // 🔥 Entry point
+            fetchConnectedUserIdsAndInitEcho();
 
 
         });

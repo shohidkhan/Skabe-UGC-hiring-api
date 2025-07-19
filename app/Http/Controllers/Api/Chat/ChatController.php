@@ -118,10 +118,11 @@ class ChatController extends Controller
     }
 
     public function sendMessage(Request $request, $id){
+        // dd($request->file('voice')->getClientOriginalExtension());
         $validator = Validator::make($request->all(), [
             'message' => 'nullable|string',
             'file'    => 'nullable|max:10240',
-            'voice' => 'nullable|file|mimes:mp3,wav,ogg|max:10240',
+            'voice' => 'nullable|file',
         ]);
 
         if ($validator->fails()) {
