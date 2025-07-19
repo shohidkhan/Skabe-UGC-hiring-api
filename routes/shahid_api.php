@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\UGCCreator\UGCProfileController;
 use App\Http\Controllers\Api\UGCCreatorController;
 use App\Http\Controllers\Api\VideoFile\VideoFileController;
 use App\Http\Controllers\Api\VideoLength\VideoLengthController;
+use App\Http\Controllers\Api\VideoQuantity\VideoQuantityController;
 use Illuminate\Support\Facades\Route;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 
@@ -95,6 +96,7 @@ Route::middleware('jwt.verify')->group(function () {
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/ugc/categories', [CategoryController::class, 'show']);
 Route::get('/product-types', [ProductTypeController::class, 'index']);
+Route::get('/product-types/{id}/video-length', [ProductTypeController::class, 'videoTypeWiseVideoLength']);
 Route::get('/video-files', [VideoFileController::class, 'index']);
 Route::get('/video-lengths', [VideoLengthController::class, 'index']);
 Route::get('/video/type/{id}/length',[VideoLengthController::class,'typeWiseVideoLength']);
@@ -103,6 +105,9 @@ Route::get('/currencies', [CurrencyController::class, 'index']);
 Route::get('/languages', [LanguageController::class, 'index']);
 Route::get('/countries', [CountryController::class, 'index']);
 Route::get('/states', [StateController::class, 'index']);
+
+Route::get('/video-quantity',[VideoQuantityController::class,'index']);
+Route::get('/video-quantity/{id}/extra-video-length',[VideoQuantityController::class,'videoQuantityWiseExtraLength']);
 
 // UGC Creator public route
 

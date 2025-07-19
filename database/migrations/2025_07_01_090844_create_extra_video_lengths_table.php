@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('video_type_lengths', function (Blueprint $table) {
+        Schema::create('extra_video_lengths', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('video_type_id');
-            $table->foreign('video_type_id')->references('id')->on('video_types')
+            $table->unsignedBigInteger('video_quantity_id');
+            $table->foreign('video_quantity_id')->references('id')->on('video_quantities')
                     ->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('title');
-            $table->string('percentage');
+            $table->integer('percentage');
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('video_type_lengths');
+        Schema::dropIfExists('extra_video_lengths');
     }
 };

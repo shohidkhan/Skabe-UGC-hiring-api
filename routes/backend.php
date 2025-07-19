@@ -13,11 +13,13 @@ use App\Http\Controllers\Web\Backend\ExtraVideoLength\ExtraVideoLengthController
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\Interest\InterestController;
 use App\Http\Controllers\Web\Backend\ProductType\ProductTypeController;
+use App\Http\Controllers\Web\Backend\Revision\RevisionController;
 use App\Http\Controllers\Web\Backend\VideoFile\VideoFileController;
 use App\Http\Controllers\Web\Backend\VideoLength\VideoLengthController;
 use App\Http\Controllers\Web\Backend\VideoQuantity\VideoQuantityController;
 use App\Http\Controllers\Web\Backend\VideoType\VideoTypeController;
 use App\Http\Controllers\Web\Backend\VideoTypeLength\VideoTypeLengthController;
+use App\Models\Revision;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -98,6 +100,10 @@ Route::post('/extra-video-length/status/{id}', [ExtraVideoLengthController::clas
 // video types length routes
 Route::resource('video-type-length', VideoTypeLengthController::class)->names('admin.video_type_length');
 Route::post('/video-type-length/status/{id}', [VideoTypeLengthController::class, 'status'])->name('admin.video_type_length.status');
+
+// Revision routes
+Route::resource('revision', RevisionController::class)->names('admin.revision');
+Route::post('/revision/status/{id}', [RevisionController::class, 'status'])->name('admin.revision.status');
 
 Route::controller(BuyoutController::class)->group(function () {
         Route::get('/buyout', 'index')->name('admin.buyout.index');

@@ -104,15 +104,6 @@
                     </a>
                 </div>
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->routeIs('admin.buyout.*') ? 'active' : '' }}"
-                        href="{{ route('admin.buyout.index') }}">
-                        <span class="menu-icon">
-                            <i class="fa-solid fa-font-awesome" style="font-size: 20px"></i>
-                        </span>
-                        <span class="menu-title">Buyout Price</span>
-                    </a>
-                </div>
-                <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.video_type_length.*') ? 'active' : '' }}"
                         href="{{ route('admin.video_type_length.index') }}">
                         <span class="menu-icon">
@@ -121,6 +112,9 @@
                         <span class="menu-title">Video Type Length</span>
                     </a>
                 </div>
+
+
+
                 <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.video_quantity.*') ? 'active' : '' }}"
                         href="{{ route('admin.video_quantity.index') }}">
@@ -137,6 +131,25 @@
                             <i class="fa-solid fa-file-video" style="font-size: 20px"></i>
                         </span>
                         <span class="menu-title">Extra Video Length</span>
+                    </a>
+                </div>
+
+                  <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.buyout.*') ? 'active' : '' }}"
+                        href="{{ route('admin.buyout.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-font-awesome" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Buyout Price</span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.revision.*') ? 'active' : '' }}"
+                        href="{{ route('admin.revision.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-font-awesome" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Revisions</span>
                     </a>
                 </div>
                 <div class="menu-item">
@@ -157,6 +170,7 @@
                         <span class="menu-title">Video Length</span>
                     </a>
                 </div>
+
                 <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.interests.*') ? 'active' : '' }}"
                         href="{{ route('admin.interests.index') }}">

@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('age')->nullable();
             $table->string('designation')->nullable();
             $table->string('diet')->nullable();
+            $table->boolean('is_available');
             $table->decimal('min_price', 8, 2);
             $table->integer('views')->nullable()->default(0);
             $table->string('stripe_account_id')->nullable();

@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Api\VideoLength;
 
 use App\Http\Controllers\Controller;
+use App\Models\Buyout;
+use App\Models\Revision;
+use App\Models\VideoFile;
 use App\Models\VideoLength;
 use App\Traits\ApiResponse;
 
@@ -12,13 +15,22 @@ class VideoLengthController extends Controller
 
     public function index()
     {
-        $video_length = VideoLength::select('id', 'length', 'percentage','icon')->latest()->get();
+        $video_lengths = VideoLength::select('id', 'length', 'percentage','icon')->latest()->get();
+        $buyOut = Buyout::first();
+        $videoRevisions = Revision::all();
+        $videoFile  = VideoFile::all();
 
-        if ($video_length->isEmpty()) {
-            return $this->error([], 'video lengths Not Found.', 422);
-        }
+        // if ($video_length->isEmpty()) {
+        //     return $this->error([], 'video lengths Not Found.', 422);
+        // }
+        $data = [
+            'video_lengths' => $video_lengths,
+            'buyOut' => $buyOut,
+            'videoRevisions' => $videoRevisions,
+            'videoFile' => $videoFile,
+        ];
 
-        return $this->success($video_length, 'All video lengths.', 200);
+        return $this->success($data, 'All video lengths.', 200);
     }
 
     // public function typeWiseVideoLength($id){

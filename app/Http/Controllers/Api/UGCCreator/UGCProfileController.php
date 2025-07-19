@@ -22,7 +22,7 @@ class UGCProfileController extends Controller
         $user = auth()->user();
 
         $ugcProfile = User::select('id', 'phone', 'email', 'role', 'first_name', 'last_name','avatar')->with(
-            'ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status,designation,min_price,bio', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id',
+            'ugcProfile:id,user_id,pets,gender,diet,age,stripe_account_id,stripe_account_status,designation,min_price,bio,is_available', 'ugcProfile.ugcInterests:id,ugc_profile_id,interest_id',
             'ugcProfile.ugcInterests.interest:id,name',
             'userDetails:id,user_id,currency_id,country_id,address,postal_code,state,description_language_id,native_language_id,registration_date',
             'userDetails.descriptionLanguage:id,name',
@@ -59,7 +59,8 @@ class UGCProfileController extends Controller
             'interest_id' => 'nullable|array',
             'min_price' => 'required|numeric',
             'designation' =>'required|string',
-            'avatar' => 'nullable|mimes:jpg,png,gif'
+            'avatar' => 'nullable|mimes:jpg,png,gif',
+            'is_available' => 'required|boolean'
         ]);
 
         if ($validator->fails()) {
@@ -119,7 +120,8 @@ class UGCProfileController extends Controller
                     'diet' => $request->diet,
                     'min_price' => $request->min_price,
                     'designation' =>$request->designation,
-                    'bio' =>$request->bio
+                    'bio' =>$request->bio,
+                    'is_available' => $request->is_available,
                 ]
             );
 
