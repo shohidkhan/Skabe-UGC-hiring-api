@@ -25,7 +25,7 @@ class OrderController extends Controller
             $query = $query->where('order_id',$request->order_id);
         }
 
-        $orders = $query->with('ugcCreator','videoFile','videoLength','revision','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->where('ugc_creator_id',$ugcCreator->id)->get();
+        $orders = $query->with('company','company.user','videoFile','videoLength','revision','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->where('ugc_creator_id',$ugcCreator->id)->get();
 
         if($orders->isEmpty()){
             return $this->error([],'Not found data.',404);
@@ -33,7 +33,7 @@ class OrderController extends Controller
         return $this->success($orders, 'All orders data');
     }
     public function orderDetails($id){
-        $order = Order::with('ugcCreator','videoFile','videoLength','revision','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->find($id);
+        $order = Order::with('company','company.user','videoFile','videoLength','revision','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->find($id);
 
         if(!$order){
             return $this->error([],'Not found data.',404);
