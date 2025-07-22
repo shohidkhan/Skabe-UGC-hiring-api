@@ -52,7 +52,7 @@ Route::middleware('jwt.verify')->group(function () {
 
         // UGC Creator portfolio routes
         Route::controller(PortfolioController::class)->group(function () {
-            Route::get('/portfolios', 'index');
+
             Route::post('/create/portfolio', 'store');
             Route::get('/get/portfolio/{id}', 'show');
             Route::get('/download/portfolio/{id}', 'download');
@@ -82,6 +82,8 @@ Route::middleware('jwt.verify')->group(function () {
         Route::get('/overview',[OverviewController::class,'index']);
 
     });
+
+    Route::get('/portfolios', [PortfolioController::class, 'index'])->name('portfolios.index');
 
 
     Route::controller(ChatController::class)->group(function () {
