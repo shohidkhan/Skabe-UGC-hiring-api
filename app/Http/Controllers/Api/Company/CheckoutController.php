@@ -8,6 +8,8 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\UGCProfile;
+use App\Notifications\PaymentNotication;
+use App\Notifications\PaymentNotification;
 use App\Traits\ApiResponse;
 use Exception;
 use Illuminate\Http\Request;
@@ -134,6 +136,8 @@ class CheckoutController extends Controller
             $video_file_id  = $metadata->video_file_id;
             $video_length_id  = $metadata->video_length_id;
             $order_id =   time();
+
+
             $order = Order::create([
                 'order_id' => $order_id,
                 'due_date' => $due_date,
@@ -159,6 +163,10 @@ class CheckoutController extends Controller
                 'ugc_fee' => $metadata->ugc_fee,
                 'total_fee' => $metadata->total_fee,
             ]);
+
+            $ugcCreator = UGCProfile::with('user')->find($metadata->ugc_creator_id);
+            $company = CompanyProfile::with('user')->find($metadata->company_id);
+            $ugcCreator->user->notify(new PaymentNotification($ugcCreator,$company,$metadata->ugc_fee));
             DB::commit();
             return redirect($success_redirect_url);
         }catch(Exception $e){

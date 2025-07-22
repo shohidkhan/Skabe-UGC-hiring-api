@@ -76,6 +76,7 @@ Route::middleware('jwt.verify')->group(function () {
         Route::controller(OrderController::class)->group(function(){
             Route::get('/all-orders','index');
             Route::get('/order/{id}','orderDetails');
+            Route::post('/order/{id}/change-status','changeOrderStatus');
         });
 
         Route::get('/overview',[OverviewController::class,'index']);

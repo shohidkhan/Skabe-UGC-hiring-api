@@ -154,9 +154,9 @@ class UGCCreatorController extends Controller
         $ugcPortfolio =  Portfolio::where('user_id', $ugcCreator->user_id)->get();
 
         $reviews  = Review::with('company:id,user_id', 'company.user:id,company_name')->where('ugc_creator_id', $ugcCreator->id)->get();
-        $reviewsCount = Review::with('company:id,user_id', 'company.user:id,company_name')->where('ugc_creator_id', $ugcCreator->id)->count();
+        $reviewsCount = Review::where('ugc_creator_id', $ugcCreator->id)->count();
 
-        $sumOfReviews  =  Review::with('company:id,user_id', 'company.user:id,company_name')->where('ugc_creator_id', $ugcCreator->id)->sum('rating');
+        $sumOfReviews  =  Review::where('ugc_creator_id', $ugcCreator->id)->sum('rating');
         if ($sumOfReviews > 0) {
             $totalReview = round($sumOfReviews / $reviewsCount);
         } else {

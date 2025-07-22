@@ -11,7 +11,8 @@ class Review extends Model
     public function ugcCreator(){
         return $this->belongsTo(UGCProfile::class,'ugc_creator_id');
     }
+
     public function company(){
-        return $this->belongsTo(UGCProfile::class,'company_id');
+        return $this->belongsTo(CompanyProfile::class);
     }
 }

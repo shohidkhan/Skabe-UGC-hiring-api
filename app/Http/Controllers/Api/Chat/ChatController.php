@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Conversation;
 use App\Models\Message;
 use App\Models\User;
+use App\Notifications\NewMessageNotification;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -26,7 +27,7 @@ class ChatController extends Controller
         $query = $user->conversations()
             ->with([
                 'participants' => function ($query)  {
-                    $query->with('user:id,first_name,last_name,avatar')->where('user_id', '!=', auth()->id());
+                    $query->with('user:id,first_name,last_name,company_name,avatar')->where('user_id', '!=', auth()->id());
 
                     // broadcast(new OnlineUserStatusEvent())
                 },
@@ -210,6 +211,12 @@ class ChatController extends Controller
             // return $data;
             if (! $data) {
                 return $this->error([], 'Message not sent', 404);
+            }
+
+            $user = User::find($id);
+            if($user->role == 'ugc'){
+                $company =  User::find($user->id);
+                $user->notify(new NewMessageNotification($company));
             }
 
             $totalUnread = Message::where('receiver_id', $id)

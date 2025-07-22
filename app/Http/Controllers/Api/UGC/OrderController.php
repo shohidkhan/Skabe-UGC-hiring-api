@@ -41,5 +41,22 @@ class OrderController extends Controller
         return $this->success($order, ' orders Details');
     }
 
+    public function changeOrderStatus(Request $request, $id){
+        $order = Order::find($id);
+
+        if(!$order){
+            return $this->error([],'Order not found.',404);
+        }
+
+        if(!$request->filled('status')){
+            return $this->error([],'Status is required.',400);
+        }
+
+        $order->status = $request->status;
+        $order->save();
+
+        return $this->success($order, 'Order status updated successfully.');
+    }
+
 
 }

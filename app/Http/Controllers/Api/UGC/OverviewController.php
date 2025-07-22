@@ -18,11 +18,25 @@ class OverviewController extends Controller
         $totalProjects  = Order::where('ugc_creator_id',$ugcProfile->id)->count();
         $totalInprogressProjects  = Order::where('ugc_creator_id',$ugcProfile->id)->where('status','in progress')->count();
 
-
+        $notifications = $user->notifications()
+                ->latest()
+                ->take(5)
+                ->get()
+                ->map(function ($notification) {
+                    return [
+                        'id' => $notification->id,
+                        'type' => class_basename($notification->type),
+                        'data' => $notification->data,
+                        'read_at' => $notification->read_at,
+                        'created_at' => $notification->created_at->diffForHumans(),
+                    ];
+                });
+        // return $notifications;
         $data =[
             'totalProjects' => $totalProjects,
             'totalInprogressProjects' => $totalInprogressProjects,
             'profilesViews' => $ugcProfile->views,
+            'notifications' => $notifications,
         ];
 
         return $this->success($data, " Overview data.",200);
