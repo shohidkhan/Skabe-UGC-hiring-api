@@ -52,7 +52,6 @@ Route::middleware('jwt.verify')->group(function () {
 
         // UGC Creator portfolio routes
         Route::controller(PortfolioController::class)->group(function () {
-
             Route::post('/create/portfolio', 'store');
             Route::get('/get/portfolio/{id}', 'show');
             Route::get('/download/portfolio/{id}', 'download');
