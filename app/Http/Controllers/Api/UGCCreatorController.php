@@ -28,11 +28,11 @@ class UGCCreatorController extends Controller
             //     'ugcProfile.ugcInterests.interest:id,name',
             //     'ugcProfile.review'
             // ])
-            ->where('id' ,'!==' , auth()->user()->id)
+
             ->with('ugcProfile.review')
             ->where('role', 'ugc')
             ->whereHas('ugcProfile', function ($query) {
-                $query->whereNotNull('min_price');
+                $query->whereNotNull('min_price')->where('user_id', '!=', auth()->id());
             });
         // ->whereHas('ugcProfile.review',function($q){
         //     $q->sum('rating');
