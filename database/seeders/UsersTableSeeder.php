@@ -29,9 +29,9 @@ class UsersTableSeeder extends Seeder
                 'created_at' => now(),
             ],
             [
-                'first_name' => 'UGC',
-                'last_name' => 'UGC',
-                'email' => 'ugc@ugc.com',
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'jhondoe@ugc.com',
                 'company_name' => null,
                 'phone' => '0190247304',
                 'is_premium' => 0,

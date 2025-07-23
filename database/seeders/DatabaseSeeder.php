@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
+use App\Models\UGCProfile;
 use App\Models\VideoQuantity;
 use Illuminate\Database\Seeder;
 
@@ -28,6 +29,8 @@ class DatabaseSeeder extends Seeder
         $this->call(PetSeeder::class);
         $this->call(InterestSeeder::class);
         $this->call(DietSeeder::class);
+        $this->call(PortfolioSeeder::class);
+        $this->call(UGCProfileSeeder::class);
         $this->call(CategorySeeder::class);
         $this->call(VideoTypeSeeder::class);
         $this->call(VideoLengthSeeder::class);

@@ -158,4 +158,6 @@ class HomeSkabeWorksController extends Controller
             'message' => 'Deleted successfully.',
         ]);
     }
+
+
 }
