@@ -28,6 +28,7 @@ class UGCCreatorController extends Controller
             //     'ugcProfile.ugcInterests.interest:id,name',
             //     'ugcProfile.review'
             // ])
+            ->where('id' ,'!==' , auth()->user()->id)
             ->with('ugcProfile.review')
             ->where('role', 'ugc')
             ->whereHas('ugcProfile', function ($query) {
