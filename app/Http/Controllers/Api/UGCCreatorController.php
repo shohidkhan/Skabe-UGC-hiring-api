@@ -145,11 +145,11 @@ class UGCCreatorController extends Controller
             return $this->error([], 'not found Creator details.', 422);
         }
 
-        if(auth()->user()->id !== $ugcCreator->user_id) {
+
             $ugcCreator->update([
                 'views' => $ugcCreator->views + 1,
             ]);
-        }
+
 
 
 

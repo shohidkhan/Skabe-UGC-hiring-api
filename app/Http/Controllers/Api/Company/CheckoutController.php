@@ -69,6 +69,9 @@ class CheckoutController extends Controller
         // }
         $ugcCreatorId  = $request->ugc_creator_id;
         $ugcCreator =  UGCProfile::with('user')->find($ugcCreatorId);
+        if($ugcCreator->stripe_account_status !== 'Enabled') {
+            return $this->error([],'This creator is not available for order.',422);
+        }
         $ugcCreatorName  =  $ugcCreator->user->first_name  ." ".$ugcCreator->user->last_name;
         // return $ugcCreatorName;
         $platformFee = round(($request->price * 0.20));
