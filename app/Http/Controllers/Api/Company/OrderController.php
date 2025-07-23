@@ -48,7 +48,9 @@ class OrderController extends Controller
 
         $user = auth()->user();
         $company =  CompanyProfile::where('user_id',$user->id)->first();
-
+        if(!$company){
+            return $this->error([],'Please complete your profile before gives a review.',404);
+        }
         $order =  Order::where('company_id',$company->id)->exists();
         if(!$order){
             return $this->error([],'You can not give a review until purchase a service',400);
