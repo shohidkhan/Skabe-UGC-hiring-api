@@ -82,7 +82,7 @@ Route::middleware('jwt.verify')->group(function () {
 
     });
 
-    Route::get('/portfolios', [PortfolioController::class, 'index'])->name('portfolios.index');
+
 
 
     Route::controller(ChatController::class)->group(function () {
@@ -93,6 +93,10 @@ Route::middleware('jwt.verify')->group(function () {
 
 
 });
+
+Route::get('/portfolios', [PortfolioController::class, 'index'])->name('portfolios.index');
+
+
 
 // Categories api
 Route::get('/categories', [CategoryController::class, 'index']);
