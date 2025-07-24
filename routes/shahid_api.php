@@ -59,6 +59,8 @@ Route::middleware('jwt.verify')->group(function () {
             Route::delete('/delete/portfolio/{id}', 'destroy');
         });
 
+        Route::get('/portfolios', [PortfolioController::class, 'index'])->name('portfolios.index');
+
         Route::controller(ProductController::class)->group(function () {
             Route::post('/create/product', 'store');
             Route::get('/product/lists', 'index');
@@ -94,9 +96,9 @@ Route::middleware('jwt.verify')->group(function () {
 
 });
 
-Route::get('/portfolios', [PortfolioController::class, 'index'])->name('portfolios.index');
 
 
+Route::get('/all-portfolios',[PortfolioController::class,'allPortfolios']);
 
 // Categories api
 Route::get('/categories', [CategoryController::class, 'index']);

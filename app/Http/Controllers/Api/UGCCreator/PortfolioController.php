@@ -142,4 +142,15 @@ class PortfolioController extends Controller
             'download_url' => asset($portfolio->video_url), // returns full URL like http://yourdomain.com/storage/portfolio/filename.mp4
         ]);
     }
+
+    public function allPortfolios()
+    {
+        $portfolios = Portfolio::select('id', 'title', 'video_url')->latest()->get();
+
+        if ($portfolios->isEmpty()) {
+            return $this->error([], 'Portfolios not found.', 200);
+        }
+
+        return $this->success($portfolios, 'Fetched all portfolios.');
+    }
 }
