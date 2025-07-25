@@ -23,9 +23,9 @@ return new class extends Migration
             $table->foreign('company_id')->references('id')->on('company_profiles')
                 ->restrictOnDelete()->cascadeOnUpdate();
 
-            $table->unsignedBigInteger('video_length_id');
-            $table->foreign('video_length_id')->references('id')->on('video_lengths')
-                ->restrictOnDelete()->cascadeOnUpdate();
+            // $table->unsignedBigInteger('video_length_id');
+            // $table->foreign('video_length_id')->references('id')->on('video_lengths')
+            //     ->restrictOnDelete()->cascadeOnUpdate();
 
             $table->unsignedBigInteger('revision_id');
             $table->foreign('revision_id')->references('id')->on('revisions')
@@ -50,9 +50,9 @@ return new class extends Migration
             $table->foreign('video_type_length_id')->references('id')->on('video_type_lengths')
                 ->restrictOnDelete()->cascadeOnUpdate();
 
-            $table->unsignedBigInteger('video_file_id');
-            $table->foreign('video_file_id')->references('id')->on('video_files')
-                ->restrictOnDelete()->cascadeOnUpdate();
+            // $table->unsignedBigInteger('video_file_id');
+            // $table->foreign('video_file_id')->references('id')->on('video_files')
+            //     ->restrictOnDelete()->cascadeOnUpdate();
 
             $table->decimal('price');
             $table->date('due_date')->nullable();

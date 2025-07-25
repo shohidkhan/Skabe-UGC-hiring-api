@@ -32,18 +32,27 @@ class CheckoutController extends Controller
     public function orderService(Request $request){
 
         // return 'ok';
-        $validator =  Validator::make($request->all(),[
+      $validator = Validator::make($request->all(), [
             'due_date' => 'required|date|after_or_equal:today',
             'revision_id' => 'required|exists:revisions,id',
             'buyout_id' => 'nullable|exists:buyouts,id',
-            'video_file_id' => 'required|exists:video_files,id',
-            'video_length_id' => 'required|exists:video_lengths,id',
             'video_type_id' => 'required|exists:video_types,id',
             'video_type_length_id' => 'nullable|exists:video_type_lengths,id',
             'video_quantity_id' => 'required|exists:video_quantities,id',
             'extra_video_length_id' => 'nullable|exists:extra_video_lengths,id',
-            'ugc_creator_id' =>'required|exists:u_g_c_profiles,id',
+            'ugc_creator_id' => 'required|exists:u_g_c_profiles,id',
             'price' => 'required|numeric',
+        ], [
+            'due_date.required' => 'The due date is required.',
+            'due_date.after_or_equal' => 'The due date must be today or a future date.',
+            'revision_id.required' => 'Please select a revision.',
+            'revision_id.exists' => 'The selected revision is invalid.',
+            'video_type_id.required' => 'Video type is required.',
+            'video_type_id.exists' => 'Selected video type does not exist.',
+            'video_quantity_id.required' => 'Please specify the video quantity.',
+            'ugc_creator_id.required' => 'You must select a UGC creator.',
+            'price.required' => 'Price is required.',
+            'price.numeric' => 'Price must be a number.',
         ]);
 
         if($validator->fails()){
@@ -103,8 +112,8 @@ class CheckoutController extends Controller
                 'metadata' => [
                     'ugc_creator_id' => $ugcCreatorId,
                     'company_id'    => $companyProfile->id,
-                    'video_length_id'    => $request->video_length_id,
-                    'video_file_id'    => $request->video_file_id,
+                    // 'video_length_id'    => $request->video_length_id,
+                    // 'video_file_id'    => $request->video_file_id,
                     'revision_id'    => $request->revision_id,
                     'buyout_id'    => $request->buyout_id,
                     'video_type_id'    => $request->video_type_id,
@@ -136,8 +145,8 @@ class CheckoutController extends Controller
             $metadata = $checkoutSession->metadata;
             $success_redirect_url = $metadata->success_redirect_url ?? '';
             $due_date  = $metadata->due_date;
-            $video_file_id  = $metadata->video_file_id;
-            $video_length_id  = $metadata->video_length_id;
+            // $video_file_id  = $metadata->video_file_id;
+            // $video_length_id  = $metadata->video_length_id;
             $order_id =   time();
 
 
@@ -145,8 +154,8 @@ class CheckoutController extends Controller
                 'order_id' => $order_id,
                 'due_date' => $due_date,
                 'ugc_creator_id' => $metadata->ugc_creator_id,
-                'video_file_id' => $video_file_id,
-                'video_length_id' => $video_length_id,
+                // 'video_file_id' => $video_file_id,
+                // 'video_length_id' => $video_length_id,
                 'company_id' => $metadata->company_id,
                 'extra_video_length_id' => $metadata->extra_video_length_id,
                 'video_quantity_id' => $metadata->video_quantity_id,

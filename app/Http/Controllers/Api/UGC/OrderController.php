@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Api\UGC;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OrderStatusMail;
 use App\Models\Order;
 use App\Models\UGCProfile;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
@@ -25,24 +27,28 @@ class OrderController extends Controller
             $query = $query->where('order_id',$request->order_id);
         }
 
-        $orders = $query->with('company','company.user','videoFile','videoLength','revision','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->where('ugc_creator_id',$ugcCreator->id)->get();
+        $orders = $query->with('company','company.user','revision','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->where('ugc_creator_id',$ugcCreator->id)->get();
 
         if($orders->isEmpty()){
             return $this->error([],'Not found data.',404);
         }
+
         return $this->success($orders, 'All orders data');
     }
+
+
     public function orderDetails($id){
-        $order = Order::with('company','company.user','videoFile','videoLength','revision','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->find($id);
+        $order = Order::with('company','company.user','revision','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->find($id);
 
         if(!$order){
             return $this->error([],'Not found data.',404);
         }
+
         return $this->success($order, ' orders Details');
     }
 
     public function changeOrderStatus(Request $request, $id){
-        $order = Order::find($id);
+        $order = Order::with('company','company.user','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->find($id);
 
         if(!$order){
             return $this->error([],'Order not found.',404);
@@ -54,6 +60,9 @@ class OrderController extends Controller
 
         $order->status = $request->status;
         $order->save();
+
+
+        Mail::to($order->company->user->email)->send(new OrderStatusMail($order));
 
         return $this->success($order, 'Order status updated successfully.');
     }
