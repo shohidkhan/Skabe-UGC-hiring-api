@@ -54,7 +54,7 @@ class UserController extends Controller
 
             // If user is not found, return an error response
             if (! $user) {
-                return $this->error([], 'User Not Found', 404);
+                return $this->error([], 'User Not Found', 201);
             }
 
             if ($request->hasFile('avatar')) {
