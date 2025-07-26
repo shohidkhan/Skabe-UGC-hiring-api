@@ -140,6 +140,4 @@ Route::controller(CheckoutController::class)->group(function(){
     Route::get('/checkout/success','checkoutSuccess')->name('checkout.success');
     Route::get('/checkout/cancel','checkoutCancel')->name('checkout.cancel');
 });
-
-
 Route::get('/our-videos',[OurVideoController::class,'index']);
