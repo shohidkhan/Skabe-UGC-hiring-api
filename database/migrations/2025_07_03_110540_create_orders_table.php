@@ -27,10 +27,10 @@ return new class extends Migration
             // $table->foreign('video_length_id')->references('id')->on('video_lengths')
             //     ->restrictOnDelete()->cascadeOnUpdate();
 
-            $table->unsignedBigInteger('revision_id');
-            $table->foreign('revision_id')->references('id')->on('revisions')
-                ->restrictOnDelete()->cascadeOnUpdate();
-
+            // $table->unsignedBigInteger('revision_id');
+            // $table->foreign('revision_id')->references('id')->on('revisions')
+            //     ->restrictOnDelete()->cascadeOnUpdate();
+            $table->integer('revisions');
             $table->unsignedBigInteger('video_quantity_id');
             $table->foreign('video_quantity_id')->references('id')->on('video_quantities')
                 ->restrictOnDelete()->cascadeOnUpdate();

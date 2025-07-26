@@ -34,7 +34,7 @@ class CheckoutController extends Controller
         // return 'ok';
       $validator = Validator::make($request->all(), [
             'due_date' => 'required|date|after_or_equal:today',
-            'revision_id' => 'required|exists:revisions,id',
+            'revisions' => 'required',
             'buyout_id' => 'nullable|exists:buyouts,id',
             'video_type_id' => 'required|exists:video_types,id',
             'video_type_length_id' => 'nullable|exists:video_type_lengths,id',
@@ -45,8 +45,7 @@ class CheckoutController extends Controller
         ], [
             'due_date.required' => 'The due date is required.',
             'due_date.after_or_equal' => 'The due date must be today or a future date.',
-            'revision_id.required' => 'Please select a revision.',
-            'revision_id.exists' => 'The selected revision is invalid.',
+            'revisions.required' => 'Please select a revision.',
             'video_type_id.required' => 'Video type is required.',
             'video_type_id.exists' => 'Selected video type does not exist.',
             'video_quantity_id.required' => 'Please specify the video quantity.',
@@ -114,7 +113,7 @@ class CheckoutController extends Controller
                     'company_id'    => $companyProfile->id,
                     // 'video_length_id'    => $request->video_length_id,
                     // 'video_file_id'    => $request->video_file_id,
-                    'revision_id'    => $request->revision_id,
+                    'revisions'    => $request->revisions,
                     'buyout_id'    => $request->buyout_id,
                     'video_type_id'    => $request->video_type_id,
                     'video_type_length_id'    => $request->video_type_length_id,
@@ -162,7 +161,7 @@ class CheckoutController extends Controller
                 'video_type_length_id' => $metadata->video_type_length_id,
                 'video_type_id' => $metadata->video_type_id,
                 'buyout_id' => $metadata->buyout_id,
-                'revision_id' => $metadata->revision_id,
+                'revisions' => $metadata->revisions,
                 'price' => $metadata->total_fee,
                 'payment_status' => 'paid',
                 'status' => 'in progress',
