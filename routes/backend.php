@@ -12,6 +12,7 @@ use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\ExtraVideoLength\ExtraVideoLengthController;
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\Interest\InterestController;
+use App\Http\Controllers\Web\Backend\OurVideo\OurVideoController;
 use App\Http\Controllers\Web\Backend\ProductType\ProductTypeController;
 use App\Http\Controllers\Web\Backend\Revision\RevisionController;
 use App\Http\Controllers\Web\Backend\VideoFile\VideoFileController;
@@ -110,3 +111,7 @@ Route::controller(BuyoutController::class)->group(function () {
         Route::post('/buyout-store', 'store')->name('admin.buyout.store');
     });
 Route::get('/conversations',[ChatController::class,'conversations']);
+
+
+Route::resource('our-video', OurVideoController::class)->names('admin.our_video');
+Route::post('/our-video/status/{id}', [OurVideoController::class, 'status'])->name('admin.our_video.status');

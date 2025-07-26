@@ -42,5 +42,6 @@ class DatabaseSeeder extends Seeder
         $this->call(VideoTypeLengthSeeder::class);
         $this->call(BuyoutSeeder::class);
         $this->call(RevisionSeeder::class);
+        $this->call(OurVideoSeeder::class);
     }
 }

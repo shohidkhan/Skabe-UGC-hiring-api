@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\Currency\CurrencyController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\Interest\InterestController;
 use App\Http\Controllers\Api\Language\LanguageController;
+use App\Http\Controllers\Api\OurVideo\OurVideoController;
 use App\Http\Controllers\Api\ProductType\ProductTypeController;
 use App\Http\Controllers\Api\State\StateController;
 use App\Http\Controllers\Api\StripeConnectController;
@@ -139,3 +140,6 @@ Route::controller(CheckoutController::class)->group(function(){
     Route::get('/checkout/success','checkoutSuccess')->name('checkout.success');
     Route::get('/checkout/cancel','checkoutCancel')->name('checkout.cancel');
 });
+
+
+Route::get('/our-videos',[OurVideoController::class,'index']);

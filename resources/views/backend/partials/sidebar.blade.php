@@ -181,6 +181,15 @@
                     </a>
                 </div>
                 <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.our_video.*') ? 'active' : '' }}"
+                        href="{{ route('admin.our_video.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-magnet" style="font-size: 20px"></i>
+                        </span>
+                        <span class="menu-title">Our Video</span>
+                    </a>
+                </div>
+                <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.currencies.*') ? 'active' : '' }}"
                         href="{{ route('admin.currencies.index') }}">
                         <span class="menu-icon">
