@@ -16,7 +16,7 @@ class OverviewController extends Controller
         $user =  auth()->user();
         $ugcProfile =  UGCProfile::where('user_id', $user->id)->first();
         if(!$ugcProfile){
-            return $this->error([],'UGC profile not found.',404);
+            return $this->error([],'UGC profile not found.',201);
         }
         $totalProjects  = Order::where('ugc_creator_id',$ugcProfile->id)->count();
         $totalInprogressProjects  = Order::where('ugc_creator_id',$ugcProfile->id)->where('status','in progress')->count();
