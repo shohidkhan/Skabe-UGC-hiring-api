@@ -50,14 +50,12 @@ return new class extends Migration
             $table->foreign('video_type_length_id')->references('id')->on('video_type_lengths')
                 ->restrictOnDelete()->cascadeOnUpdate();
 
-            // $table->unsignedBigInteger('video_file_id');
-            // $table->foreign('video_file_id')->references('id')->on('video_files')
-            //     ->restrictOnDelete()->cascadeOnUpdate();
 
             $table->decimal('price');
             $table->date('due_date')->nullable();
+            $table->string('payment_intent_id');
             $table->enum('payment_status', ['paid', 'unpaid']);
-            $table->enum('status', ['in progress', 'pending', 'completed', 'canceled']);
+            $table->enum('status', ['in progress', 'pending', 'completed', 'canceled','accepted'])->default('pending');
             $table->timestamps();
         });
     }

@@ -139,56 +139,56 @@ class CheckoutController extends Controller
         }
     }
 
-    public function checkoutSuccess(Request $request)  {
-        if (! $request->query('session_id')) {
-            return $this->error([], 'Session ID not found.', 200);
-        }
-        DB::beginTransaction();
-        try{
-            $sessionId = $request->query('session_id');
-            $checkoutSession = Session::retrieve($sessionId);
-            $metadata = $checkoutSession->metadata;
-            $success_redirect_url = $metadata->success_redirect_url ?? '';
-            $due_date  = $metadata->due_date;
-            // $video_file_id  = $metadata->video_file_id;
-            // $video_length_id  = $metadata->video_length_id;
-            $order_id =   time();
+    // public function checkoutSuccess(Request $request)  {
+    //     if (! $request->query('session_id')) {
+    //         return $this->error([], 'Session ID not found.', 200);
+    //     }
+    //     DB::beginTransaction();
+    //     try{
+    //         $sessionId = $request->query('session_id');
+    //         $checkoutSession = Session::retrieve($sessionId);
+    //         $metadata = $checkoutSession->metadata;
+    //         $success_redirect_url = $metadata->success_redirect_url ?? '';
+    //         $due_date  = $metadata->due_date;
+    //         // $video_file_id  = $metadata->video_file_id;
+    //         // $video_length_id  = $metadata->video_length_id;
+    //         $order_id =   time();
 
 
-            $order = Order::create([
-                'order_id' => $order_id,
-                'due_date' => $due_date,
-                'ugc_creator_id' => $metadata->ugc_creator_id,
-                // 'video_file_id' => $video_file_id,
-                // 'video_length_id' => $video_length_id,
-                'company_id' => $metadata->company_id,
-                'extra_video_length_id' => $metadata->extra_video_length_id,
-                'video_quantity_id' => $metadata->video_quantity_id,
-                'video_type_length_id' => $metadata->video_type_length_id,
-                'video_type_id' => $metadata->video_type_id,
-                'buyout_id' => $metadata->buyout_id,
-                'revisions' => $metadata->revisions,
-                'price' => $metadata->total_fee,
-                'payment_status' => 'paid',
-                'status' => 'in progress',
-            ]);
+    //         $order = Order::create([
+    //             'order_id' => $order_id,
+    //             'due_date' => $due_date,
+    //             'ugc_creator_id' => $metadata->ugc_creator_id,
+    //             // 'video_file_id' => $video_file_id,
+    //             // 'video_length_id' => $video_length_id,
+    //             'company_id' => $metadata->company_id,
+    //             'extra_video_length_id' => $metadata->extra_video_length_id,
+    //             'video_quantity_id' => $metadata->video_quantity_id,
+    //             'video_type_length_id' => $metadata->video_type_length_id,
+    //             'video_type_id' => $metadata->video_type_id,
+    //             'buyout_id' => $metadata->buyout_id,
+    //             'revisions' => $metadata->revisions,
+    //             'price' => $metadata->total_fee,
+    //             'payment_status' => 'paid',
+    //             'status' => 'in progress',
+    //         ]);
 
-            Transaction::create([
-                'order_id' => $order->id,
-                'ugc_creator_id' => $metadata->ugc_creator_id,
-                'platform_fee' => $metadata->platform_fee,
-                'ugc_fee' => $metadata->ugc_fee,
-                'total_fee' => $metadata->total_fee,
-            ]);
+    //         Transaction::create([
+    //             'order_id' => $order->id,
+    //             'ugc_creator_id' => $metadata->ugc_creator_id,
+    //             'platform_fee' => $metadata->platform_fee,
+    //             'ugc_fee' => $metadata->ugc_fee,
+    //             'total_fee' => $metadata->total_fee,
+    //         ]);
 
-            $ugcCreator = UGCProfile::with('user')->find($metadata->ugc_creator_id);
-            $company = CompanyProfile::with('user')->find($metadata->company_id);
-            $ugcCreator->user->notify(new PaymentNotification($ugcCreator,$company,$metadata->ugc_fee));
-            DB::commit();
-            return redirect($success_redirect_url);
-        }catch(Exception $e){
-            DB::rollBack();
-            return $this->error([],$e->getMessage(),500);
-        }
-    }
+    //         $ugcCreator = UGCProfile::with('user')->find($metadata->ugc_creator_id);
+    //         $company = CompanyProfile::with('user')->find($metadata->company_id);
+    //         $ugcCreator->user->notify(new PaymentNotification($ugcCreator,$company,$metadata->ugc_fee));
+    //         DB::commit();
+    //         return redirect($success_redirect_url);
+    //     }catch(Exception $e){
+    //         DB::rollBack();
+    //         return $this->error([],$e->getMessage(),500);
+    //     }
+    // }
 }
