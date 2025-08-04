@@ -100,8 +100,8 @@ class CheckoutController extends Controller
                 ]],
                 'customer_email'       => $user->email,
                 'mode'                 => 'payment',
-                'success_redirect_url' => $request->get('success_redirect_url'),
-                'cancel_redirect_url'  => $request->get('cancel_redirect_url'),
+                'success_url' => $request->get('success_redirect_url'),
+                'cancel_url'  => $request->get('cancel_redirect_url'),
                 'payment_intent_data'  => [
                     'capture_method'         => 'manual',
                     'application_fee_amount' => $platformFee * 100,
