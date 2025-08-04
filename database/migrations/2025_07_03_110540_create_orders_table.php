@@ -55,7 +55,7 @@ return new class extends Migration
             $table->date('due_date')->nullable();
             $table->string('payment_intent_id');
             $table->enum('payment_status', ['paid', 'unpaid']);
-            $table->enum('status', ['in progress', 'pending', 'completed', 'canceled','accepted'])->default('pending');
+            $table->enum('status', ['in progress', 'pending', 'completed', 'canceled','accepted',])->default('pending');
             $table->timestamps();
         });
     }

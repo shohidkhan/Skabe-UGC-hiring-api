@@ -9,6 +9,8 @@ use App\Models\UGCProfile;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Stripe\PaymentIntent;
+use Stripe\Stripe;
 
 class OrderController extends Controller
 {
@@ -57,6 +59,19 @@ class OrderController extends Controller
         if(!$request->filled('status')){
             return $this->error([],'Status is required.',400);
         }
+
+            if($request->status == 'accepted'){
+                Stripe::setApiKey(config('services.stripe.secret'));
+                $intent = PaymentIntent::retrieve($order->payment_intent_id);
+                $intent->capture();
+            }
+
+            if($request->status == 'canceled'){
+                Stripe::setApiKey(config('services.stripe.secret'));
+                $intent = PaymentIntent::retrieve($order->payment_intent_id);
+                $intent->cancel();
+            }
+
 
         $order->status = $request->status;
         $order->save();

@@ -38,7 +38,9 @@ class StripeWebhookController extends Controller
             Log::info('Checkout Session Completed:', ['session' => $session]);
             $paymentIntent=$session->payment_intent;
 
-            $metaData = $paymentIntent->metadata;
+            $metaData = $session->metadata;
+
+            // return $metaData;
 
             $order_id =   time();
             $due_date  = $metaData->due_date;
@@ -59,7 +61,7 @@ class StripeWebhookController extends Controller
                 'price' => $metaData->total_fee,
                 'payment_intent_id' => $paymentIntent,
                 'payment_status' => 'paid',
-                'status' => 'in progress',
+                'status' => 'pending',
             ]);
 
             Transaction::create([
