@@ -90,7 +90,7 @@ class CheckoutController extends Controller
                 'payment_method_types' => ['card'],
                 'line_items'           => [[
                     'price_data' => [
-                        'currency'     => 'usd',
+                        'currency'     => 'euro',
                         'unit_amount'  => $request->price * 100,
                         'product_data' => [
                             'name' => $ugcCreatorName,
@@ -100,9 +100,10 @@ class CheckoutController extends Controller
                 ]],
                 'customer_email'       => $user->email,
                 'mode'                 => 'payment',
-                'success_url'          => route('checkout.success') . '?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url'           => route('checkout.cancel') . '?redirect_url=' . $request->get('cancel_redirect_url'),
+                'success_redirect_url' => $request->get('success_redirect_url'),
+                'cancel_redirect_url'  => $request->get('cancel_redirect_url'),
                 'payment_intent_data'  => [
+                    'capture_method'         => 'manual',
                     'application_fee_amount' => $platformFee * 100,
                     'transfer_data'          => [
                         'destination' => $ugcCreator->stripe_account_id,
@@ -123,10 +124,15 @@ class CheckoutController extends Controller
                     'ugc_fee' => $ultimateServiceFee,
                     'total_fee' => $request->price,
                     'due_date'         => $request->due_date,
-                    'success_redirect_url' => $request->get('success_redirect_url'),
-                    'cancel_redirect_url'  => $request->get('cancel_redirect_url'),
+
                 ],
             ]);
+
+
+
+            // return $checkoutSession->payment_intent;
+
+
         return $this->success($checkoutSession->url, 'Checkout session created successfully.', 201);
         }catch(Exception $e){
             return $this->error([],$e->getMessage(),500);

@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\OurVideo\OurVideoController;
 use App\Http\Controllers\Api\ProductType\ProductTypeController;
 use App\Http\Controllers\Api\State\StateController;
 use App\Http\Controllers\Api\StripeConnectController;
+use App\Http\Controllers\Api\StripeWebhookController;
 use App\Http\Controllers\Api\UGC\OrderController;
 use App\Http\Controllers\Api\UGC\OverviewController;
 use App\Http\Controllers\Api\UGC\TransactionController;
@@ -141,3 +142,4 @@ Route::controller(CheckoutController::class)->group(function(){
     Route::get('/checkout/cancel','checkoutCancel')->name('checkout.cancel');
 });
 Route::get('/our-videos',[OurVideoController::class,'index']);
+Route::post('/stripe/webhook', [StripeWebhookController::class, 'handleWebhook']);

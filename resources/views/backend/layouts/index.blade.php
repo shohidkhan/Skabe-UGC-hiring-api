@@ -145,13 +145,7 @@
             Echo.private('chat-channel.' + 1).listen('MessageSentEvent', (e) => {
                 console.log('Message Receiver:', e);
             })
-            // Echo.private('chat-channel.' + 2).listen('MessageSentEvent', (e) => {
-            //     console.log('Message Receiver:', e);
-            // })
 
-            // Echo.private('react-channel.' + 7).listen('ReactSentEvent', (e) => {
-            //     console.log('React Receive:', e);
-            // })
 
             Echo.private('latest-message-channel.' + 1).listen('LatestMassageEvent', (e) => {
                 console.log('Unread Message count:', e);
@@ -161,35 +155,7 @@
                 console.log('total Unread Message count:', e);
             })
 
-        //   let updatedUsers = [];
 
-        //     // Reusable function to handle updated user list
-        //     function updateOnlineUsers() {
-        //         console.log('Current online users:', [...updatedUsers]);
-        //     }
-
-        //     Echo.join('online-users-channel')
-        //         .here(users => {
-        //             updatedUsers = [...users]; // Clone to avoid shared references
-        //             console.log('Initial online users fetched.');
-        //             updateOnlineUsers();
-        //         })
-        //         .joining(user => {
-        //             if (!updatedUsers.find(u => u.id === user.id)) {
-        //                 updatedUsers.push(user);
-        //             }
-        //             console.log(`${user.first_name} joined.`);
-        //             updateOnlineUsers();
-        //         })
-        //         .leaving(user => {
-        //             updatedUsers = updatedUsers.filter(u => u.id !== user.id);
-        //             console.log(`${user.first_name} left.`);
-        //             updateOnlineUsers();
-        //         })
-        //         .listen('OnlineUserStatusEvent', e => {
-        //             console.log('Status Event:', e);
-        //             // You can handle online/offline toggle updates here if needed
-        //         });
 
 
             async function fetchConnectedUserIdsAndInitEcho() {

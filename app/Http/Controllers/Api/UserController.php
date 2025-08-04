@@ -27,6 +27,16 @@ class UserController extends Controller
             return $this->error([], 'User Not Found', 404);
         }
 
+
+        if($user->role == 'ugc'){
+
+            $user->load( 'ugcProfile');
+        }
+        if($user->role == 'company'){
+
+            $user->load( 'companyProfile');
+        }
+
         return $this->success($user, 'User data fetched successfully', 200);
     }
 

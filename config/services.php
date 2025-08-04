@@ -39,6 +39,7 @@ return [
         'key' => env('STRIPE_KEY'),
         'secret' => env('STRIPE_SECRET'),
         'client' => env('STRIPE_CLIENT_ID'),
+        'webhook_secret' => env('WEBHOOK_SECRET'),
     ],
 
 ];

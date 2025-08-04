@@ -63,7 +63,7 @@ class ChatController extends Controller
 
         // broadcast(new UnreadMessagesCountEvent($totalUnread, $user->id))->toOthers();
         if ($data->isEmpty()) {
-            return $this->error([], 'No conversations found', 404);
+            return $this->error([], 'No conversations found', 201);
         }
 
         return $this->success($data, 'Conversations fetched successfully.', 200);
@@ -83,7 +83,7 @@ class ChatController extends Controller
         }
 
         if (!$receiverUser) {
-            return $this->error([], 'User not found', 200);
+            return $this->error([], 'User not found', 201);
         }
 
         Message::where('sender_id', $id)
@@ -210,7 +210,7 @@ class ChatController extends Controller
 
             // return $data;
             if (! $data) {
-                return $this->error([], 'Message not sent', 404);
+                return $this->error([], 'Message not sent', 201);
             }
 
             $user = User::find($id);
