@@ -90,7 +90,7 @@ class CheckoutController extends Controller
                 'payment_method_types' => ['card'],
                 'line_items'           => [[
                     'price_data' => [
-                        'currency'     => 'euro',
+                        'currency'     => 'eur',
                         'unit_amount'  => $request->price * 100,
                         'product_data' => [
                             'name' => $ugcCreatorName,
