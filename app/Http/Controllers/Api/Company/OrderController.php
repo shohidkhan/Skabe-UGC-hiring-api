@@ -17,7 +17,7 @@ class OrderController extends Controller
     public function index(){
         $user = auth()->user();
         $company =  CompanyProfile::where('user_id',$user->id)->first();
-        $orders  = Order::with('ugcCreator','ugcCreator.user','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->where('company_id',$company->id)->get();
+        $orders  = Order::with('ugcCreator','ugcCreator.user','videoQuantity','videoType','extraVideoLength','buyout','videoTypeLength')->where('company_id',$company->id)->latest()->get();
 
         if($orders->isEmpty()){
             return $this->error([],'Not found data.',200);
