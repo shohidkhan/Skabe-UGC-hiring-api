@@ -73,17 +73,17 @@ class OrderController extends Controller
 
 
             // for in progress
-            if($request->status  == 'pending' || $request->status  == 'accepted' || $request->status  == 'in progress' || $request->status == 'canceled' && $order->status == 'in progress' ){
+            if(($request->status  == 'pending' || $request->status  == 'accepted' || $request->status  == 'in progress' || $request->status == 'canceled') && $order->status == 'in progress' ){
                 return $this->error([],'Order is already in progress.',400);
             }
 
             //for canceled
-            if($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'completed' || $request->status == 'canceled' && $order->status == 'canceled' ){
+            if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'completed' || $request->status == 'canceled') && $order->status == 'canceled' ){
                 return $this->error([],'Order is already canceled.',400);
             }
 
             //for completed
-            if($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'canceled' || $request->status == 'completed' && $order->status == 'completed' ){
+            if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'canceled' || $request->status == 'completed') && $order->status == 'completed' ){
                 return $this->error([],'Order is already completed.',400);
             }
 
