@@ -72,6 +72,16 @@ class OrderController extends Controller
             if($request->status == 'canceled' && $order->status == 'canceled' ){
                 return $this->error([],'Order is already canceled.',400);
             }
+
+
+            if($request->status  == 'pending' && $order->status == 'in progress' ){
+                return $this->error([],'Order is already in progress.',400);
+            }
+            if($request->status  == 'in progress' || $request->status  == 'pending' && $order->status == 'completed' ){
+                return $this->error([],'Order is already completed.',400);
+            }
+
+
             if($request->status == 'accepted'){
                 Stripe::setApiKey(config('services.stripe.secret'));
                 $intent = PaymentIntent::retrieve($order->payment_intent_id);

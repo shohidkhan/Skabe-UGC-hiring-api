@@ -7,6 +7,7 @@ use App\Models\UGCProfile;
 use App\Services\StripeService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Stripe\Exception\ApiErrorException;
 
 class StripeConnectController extends Controller
@@ -22,10 +23,14 @@ class StripeConnectController extends Controller
 
     public function connect(Request $request)
     {
-        $request->validate([
+         $validator = Validator::make($request->all(), [
             'success_redirect_url' => 'required|url',
             'cancel_redirect_url' => 'required|url',
         ]);
+
+        if ($validator->fails()) {
+            return $this->error($validator->errors(), $validator->errors()->first(), 422);
+        }
 
         $ugcProfile = UGCProfile::where('user_id', auth()->user()->id)->first();
 

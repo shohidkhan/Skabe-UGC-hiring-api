@@ -42,6 +42,9 @@ class CheckoutController extends Controller
             'extra_video_length_id' => 'nullable|exists:extra_video_lengths,id',
             'ugc_creator_id' => 'required|exists:u_g_c_profiles,id',
             'price' => 'required|numeric',
+            'success_redirect_url' => 'required|url',
+            'cancel_redirect_url' => 'required|url',
+
         ], [
             'due_date.required' => 'The due date is required.',
             'due_date.after_or_equal' => 'The due date must be today or a future date.',
