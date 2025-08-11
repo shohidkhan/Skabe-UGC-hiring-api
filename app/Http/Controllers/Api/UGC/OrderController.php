@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Stripe\PaymentIntent;
 use Stripe\Stripe;
+use Stripe\Transfer;
 
 class OrderController extends Controller
 {
@@ -90,8 +91,19 @@ class OrderController extends Controller
 
             if($request->status == 'accepted'){
                 Stripe::setApiKey(config('services.stripe.secret'));
-                $intent = PaymentIntent::retrieve($order->payment_intent_id);
-                $intent->capture();
+
+
+                $order->load('ugcCreator','transaction');
+                 Transfer::create([
+                    'amount' => $order->transaction->ugc_fee,
+                    'currency' => 'eur',
+                    'destination' => $order->ugcCreator->stripe_account_id,
+                ]);
+                // $intent = PaymentIntent::retrieve($order->payment_intent_id);
+                // $intent->capture();
+                $order->status = $request->status;
+                $order->save();
+                return $this->success($order, 'Money has been transferred successfully.');
             }
 
             if($request->status == 'canceled'){

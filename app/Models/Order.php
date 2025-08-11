@@ -50,4 +50,9 @@ class Order extends Model
     public function videoTypeLength(){
         return $this->belongsTo(VideoTypeLength::class,'video_type_length_id');
     }
+
+
+    public function transaction(){
+        return $this->hasOne(Transaction::class,'order_id');
+    }
 }

@@ -96,6 +96,9 @@ class CheckoutController extends Controller
                 'mode'                 => 'payment',
                 'success_url' => $request->get('success_redirect_url'),
                 'cancel_url'  => $request->get('cancel_redirect_url'),
+                'payment_intent_data' => [
+                    // Optional: you can still add application_fee_amount if you want Stripe to deduct fee automatically later on transfer, or handle manually in payout
+                ],
                 // 'payment_intent_data'  => [
                 //     'capture_method'         => 'manual',
                 //     'application_fee_amount' => $platformFee * 100,
