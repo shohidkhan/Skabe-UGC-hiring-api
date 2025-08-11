@@ -31,7 +31,6 @@ class CheckoutController extends Controller
 
     public function orderService(Request $request){
 
-        // return 'ok';
       $validator = Validator::make($request->all(), [
             'due_date' => 'required|date|after_or_equal:today',
             'revisions' => 'required',
@@ -61,23 +60,15 @@ class CheckoutController extends Controller
             return $this->error($validator->errors(),$validator->errors()->first(),422);
         }
 
-        // return $request->all();
 
         try{
         $user =  auth()->user();
-        // return $user;
-        // $service =  Product::find($id);
         $companyProfile  =  CompanyProfile::whereUserId($user->id)->first();
         if(!$companyProfile){
             return $this->error([],'Please complete your profile before order a service.',422);
         }
         // return $companyProfile;
 
-
-
-        // if(!$service){
-        //     return $this->error([],'Service not found',422);
-        // }
         $ugcCreatorId  = $request->ugc_creator_id;
         $ugcCreator =  UGCProfile::with('user')->find($ugcCreatorId);
         if($ugcCreator->stripe_account_status !== 'Enabled') {
@@ -105,13 +96,13 @@ class CheckoutController extends Controller
                 'mode'                 => 'payment',
                 'success_url' => $request->get('success_redirect_url'),
                 'cancel_url'  => $request->get('cancel_redirect_url'),
-                'payment_intent_data'  => [
-                    'capture_method'         => 'manual',
-                    'application_fee_amount' => $platformFee * 100,
-                    'transfer_data'          => [
-                        'destination' => $ugcCreator->stripe_account_id,
-                    ],
-                ],
+                // 'payment_intent_data'  => [
+                //     'capture_method'         => 'manual',
+                //     'application_fee_amount' => $platformFee * 100,
+                //     'transfer_data'          => [
+                //         'destination' => $ugcCreator->stripe_account_id,
+                //     ],
+                // ],
                 'metadata' => [
                     'ugc_creator_id' => $ugcCreatorId,
                     'company_id'    => $companyProfile->id,
