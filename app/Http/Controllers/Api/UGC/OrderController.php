@@ -95,7 +95,7 @@ class OrderController extends Controller
 
                 $order->load('ugcCreator','transaction');
                  Transfer::create([
-                    'amount' => $order->transaction->ugc_fee,
+                    'amount' => (int) $order->transaction->ugc_fee,
                     'currency' => 'eur',
                     'destination' => $order->ugcCreator->stripe_account_id,
                 ]);
