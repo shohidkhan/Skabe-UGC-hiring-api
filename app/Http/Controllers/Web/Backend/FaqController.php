@@ -13,7 +13,7 @@ class FaqController extends Controller
     {
         if ($request->ajax()) {
 
-            $data = Faq::latest();
+            $data = Faq::all();
             if (! empty($request->input('search.value'))) {
                 $searchTerm = $request->input('search.value');
                 $data->where('question', 'LIKE', "%$searchTerm%");

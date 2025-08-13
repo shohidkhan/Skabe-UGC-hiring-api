@@ -98,6 +98,7 @@ class OrderController extends Controller
                     'amount' => (int) $order->transaction->ugc_fee*100,
                     'currency' => 'eur',
                     'destination' => $order->ugcCreator->stripe_account_id,
+                    'description' => 'Payout for Order #' . $order->id,
                 ]);
                 // $intent = PaymentIntent::retrieve($order->payment_intent_id);
                 // $intent->capture();

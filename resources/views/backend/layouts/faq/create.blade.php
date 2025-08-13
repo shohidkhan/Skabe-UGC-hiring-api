@@ -70,3 +70,12 @@
         </div>
     </section>
 @endsection
+    @push('script')
+        <script type="text/javascript">
+            ClassicEditor
+            .create(document.querySelector('#answer'))
+            .catch(error => {
+                console.error(error);
+            });
+        </script>
+    @endpush
