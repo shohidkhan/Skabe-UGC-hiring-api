@@ -141,6 +141,9 @@ class UGCCreatorController extends Controller
             'user.userDetails.nativeLanguage',
         ])->where('id', $id)->first();
 
+
+        // dd(auth()->user());
+
         if (!$ugcCreator) {
             return $this->error([], 'not found Creator details.', 422);
         }

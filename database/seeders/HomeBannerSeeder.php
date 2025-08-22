@@ -16,7 +16,7 @@ class HomeBannerSeeder extends Seeder
             'page_name' => 'home',
             'section_name' => 'home_banner',
             'sub_title' => 'Now in Beta – Join Today',
-            'title' => '<h2>Connect Skabe with Brands&nbsp;<strong>Seamlessly</strong></h2>',
+            'title' => '<h2>Skabe connects UGC creators and brands seamlessly.</h2>',
             'description' => 'Skabe is the platform that ensures you, as a UGC creator, get noticed while helping businesses find the perfect creator for their next project.',
         ]);
     }

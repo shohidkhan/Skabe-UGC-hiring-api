@@ -123,7 +123,7 @@ Route::get('/video-quantity/{id}/extra-video-length',[VideoQuantityController::c
 
 Route::get('/ugc/creators', [UGCCreatorController::class, 'index']);
 // Route::get('/all/creators',[UGCCreatorController::class,'allCreators']);
-Route::get('/creator/details/{id}',[UGCCreatorController::class,'creatorDetails']);
+Route::get('/creator/details/{id}',[UGCCreatorController::class,'creatorDetails'])->middleware('jwt.verify');
 
 Route::controller(StripeConnectController::class)->group(function () {
     Route::get('/connect/success', 'success')->name('connect.success');

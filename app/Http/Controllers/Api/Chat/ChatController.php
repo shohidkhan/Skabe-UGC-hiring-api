@@ -7,8 +7,10 @@ use App\Events\MessageSentEvent;
 use App\Events\OnlineUserStatusEvent;
 use App\Events\UnreadMessagesCountEvent;
 use App\Http\Controllers\Controller;
+use App\Models\CompanyProfile;
 use App\Models\Conversation;
 use App\Models\Message;
+use App\Models\Order;
 use App\Models\User;
 use App\Notifications\NewMessageNotification;
 use App\Traits\ApiResponse;
@@ -23,6 +25,8 @@ class ChatController extends Controller
     public function conversations(Request $request)
     {
         $user = auth()->user();
+
+
 
         $query = $user->conversations()
             ->with([
@@ -130,12 +134,28 @@ class ChatController extends Controller
             return $this->error($validator->errors()->first());
         }
 
-
-        // dd($request->file('voice'));
-
         $user = auth()->user();
 
-        // return $user;
+        if($user->role  == 'company'){
+            $userProfile = CompanyProfile::where('user_id', $user->id)->first();
+
+            if (!$userProfile) {
+                return $this->error([], 'Company profile not found', 404);
+            }
+        }
+
+        // return $userProfile;
+
+        $ugc = User::with('ugcProfile')->find($id);
+
+        $isOrderExists = Order::where('ugc_creator_id', $ugc->ugcProfile->id)
+            ->where('company_id', $userProfile->id)
+            ->exists();
+
+
+        if (!$isOrderExists) {
+            return $this->error([], 'You can not send message to this UGC creator without placing an order.', 422);
+        }
 
         try {
             DB::beginTransaction();
@@ -149,8 +169,6 @@ class ChatController extends Controller
                 ->where('type', 'private')
                 ->first();
 
-                // return $conversations;
-
             if (! $conversations) {
                 $conversations = Conversation::create([
                     'type' => 'private',
@@ -161,7 +179,6 @@ class ChatController extends Controller
                     ['user_id' => $id],
                 ]);
             }
-
 
             if ($request->hasFile('file')) {
                 $fileName         = time() . '.' . $request->file('file')->getClientOriginalExtension();
