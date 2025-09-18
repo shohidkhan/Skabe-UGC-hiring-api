@@ -42,4 +42,9 @@ return [
         'webhook_secret' => env('WEBHOOK_SECRET'),
     ],
 
+    'viesSoap'=>[
+        'id'=>env('VIESAPI_ID'),
+        'key'=>env('VIESAPI_KEY'),
+    ]
+
 ];

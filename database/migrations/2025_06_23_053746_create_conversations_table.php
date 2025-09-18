@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('conversations', function (Blueprint $table) {
             $table->id();
-            $table->string('type')->comment('Private is 1-1 , group or channel');
+            $table->string(column: 'type')->comment('Private is 1-1 , group or channel');
             $table->timestamps();
         });
     }

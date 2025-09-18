@@ -57,7 +57,6 @@ class StripeWebhookController extends Controller
                 'video_type_length_id' => $metaData->video_type_length_id,
                 'video_type_id' => $metaData->video_type_id,
                 'buyout_id' => $metaData->buyout_id,
-                'revisions' => $metaData->revisions,
                 'price' => $metaData->total_fee,
                 'payment_intent_id' => $paymentIntent,
                 'payment_status' => 'paid',

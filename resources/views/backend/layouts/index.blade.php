@@ -155,9 +155,6 @@
                 console.log('total Unread Message count:', e);
             })
 
-
-
-
             async function fetchConnectedUserIdsAndInitEcho() {
                 const res = await fetch('http://rovel_y_backend.test/admin/conversations');
                 const data = await res.json();
@@ -199,8 +196,6 @@
             }
 
             fetchConnectedUserIdsAndInitEcho();
-
-
         });
     </script>
 @endpush

@@ -23,6 +23,8 @@ return new class extends Migration
                 ->restrictOnDelete();
             $table->string('tag_line')->nullable();
             $table->string('website')->nullable();
+            $table->string('vat_number')->nullable()->unique();
+            $table->string('vat_country', 2)->nullable();
             $table->timestamps();
         });
     }

@@ -148,4 +148,20 @@ class UGCProfileController extends Controller
         }
 
     }
+
+    public function updateAvailability(){
+
+        // return "ok";
+        $user = auth()->user();
+        $ugcProfile = UGCProfile::where('user_id',$user->id)->first();
+        if(!$ugcProfile){
+            return $this->error([], 'Ugc Creator Profile not find', 200);
+        }
+
+        $ugcProfile->is_available = !$ugcProfile->is_available;
+        $ugcProfile->save();
+
+        return $this->success($ugcProfile, 'UGC profile updated.', 200);
+
+    }
 }

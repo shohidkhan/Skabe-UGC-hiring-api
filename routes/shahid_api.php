@@ -51,6 +51,7 @@ Route::middleware('jwt.verify')->group(function () {
     Route::middleware('ugc')->prefix('/ugc')->group(function () {
         Route::get('/details', [UGCProfileController::class, 'index']);
         Route::post('/update/details', [UGCProfileController::class, 'update']);
+        Route::get('/update/availability', [UGCProfileController::class, 'updateAvailability']);
 
         // UGC Creator portfolio routes
         Route::controller(PortfolioController::class)->group(function () {

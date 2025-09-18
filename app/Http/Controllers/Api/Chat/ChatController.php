@@ -142,20 +142,22 @@ class ChatController extends Controller
             if (!$userProfile) {
                 return $this->error([], 'Company profile not found', 404);
             }
+
+             $ugc = User::with('ugcProfile')->find($id);
+
+            $isOrderExists = Order::where('ugc_creator_id', $ugc->ugcProfile->id)
+                ->where('company_id', $userProfile->id)
+                ->exists();
+
+
+            if (!$isOrderExists) {
+                return $this->error([], 'You can not send message to this UGC creator without placing an order.', 422);
+        }
         }
 
         // return $userProfile;
 
-        $ugc = User::with('ugcProfile')->find($id);
 
-        $isOrderExists = Order::where('ugc_creator_id', $ugc->ugcProfile->id)
-            ->where('company_id', $userProfile->id)
-            ->exists();
-
-
-        if (!$isOrderExists) {
-            return $this->error([], 'You can not send message to this UGC creator without placing an order.', 422);
-        }
 
         try {
             DB::beginTransaction();
@@ -239,7 +241,8 @@ class ChatController extends Controller
             $totalUnread = Message::where('receiver_id', $id)
                                 ->where('is_read', false)
                                 ->count();
-                                $unreadMessageCount = Message::where('receiver_id', $id)->where('sender_id',$user->id)->where('is_read', false)->count();
+
+            $unreadMessageCount = Message::where('receiver_id', $id)->where('sender_id',$user->id)->where('is_read', false)->count();
 
                                 // dd($unreadMessageCount);
             // # Broadcast the message

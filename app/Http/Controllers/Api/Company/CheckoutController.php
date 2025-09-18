@@ -33,7 +33,6 @@ class CheckoutController extends Controller
 
       $validator = Validator::make($request->all(), [
             'due_date' => 'required|date|after_or_equal:today',
-            'revisions' => 'required',
             'buyout_id' => 'nullable|exists:buyouts,id',
             'video_type_id' => 'required|exists:video_types,id',
             'video_type_length_id' => 'nullable|exists:video_type_lengths,id',
@@ -47,7 +46,6 @@ class CheckoutController extends Controller
         ], [
             'due_date.required' => 'The due date is required.',
             'due_date.after_or_equal' => 'The due date must be today or a future date.',
-            'revisions.required' => 'Please select a revision.',
             'video_type_id.required' => 'Video type is required.',
             'video_type_id.exists' => 'Selected video type does not exist.',
             'video_quantity_id.required' => 'Please specify the video quantity.',
@@ -107,21 +105,19 @@ class CheckoutController extends Controller
                 //     ],
                 // ],
                 'metadata' => [
-                    'ugc_creator_id' => $ugcCreatorId,
-                    'company_id'    => $companyProfile->id,
-                    // 'video_length_id'    => $request->video_length_id,
-                    // 'video_file_id'    => $request->video_file_id,
-                    'revisions'    => $request->revisions,
-                    'buyout_id'    => $request->buyout_id,
-                    'video_type_id'    => $request->video_type_id,
-                    'video_type_length_id'    => $request->video_type_length_id,
-                    'video_quantity_id'    => $request->video_quantity_id,
-                    'extra_video_length_id'    => $request->extra_video_length_id,
-                    'platform_fee' => $platformFee,
-                    'ugc_fee' => $ultimateServiceFee,
-                    'total_fee' => $request->price,
-                    'due_date'         => $request->due_date,
-
+                    'ugc_creator_id'            => $ugcCreatorId,
+                    'company_id'                => $companyProfile->id,
+                    // 'video_length_id'        => $request->video_length_id,
+                    // 'video_file_id'          => $request->video_file_id,
+                    'buyout_id'                 => $request->buyout_id,
+                    'video_type_id'             => $request->video_type_id,
+                    'video_type_length_id'      => $request->video_type_length_id,
+                    'video_quantity_id'         => $request->video_quantity_id,
+                    'extra_video_length_id'     => $request->extra_video_length_id,
+                    'platform_fee'              => $platformFee,
+                    'ugc_fee'                   => $ultimateServiceFee,
+                    'total_fee'                 => $request->price,
+                    'due_date'                  => $request->due_date,
                 ],
             ]);
 
@@ -130,7 +126,7 @@ class CheckoutController extends Controller
             // return $checkoutSession->payment_intent;
 
 
-        return $this->success($checkoutSession->url, 'Checkout session created successfully.', 201);
+            return $this->success($checkoutSession->url, 'Checkout session created successfully.', 201);
         }catch(Exception $e){
             return $this->error([],$e->getMessage(),500);
         }
