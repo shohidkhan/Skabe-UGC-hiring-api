@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Mail\VerifyEmail;
+use App\Mail\WelcomeMail;
 use App\Models\User;
 use App\Traits\ApiResponse;
 use Carbon\Carbon;
@@ -102,6 +103,8 @@ class RegisterController extends Controller
 
             $token = JWTAuth::fromUser($user);
             $user->setAttribute('token', $token);
+
+            Mail::to($user->email)->send(new WelcomeMail( $user));
 
             return redirect()->route('email-verify-confirm');
 
