@@ -69,9 +69,9 @@ class OrderController extends Controller
 
 
             // for accepted
-            if(($request->status == 'accepted' || $request->status == 'canceled' ||  $request->status == 'pending') && $order->status == 'accepted' ){
-                return $this->error([],'Order is already accepted.',400);
-            }
+            // if(($request->status == 'accepted' || $request->status == 'canceled' ||  $request->status == 'pending') && $order->status == 'accepted' ){
+            //     return $this->error([],'Order is already accepted.',400);
+            // }
 
 
             // for in progress
