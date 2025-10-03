@@ -15,6 +15,7 @@ class PortfolioController extends Controller
 
     public function index()
     {
+        return "ok";
         $user = auth()->user();
         $portfolios = Portfolio::select('id', 'title', 'video_url')->where('user_id', $user->id)->latest()->get();
 
