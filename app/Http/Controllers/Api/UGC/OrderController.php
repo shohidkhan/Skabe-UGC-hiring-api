@@ -111,7 +111,7 @@ class OrderController extends Controller
             }
 
             if($request->status == 'canceled'){
-                // Stripe::setApiKey(config('services.stripe.secret'));
+                Stripe::setApiKey(config('services.stripe.secret'));
                 // $intent = PaymentIntent::retrieve($order->payment_intent_id);
                 // $intent->cancel();
                 if($order->status == 'canceled'){
