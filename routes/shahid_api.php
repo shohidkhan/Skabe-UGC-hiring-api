@@ -52,7 +52,6 @@ Route::middleware('jwt.verify')->group(function () {
         Route::get('/details', [UGCProfileController::class, 'index']);
         Route::post('/update/details', [UGCProfileController::class, 'update']);
         Route::get('/update/availability', [UGCProfileController::class, 'updateAvailability']);
-
         // UGC Creator portfolio routes
         Route::controller(PortfolioController::class)->group(function () {
             Route::post('/create/portfolio', 'store');
@@ -62,18 +61,13 @@ Route::middleware('jwt.verify')->group(function () {
             Route::delete('/delete/portfolio/{id}', 'destroy');
             Route::get('/portfolios', 'index');
         });
-
-
         Route::controller(ProductController::class)->group(function () {
             Route::post('/create/product', 'store');
             Route::get('/product/lists', 'index');
             Route::get('/single/product/{id}', 'show');
             Route::post('/update/product/{id}', 'update');
         });
-
         Route::post('/stripe/connect', [StripeConnectController::class, 'connect']);
-
-
         Route::controller(TransactionController::class)->group(function(){
             Route::get('/transaction-history','index');
         });
@@ -82,9 +76,7 @@ Route::middleware('jwt.verify')->group(function () {
             Route::get('/order/{id}','orderDetails');
             Route::post('/order/{id}/change-status','changeOrderStatus');
         });
-
         Route::get('/overview',[OverviewController::class,'index']);
-
     });
 
     Route::controller(ChatController::class)->group(function () {

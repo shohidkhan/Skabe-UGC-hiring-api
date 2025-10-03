@@ -15,7 +15,7 @@ class PortfolioController extends Controller
 
     public function index()
     {
-        return "ok";
+        // return 'ok';
         $user = auth()->user();
         $portfolios = Portfolio::select('id', 'title', 'video_url')->where('user_id', $user->id)->latest()->get();
 
@@ -30,18 +30,16 @@ class PortfolioController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string',
-            // 'video_url' => 'required|file|max:102400',
+            'video_url' => 'required|file|mimes:mp4,mov,ogg,qt,webm,avi|max:102400',
         ]);
 
         if ($validator->fails()) {
             return $this->error($validator->errors(), $validator->errors()->first(), 422);
         }
 
-        return $request->file('video_url');
-
         // $request
         if ($request->hasFile('video_url')) {
-            $fileName = uploadImage($request->file('video_url'), 'portfolio');
+            $fileName = storeFile($request->file('video_url'), 'portfolio');
         }
 
         $portfolio = Portfolio::create([
@@ -55,6 +53,7 @@ class PortfolioController extends Controller
 
     public function show($id)
     {
+        // return 'ok';
         $user = auth()->user();
         $portfolio = Portfolio::select('id', 'user_id', 'title', 'video_url')->where('id', $id)->where('user_id', $user->id)->first();
 
