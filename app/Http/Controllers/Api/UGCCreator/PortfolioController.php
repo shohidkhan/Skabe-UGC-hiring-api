@@ -38,7 +38,7 @@ class PortfolioController extends Controller
 
         // $request
         if ($request->hasFile('video_url')) {
-            $fileName = storeFile($request->file('video_url'), 'portfolio');
+            $fileName = uploadImage($request->file('video_url'), 'portfolio');
         }
 
         $portfolio = Portfolio::create([
