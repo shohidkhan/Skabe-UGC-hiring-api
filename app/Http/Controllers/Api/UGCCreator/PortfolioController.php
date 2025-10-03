@@ -36,6 +36,8 @@ class PortfolioController extends Controller
             return $this->error($validator->errors(), $validator->errors()->first(), 422);
         }
 
+        return $request->file('video_url');
+
         // $request
         if ($request->hasFile('video_url')) {
             $fileName = uploadImage($request->file('video_url'), 'portfolio');
