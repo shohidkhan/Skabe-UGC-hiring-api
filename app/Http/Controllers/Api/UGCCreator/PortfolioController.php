@@ -29,7 +29,7 @@ class PortfolioController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string',
-            'video_url' => 'required|file|mimes:mp4,mov,ogg,qt,webm,avi|max:102400',
+            'video_url' => 'required|file|max:102400',
         ]);
 
         if ($validator->fails()) {
