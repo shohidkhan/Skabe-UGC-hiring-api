@@ -119,13 +119,9 @@ class CheckoutController extends Controller
                     'total_fee'                 => $request->price,
                     'due_date'                  => $request->due_date,
                 ],
-            ]);
-
-
+        ]);
 
             // return $checkoutSession->payment_intent;
-
-
             return $this->success($checkoutSession->url, 'Checkout session created successfully.', 201);
         }catch(Exception $e){
             return $this->error([],$e->getMessage(),500);

@@ -87,16 +87,11 @@ Route::middleware('jwt.verify')->group(function () {
 
     });
 
-
-
-
     Route::controller(ChatController::class)->group(function () {
         Route::post('/send-message/{id}', 'sendMessage');
         Route::get('/chat/{id}', 'getChat');
         Route::get('/conversations', 'conversations');
     });
-
-
 });
 
 
@@ -136,7 +131,6 @@ Route::get('/privacy-policy',[HomeController::class,'privacyPolicy']);
 Route::get('/faqs',[HomeController::class,'faqs']);
 Route::get('/dynamic-pages',[HomeController::class,'dynamicPages']);
 Route::get('/dynamic-page/{slug}',[HomeController::class,'dynamicPage']);
-
 
 Route::controller(CheckoutController::class)->group(function(){
     Route::get('/checkout/success','checkoutSuccess')->name('checkout.success');

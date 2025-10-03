@@ -10,6 +10,7 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Stripe\PaymentIntent;
+use Stripe\Refund;
 use Stripe\Stripe;
 use Stripe\Transfer;
 
@@ -90,30 +91,41 @@ class OrderController extends Controller
 
 
             if($request->status == 'accepted'){
-                Stripe::setApiKey(config('services.stripe.secret'));
+                // Stripe::setApiKey(config('services.stripe.secret'));
 
+                // $order->load('ugcCreator','transaction');
+                //  Transfer::create([
+                //     'amount' => (int) $order->transaction->ugc_fee*100,
+                //     'currency' => 'eur',
+                //     'destination' => $order->ugcCreator->stripe_account_id,
+                //     'description' => 'Payout for Order #' . $order->id,
+                // ]);
 
-                $order->load('ugcCreator','transaction');
-                 Transfer::create([
-                    'amount' => (int) $order->transaction->ugc_fee*100,
-                    'currency' => 'eur',
-                    'destination' => $order->ugcCreator->stripe_account_id,
-                    'description' => 'Payout for Order #' . $order->id,
-                ]);
                 // $intent = PaymentIntent::retrieve($order->payment_intent_id);
                 // $intent->capture();
+
                 $order->status = $request->status;
                 $order->save();
-                return $this->success($order, 'Money has been transferred successfully.');
+                Mail::to($order->company->user->email)->send(new OrderStatusMail($order));
+                return $this->success($order, 'Order accepted successfully.');
             }
 
             if($request->status == 'canceled'){
-                Stripe::setApiKey(config('services.stripe.secret'));
-                $intent = PaymentIntent::retrieve($order->payment_intent_id);
-                $intent->cancel();
+                // Stripe::setApiKey(config('services.stripe.secret'));
+                // $intent = PaymentIntent::retrieve($order->payment_intent_id);
+                // $intent->cancel();
+                if($order->status == 'canceled'){
+                    return $this->error([],'Order is already canceled.',400);
+                }
+                Refund::create([
+                    'payment_intent' => $order->payment_intent_id,
+                ]);
+
+                $order->status = $request->status;
+                $order->save();
+                Mail::to($order->company->user->email)->send(new OrderStatusMail($order));
+                return $this->success($order, 'Order canceled successfully.');
             }
-
-
         $order->status = $request->status;
         $order->save();
 
