@@ -60,9 +60,9 @@ Route::middleware('jwt.verify')->group(function () {
             Route::get('/download/portfolio/{id}', 'download');
             Route::post('/update/portfolio/{id}', 'update');
             Route::delete('/delete/portfolio/{id}', 'destroy');
+            Route::get('/portfolios', 'index')->name('index');
         });
 
-        Route::get('/portfolios', [PortfolioController::class, 'index'])->name('portfolios.index');
 
         Route::controller(ProductController::class)->group(function () {
             Route::post('/create/product', 'store');
