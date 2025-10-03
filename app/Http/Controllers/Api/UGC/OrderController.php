@@ -80,9 +80,9 @@ class OrderController extends Controller
             }
 
             //for canceled
-            if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'completed' || $request->status == 'canceled') && $order->status == 'canceled' ){
-                return $this->error([],'Order is already canceled.',400);
-            }
+            // if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'completed' || $request->status == 'canceled') && $order->status == 'canceled' ){
+            //     return $this->error([],'Order is already canceled.',400);
+            // }
 
             //for completed
             if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'canceled' || $request->status == 'completed') && $order->status == 'completed' ){
