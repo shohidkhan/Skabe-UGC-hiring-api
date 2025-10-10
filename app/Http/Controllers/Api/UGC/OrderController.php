@@ -69,9 +69,9 @@ class OrderController extends Controller
 
 
             // for accepted
-            // if(($request->status == 'accepted' || $request->status == 'canceled' ||  $request->status == 'pending') && $order->status == 'accepted' ){
-            //     return $this->error([],'Order is already accepted.',400);
-            // }
+            if(($request->status == 'accepted' ||  $request->status == 'pending') && $order->status == 'accepted' ){
+                return $this->error([],'Order is already accepted.',400);
+            }
 
 
             // for in progress
@@ -80,9 +80,9 @@ class OrderController extends Controller
             }
 
             //for canceled
-            // if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'completed' || $request->status == 'canceled') && $order->status == 'canceled' ){
-            //     return $this->error([],'Order is already canceled.',400);
-            // }
+            if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'completed' || $request->status == 'canceled') && $order->status == 'canceled' ){
+                return $this->error([],'Order is already canceled.',400);
+            }
 
             //for completed
             if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'canceled' || $request->status == 'completed') && $order->status == 'completed' ){
@@ -92,18 +92,6 @@ class OrderController extends Controller
 
             if($request->status == 'accepted'){
                 // Stripe::setApiKey(config('services.stripe.secret'));
-
-                // $order->load('ugcCreator','transaction');
-                //  Transfer::create([
-                //     'amount' => (int) $order->transaction->ugc_fee*100,
-                //     'currency' => 'eur',
-                //     'destination' => $order->ugcCreator->stripe_account_id,
-                //     'description' => 'Payout for Order #' . $order->id,
-                // ]);
-
-                // $intent = PaymentIntent::retrieve($order->payment_intent_id);
-                // $intent->capture();
-
                 $order->status = $request->status;
                 $order->save();
                 Mail::to($order->company->user->email)->send(new OrderStatusMail($order));

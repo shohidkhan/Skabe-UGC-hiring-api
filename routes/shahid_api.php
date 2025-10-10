@@ -44,6 +44,7 @@ Route::middleware('jwt.verify')->group(function () {
             Route::get('/all-orders','index');
             Route::get('/order/{id}','orderDetails');
             Route::post('/review','storeReview');
+            Route::post('/order/{id}/change-status','changeOrderStatus');
         });
 
     });

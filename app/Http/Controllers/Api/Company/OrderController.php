@@ -3,12 +3,17 @@
 namespace App\Http\Controllers\Api\Company;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OrderStatusMail;
 use App\Models\CompanyProfile;
 use App\Models\Order;
 use App\Models\Review;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Mail;
+use Stripe\Refund;
+use Stripe\Stripe;
+use Stripe\Transfer;
 
 class OrderController extends Controller
 {
@@ -69,5 +74,62 @@ class OrderController extends Controller
         ]);
 
         return $this->success($review,'Review submitted successfully.',201);
+    }
+
+    public function changeOrderStatus(Request $request,$id){
+        $order = Order::with('company','company.user')->find($id);
+
+        if(!$order){
+            return $this->error([],'Order not found.',404);
+        }
+
+        if($request->status == 'canceled' || $request->status == 'completed' && $order->status == 'canceled') return $this->error([],'Order is already canceled.',400);
+
+        if($request->status == 'canceled' || $request->status == 'completed' && $order->status == 'completed') return $this->error([],'Order is already completed.',400);
+
+        if ($request->status === 'canceled') {
+
+            // Refund to company (the buyer)
+            Refund::create([
+                'payment_intent' => $order->payment_intent_id,
+            ]);
+
+            $order->status = 'canceled';
+            $order->save();
+
+            Mail::to($order->company->user->email)->send(new OrderStatusMail($order));
+
+            return $this->success($order, 'Order canceled & money refunded successfully.');
+        }
+
+        // ========== ✅ COMPLETED ==========
+        if ($request->status === 'completed') {
+
+            // 20% platform fee
+            $platformFee = $order->amount * 0.20;
+            $creatorAmount = $order->amount - $platformFee;
+
+            // Double-check UGC Creator’s Stripe account exists
+            if (empty($order->ugcCreator->stripe_account_id)) {
+                return $this->error([], 'UGC Creator has no connected Stripe account.', 400);
+            }
+
+            // Transfer creator’s share
+            Transfer::create([
+                'amount'      => (int) round($creatorAmount * 100), // in cents
+                'currency'    => 'eur',
+                'destination' => $order->ugcCreator->stripe_account_id,
+                'metadata'    => [
+                    'order_id' => $order->id,
+                ],
+            ]);
+
+            $order->status = 'completed';
+            $order->save();
+
+            Mail::to($order->company->user->email)->send(new OrderStatusMail($order));
+
+            return $this->success($order, 'Order marked as completed & funds transferred.');
+        }
     }
 }
