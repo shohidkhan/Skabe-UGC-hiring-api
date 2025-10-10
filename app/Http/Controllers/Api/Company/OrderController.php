@@ -83,10 +83,18 @@ class OrderController extends Controller
             return $this->error([],'Order not found.',404);
         }
 
-        if($request->status == 'canceled' || $request->status == 'completed' && $order->status == 'canceled') return $this->error([],'Order is already canceled.',400);
+        if ($order->status === 'canceled' && in_array($request->status, ['canceled', 'completed'])) {
+            return $this->error([], 'Order is already canceled.', 400);
+        }
 
-        if($request->status == 'canceled' || $request->status == 'completed' && $order->status == 'completed') return $this->error([],'Order is already completed.',400);
+        if ($order->status === 'completed' && in_array($request->status, ['completed', 'canceled'])) {
+            return $this->error([], 'Order is already completed.', 400);
+        }
+        // return $order->status;
 
+
+
+        Stripe::setApiKey(config('services.stripe.secret'));
         if ($request->status === 'canceled') {
 
             // Refund to company (the buyer)
@@ -104,19 +112,21 @@ class OrderController extends Controller
 
         // ========== ✅ COMPLETED ==========
         if ($request->status === 'completed') {
-
-            // 20% platform fee
-            $platformFee = $order->amount * 0.20;
-            $creatorAmount = $order->amount - $platformFee;
-
             // Double-check UGC Creator’s Stripe account exists
             if (empty($order->ugcCreator->stripe_account_id)) {
                 return $this->error([], 'UGC Creator has no connected Stripe account.', 400);
             }
+            $order->load('ugcCreator','transaction');
+
+            $transferAmount = (int) round($order->transaction->ugc_fee * 100); // convert € to cents
+            // return $transferAmount;
+            if ($transferAmount < 1) {
+                return $this->error([], 'Transfer amount must be at least €0.01', 400);
+            }
 
             // Transfer creator’s share
             Transfer::create([
-                'amount'      => (int) round($creatorAmount * 100), // in cents
+                'amount'      => (int) $transferAmount,
                 'currency'    => 'eur',
                 'destination' => $order->ugcCreator->stripe_account_id,
                 'metadata'    => [

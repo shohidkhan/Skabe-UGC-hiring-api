@@ -63,30 +63,16 @@ class OrderController extends Controller
         }
 
             // for pending
-            if($request->status == 'pending' && $order->status == 'pending' ){
-                return $this->error([],'Order is already in pending.',400);
-            }
+            $statusFlow = [
+                'pending'     => ['pending'], // cannot set pending if already pending
+                'accepted'    => ['accepted'], // cannot set accepted if already accepted
+                'in progress' => ['in progress'], // cannot set in progress if already in progress
+                'canceled'    => ['canceled'], // cannot set canceled if already canceled
+                'completed'   => ['completed'], // cannot set completed if already completed
+            ];
 
-
-            // for accepted
-            if(($request->status == 'accepted' ||  $request->status == 'pending') && $order->status == 'accepted' ){
-                return $this->error([],'Order is already accepted.',400);
-            }
-
-
-            // for in progress
-            if(($request->status  == 'pending' || $request->status  == 'accepted' || $request->status  == 'in progress' || $request->status == 'canceled') && $order->status == 'in progress' ){
-                return $this->error([],'Order is already in progress.',400);
-            }
-
-            //for canceled
-            if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'completed' || $request->status == 'canceled') && $order->status == 'canceled' ){
-                return $this->error([],'Order is already canceled.',400);
-            }
-
-            //for completed
-            if(($request->status  == 'in progress' || $request->status  == 'pending' || $request->status == 'accepted' || $request->status == 'canceled' || $request->status == 'completed') && $order->status == 'completed' ){
-                return $this->error([],'Order is already completed.',400);
+            if (isset($statusFlow[$request->status]) && in_array($order->status, $statusFlow[$request->status])) {
+                return $this->error([], "Order is already {$order->status}.", 400);
             }
 
 
